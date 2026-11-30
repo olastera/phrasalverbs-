@@ -7,7 +7,7 @@ Resum de les normes:
 
 - HTML, CSS i JS **vanilla** (mòduls ES) + un sol PHP amb PDO SQLite. Sense frameworks, npm ni build.
 - Interfície en **català**, estil arcade de neó, **emojis a tope**, pensada primer per al mòbil.
-- **No modifiquis `contingut/phrasals.json` ni `contingut/connectors.json`** (dades revisades a mà; es generen amb `tools/`).
+- **No modifiquis `contingut/*.json`** (phrasals, irregulars i connectors) (dades revisades a mà; es generen amb `tools/`).
 - Rutes sempre relatives. Fitxers estàtics amb `?v=N`. Res d'`alert()`/`confirm()`.
 - Quan canviïs qualsevol fitxer JS o CSS, puja la versió `?v=N` a tot arreu (index.html i tots els imports).
 - Si `contingut/*.json` canvia, puja `VERSIO_DADES`.
