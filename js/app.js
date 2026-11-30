@@ -91,8 +91,9 @@ function renderSo() {
 }
 
 function renderSelector() {
+  // Si el servidor encara serveix un index.html antic (memòria cau d'Aruba), no ha de petar.
   const contenidor = node('selector-mons');
-  contenidor.replaceChildren(...opcionsSelector(mon.id).map((opcio) => {
+  contenidor?.replaceChildren(...opcionsSelector(mon.id).map((opcio) => {
     const boto = document.createElement('button');
     boto.type = 'button';
     boto.className = 'boto-mon';
@@ -111,10 +112,15 @@ function renderSelector() {
     });
     return boto;
   }));
-  node('subtitol-inici').textContent = mon.subtitol;
-  node('diccionari-pista').textContent = mon.pistaDiccionari;
-  node('progres-grup-titol').textContent = mon.grupProgres.titol;
-  node('diccionari-cerca').setAttribute('aria-label', `Cerca ${mon.nomPlural}`);
+  for (const [id, text] of [
+    ['subtitol-inici', mon.subtitol],
+    ['diccionari-pista', mon.pistaDiccionari],
+    ['progres-grup-titol', mon.grupProgres.titol]
+  ]) {
+    const element = node(id);
+    if (element) element.textContent = text;
+  }
+  node('diccionari-cerca')?.setAttribute('aria-label', `Cerca ${mon.nomPlural}`);
 }
 
 function renderResum() {
