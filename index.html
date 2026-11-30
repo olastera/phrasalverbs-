@@ -145,6 +145,10 @@
         <p id="joc-traduccio" class="joc-traduccio" lang="ca" hidden></p>
       </div>
       <div id="joc-opcions" class="joc-opcions"></div>
+      <form id="joc-escriu" class="joc-escriu" hidden>
+        <input id="joc-escriu-input" class="joc-escriu-input" type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Escriu la forma del verb">
+        <button type="submit" class="boto boto-principal">✅ Comprova</button>
+      </form>
       <div id="joc-efectes" class="joc-efectes" aria-hidden="true"></div>
 
       <div id="bonus" class="bonus-parelles" hidden aria-labelledby="bonus-titol">
@@ -177,7 +181,7 @@
         <p>Millor ratxa: <strong id="gameover-ratxa">🔥 0</strong></p>
       </div>
       <div class="gameover-fallats-caixa">
-        <h3 class="subtitul-seccio">📝 Phrasals que has fallat</h3>
+        <h3 id="gameover-fallats-titol" class="subtitul-seccio">📝 Phrasals que has fallat</h3>
         <ul id="gameover-fallats" class="gameover-fallats"></ul>
         <p id="gameover-sense-fallats" class="gameover-sense" hidden></p>
       </div>

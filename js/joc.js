@@ -5,6 +5,7 @@ import {
   puntsEncert
 } from './preguntes.js?v=19';
 import { MON_PHRASALS } from './mons.js?v=19';
+import { esFormaCorrecta } from './preguntes-irregulars.js?v=19';
 import { estatPerDefecte, registraPartida } from './progres.js?v=19';
 import { creaSo } from './so.js?v=19';
 import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=19';
@@ -17,6 +18,8 @@ const BONUS_DURADA_MS = 15000;
 const BONUS_PAUSA_MS = 1000;
 const BONUS_ERROR_MS = 400;
 const PARELLES = 5;
+// Marge per escriure una forma (minijoc ✍️): el rellotge no corre durant aquests segons.
+const MARGE_ESCRIU_MS = 5000;
 
 function nivellsPermesos(numero) {
   if (numero <= 5) return [1];
@@ -65,6 +68,7 @@ export function iniciaJoc({
   let msRestants = DURADA_MS;
   let iniciTick = 0;
   let iniciPregunta = 0;
+  let margeFins = 0;
   let vides = VIDES;
   let punts = 0;
   let encerts = 0;
@@ -161,10 +165,15 @@ export function iniciaJoc({
       fila.append(nom, dom.createTextNode(` — ${entrada?.significat ?? ''}`));
       return fila;
     }));
+    const titolFallats = node('gameover-fallats-titol');
+    if (titolFallats) {
+      const plural = mon.nomPlural ?? 'phrasals';
+      titolFallats.textContent = `📝 ${plural[0].toUpperCase()}${plural.slice(1)} que has fallat`;
+    }
     const sense = node('gameover-sense-fallats');
     if (sense) {
       sense.hidden = fallats.size > 0;
-      sense.textContent = fallats.size > 0 ? '' : '🎉 No has fallat cap phrasal. Perfecte!';
+      sense.textContent = fallats.size > 0 ? '' : `🎉 No has fallat cap ${mon.nomSingular ?? 'phrasal'}. Perfecte!`;
     }
     const boto = node('gameover-repassa');
     if (boto) boto.hidden = fallats.size === 0;
@@ -245,7 +254,8 @@ export function iniciaJoc({
   function aturaRellotge() {
     if (intervalId !== null) {
       const ara = rellotge.ara();
-      msRestants = Math.max(0, msRestants - (ara - iniciTick));
+      const desDe = Math.max(iniciTick, Math.min(ara, margeFins));
+      msRestants = Math.max(0, msRestants - (ara - desDe));
       rellotge.atura(intervalId);
       intervalId = null;
     }
@@ -404,7 +414,7 @@ export function iniciaJoc({
     for (const fill of node('bonus-esquerra').children) fill.classList.remove('seleccionada');
     rondaBonus.seleccionat = { entry, boto };
     boto.classList.add('seleccionada');
-    node('bonus-estat').textContent = `🎯 ${mon.titol(entry)}: tria el significat`;
+    node('bonus-estat').textContent = `🎯 ${mon.titol(entry)}: ${mon.joc.textTria ?? 'tria el significat'}`;
   }
 
   function responDreta(significat, boto) {
@@ -508,7 +518,9 @@ export function iniciaJoc({
     intervalId = rellotge.cada(250, () => {
       if (!actiu || acabat || bloquejat) return;
       const ara = rellotge.ara();
-      msRestants = Math.max(0, msRestants - (ara - iniciTick));
+      // Durant el marge d'escriure, el temps no compta.
+      const desDe = Math.max(iniciTick, Math.min(ara, margeFins));
+      msRestants = Math.max(0, msRestants - (ara - desDe));
       iniciTick = ara;
       mostraTemps();
       if (msRestants === 0) acaba('temps');
@@ -523,7 +535,21 @@ export function iniciaJoc({
     node('joc-tipus').textContent = mon.joc.etiquetes[pregunta.tipus] ?? Object.values(mon.joc.etiquetes)[0];
     preguntaNode.setAttribute('lang', pregunta.tipus === 'C' ? 'ca' : 'en');
 
-    if (pregunta.tipus === 'B') {
+    if (Array.isArray(pregunta.enunciat)) {
+      // Enunciat genèric (mons nous): trossos de text, en negreta, en anglès o forats.
+      preguntaNode.setAttribute('lang', 'ca');
+      preguntaNode.replaceChildren(...pregunta.enunciat.map((tros) => {
+        if (!tros.forat && !tros.fort && !tros.lang && !tros.suau) return dom.createTextNode(tros.text);
+        const element = dom.createElement(tros.forat || tros.fort ? 'strong' : 'span');
+        if (tros.forat) element.classList.add('forat');
+        if (tros.suau) element.classList.add('enunciat-pista');
+        if (tros.lang) element.setAttribute('lang', tros.lang);
+        element.textContent = tros.text;
+        return element;
+      }));
+      traduccioNode.textContent = pregunta.traduccio ?? '';
+      traduccioNode.hidden = !pregunta.traduccio;
+    } else if (pregunta.tipus === 'B') {
       const trossos = pregunta.forat.split('___');
       preguntaNode.textContent = '';
       preguntaNode.replaceChildren(
@@ -554,6 +580,21 @@ export function iniciaJoc({
       preguntaNode.textContent = pregunta.phrasal;
       traduccioNode.textContent = '';
       traduccioNode.hidden = true;
+    }
+
+    const escriu = node('joc-escriu');
+    const opcionsNode = node('joc-opcions');
+    if (escriu) escriu.hidden = !pregunta.escriu;
+    if (opcionsNode) opcionsNode.hidden = Boolean(pregunta.escriu);
+    if (pregunta.escriu) {
+      const input = node('joc-escriu-input');
+      if (input) {
+        input.value = '';
+        input.disabled = false;
+        input.classList.remove('encert', 'erronia');
+        input.focus?.();
+      }
+      margeFins = rellotge.ara() + MARGE_ESCRIU_MS;
     }
 
     node('joc-opcions').replaceChildren(...pregunta.opcions.map((text, index) => {
@@ -596,10 +637,23 @@ export function iniciaJoc({
 
   function respon(index, boto) {
     if (!actiu || bloquejat || acabat) return;
-    bloquejat = true;
-    const segons = (rellotge.ara() - iniciPregunta) / 1000;
+    resol(pregunta.opcions[index] === pregunta.correcta, boto);
+  }
 
-    if (pregunta.opcions[index] === pregunta.correcta) {
+  // Minijoc ✍️: valen totes les formes correctes (learnt/learned).
+  function respostaEscrita(text) {
+    if (!actiu || bloquejat || acabat || !pregunta?.escriu) return;
+    const input = node('joc-escriu-input');
+    if (input) input.disabled = true;
+    resol(esFormaCorrecta(text, pregunta.correctes ?? [pregunta.correcta]), input);
+  }
+
+  function resol(esEncert, boto) {
+    bloquejat = true;
+    const marge = pregunta.escriu ? MARGE_ESCRIU_MS / 1000 : 0;
+    const segons = Math.max(0, (rellotge.ara() - iniciPregunta) / 1000 - marge);
+
+    if (esEncert) {
       const multiplicadorAnterior = multiplicador(ratxa);
       ratxa += 1;
       millorRatxa = Math.max(millorRatxa, ratxa);
@@ -611,7 +665,7 @@ export function iniciaJoc({
         soJoc.pujada?.();
         mostraPujadaMultiplicador();
       }
-      boto.classList.add('encert');
+      boto?.classList.add('encert');
       mostraFraseEncert();
       mostraPuntsVolants(guanyats, boto);
       mostraCap();
@@ -624,11 +678,11 @@ export function iniciaJoc({
       return;
     }
 
-    boto.classList.add('erronia');
+    boto?.classList.add('erronia');
     soJoc.error?.();
     fallats.add(pregunta.id);
     const correctIndex = pregunta.opcions.indexOf(pregunta.correcta);
-    node('joc-opcions').children[correctIndex]?.classList.add('correcta');
+    if (correctIndex >= 0) node('joc-opcions').children[correctIndex]?.classList.add('correcta');
     errors += 1;
     vides = Math.max(0, vides - 1);
     ratxa = 0;
@@ -704,6 +758,11 @@ export function iniciaJoc({
     actiu = false;
     bloquejat = true;
   }
+
+  node('joc-escriu')?.addEventListener('submit', (esdeveniment) => {
+    esdeveniment.preventDefault?.();
+    respostaEscrita(node('joc-escriu-input')?.value ?? '');
+  });
 
   node('gameover-rejuga')?.addEventListener('click', () => {
     atura();

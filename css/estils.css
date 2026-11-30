@@ -1302,3 +1302,22 @@ kbd {
 /* Diccionari: consell (irregulars i connectors) */
 .diccionari-nota { color: var(--groc); font-size: 14px; }
 .diccionari-nota s { color: var(--vermell); }
+
+/* Joc: minijoc ✍️ Escriu-la i pistes de l'enunciat */
+.joc-escriu { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.joc-escriu-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--cian);
+  border-radius: var(--radi);
+  background: rgba(0, 229, 255, .08);
+  color: var(--text);
+  font: 900 20px var(--font-cos);
+  text-align: center;
+}
+.joc-escriu-input.encert { border-color: var(--verd); color: var(--verd); }
+.joc-escriu-input.erronia { border-color: var(--vermell); color: var(--vermell); }
+.joc-escriu .boto { flex: 0 0 auto; min-height: 52px; }
+.enunciat-pista { color: var(--text-suau); font-weight: 700; }

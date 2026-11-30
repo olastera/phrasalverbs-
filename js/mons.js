@@ -1,5 +1,8 @@
 import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=19';
 import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=19';
+import {
+  generaCompletaFrase, generaEscriuForma, generaParellesIrregulars, generaTriaForma
+} from './preguntes-irregulars.js?v=19';
 
 // Grups de filtres compartits entre mons.
 function grupResultats(entrades, estat) {
@@ -120,7 +123,14 @@ export const MON_IRREGULARS = {
   semblants: (e) => e.confusions ?? [],
   // Al diccionari: l'exemple del participi i el consell.
   extres: (e) => [{ exempleMarcat: e.exempleMarcatParticipi, traduccio: e.traduccioParticipi }],
-  nota: (e) => e.nota ?? ''
+  nota: (e) => e.nota ?? '',
+  joc: {
+    generadors: { T: generaTriaForma, F: generaCompletaFrase, E: generaEscriuForma },
+    etiquetes: { T: '🎯 Tria la forma', F: '🧩 Completa la frase', E: '✍️ Escriu-la' },
+    parelles: generaParellesIrregulars,
+    textBonus: '⚡ Uneix cada verb amb el seu participi',
+    textTria: 'tria el participi'
+  }
 };
 
 export const MONS_APP = {
