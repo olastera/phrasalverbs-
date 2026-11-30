@@ -1,5 +1,5 @@
 // Minijocs del món 🔁 irregulars. Funcions pures: reben les entrades de contingut/irregulars.json.
-import { barreja, generaParelles } from './preguntes.js?v=20';
+import { barreja, generaParelles } from './preguntes.js?v=21';
 
 const NOMS_TEMPS = { passat: 'passat', participi: 'participi' };
 

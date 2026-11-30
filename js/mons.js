@@ -1,8 +1,11 @@
-import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=20';
-import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=20';
+import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=21';
+import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=21';
 import {
   generaCompletaFrase, generaEscriuForma, generaParellesIrregulars, generaTriaForma
-} from './preguntes-irregulars.js?v=20';
+} from './preguntes-irregulars.js?v=21';
+import {
+  FUNCIONS, generaCompleta, generaFuncio, generaParellesConnectors, generaSubstitueix
+} from './preguntes-connectors.js?v=21';
 
 // Grups de filtres compartits entre mons.
 function grupResultats(entrades, estat) {
@@ -137,17 +140,73 @@ export const MON_IRREGULARS = {
   }
 };
 
+export const REGISTRES = { formal: '🎩 Formal', neutre: '🙂 Neutre', informal: '😎 Informal' };
+
+// Agrupa per un camp en l'ordre de les etiquetes, només els grups que tenen entrades.
+function grupPer(entrades, titol, prefix, camp, etiquetes) {
+  return {
+    titol,
+    opcions: Object.keys(etiquetes)
+      .map((valor) => [valor, entrades.filter((e) => e[camp] === valor).length])
+      .filter(([, quantitat]) => quantitat > 0)
+      .map(([valor, quantitat]) => [`${prefix}:${valor}`, etiquetes[valor], quantitat])
+  };
+}
+
+export const MON_CONNECTORS = {
+  id: 'connectors',
+  nom: 'Connectors',
+  nomPlural: 'connectors',
+  nomSingular: 'connector',
+  emoji: '🔗',
+  disponible: true,
+  subtitol: 'Connectors per a la redacció de la PAU ✍️',
+  pistaDiccionari: 'Cerca en anglès o en català. Tots els connectors al teu abast. 🔍',
+  grupProgres: { titol: '🧭 Progrés per funció', valor: (e) => FUNCIONS[e.funcio] ?? e.funcio },
+  fitxer: 'connectors',
+  entrades: (conjunt) => conjunt?.connectors ?? [],
+  titol: (e) => e.connector,
+  pronuncia: (e) => e.connector,
+  targeta: (e) => ({
+    davant: { pregunta: '🔗 Què vol dir?', titol: e.connector, text: e.forat },
+    darrere: {
+      etiqueta: `${FUNCIONS[e.funcio] ?? e.funcio} · ${REGISTRES[e.registre] ?? e.registre}`,
+      significat: e.significat,
+      sinonim: (e.equivalents ?? []).join(', '),
+      exempleMarcat: e.exempleMarcat,
+      traduccio: e.traduccio
+    }
+  }),
+  filtra: (entrades, filtre, estat) => {
+    if (filtre?.startsWith('funcio:')) return entrades.filter((e) => e.funcio === filtre.slice(7));
+    if (filtre?.startsWith('registre:')) return entrades.filter((e) => e.registre === filtre.slice(9));
+    return filtraConjunt(entrades, filtre, estat);
+  },
+  grupsFiltres: (entrades, estat = {}) => [
+    grupResultats(entrades, estat),
+    grupPer(entrades, '🧭 Per funció', 'funcio', 'funcio', FUNCIONS),
+    grupPer(entrades, '🎩 Per registre', 'registre', 'registre', REGISTRES),
+    grupNivells(entrades, estat)
+  ],
+  campsCerca: (e) => [e.connector, (e.equivalents ?? []).join(' '), e.significat, e.exemple, e.traduccio],
+  // Els equivalents són textos: es busquen els connectors de la llista que diuen el mateix.
+  semblants: (e, entrades = []) => {
+    const textos = new Set((e.equivalents ?? []).map((text) => text.toLowerCase()));
+    return entrades.filter((altre) => textos.has(altre.connector.toLowerCase())).map((altre) => altre.id);
+  },
+  nota: (e) => e.nota ?? '',
+  joc: {
+    generadors: { A: generaFuncio, B: generaCompleta, C: generaSubstitueix },
+    etiquetes: { A: '🧭 Quina funció té?', B: '🧩 Completa la frase', C: '🔁 Substitueix' },
+    parelles: generaParellesConnectors,
+    textBonus: '⚡ Uneix cada connector amb el seu significat'
+  }
+};
+
 export const MONS_APP = {
   phrasals: MON_PHRASALS,
   irregulars: MON_IRREGULARS,
-  connectors: {
-    id: 'connectors',
-    nom: 'Connectors',
-    emoji: '🔗',
-    disponible: false,
-    subtitol: 'Connectors per a la redacció de la PAU ✍️',
-    fitxer: 'connectors'
-  }
+  connectors: MON_CONNECTORS
 };
 
 export function monPerId(id) {

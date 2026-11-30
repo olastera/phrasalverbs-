@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const base = new URL('../js/', import.meta.url).href;
-const carrega = (nom) => import(`${base}${nom}.js?v=20`);
+const carrega = (nom) => import(`${base}${nom}.js?v=21`);
 const irregulars = JSON.parse(readFileSync(new URL('../contingut/irregulars.json', import.meta.url), 'utf8')).irregulars;
 const { iniciaJoc } = await carrega('joc');
 const pi = await carrega('preguntes-irregulars');

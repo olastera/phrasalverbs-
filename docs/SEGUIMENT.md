@@ -81,7 +81,9 @@
 | 9.3 | Diccionari: comptador, exemple del participi, consells (`pintaNota`) | ✅ Claude (`6e36b1e`): quota d'opencode esgotada |
 | 9.4–9.8 | Minijocs: 🎯 Tria, 🧩 Completa, ✍️ Escriu-la (5 s de marge), ⚡ Parelles | ✅ Claude (`48565b9`) |
 | 9.9 | Món obert, textos per món (diccionari, Progrés per patró), `?v=20`, SW, README | ✅ Claude |
-| 10.x | 🔗 Connectors | ⬜ |
+| 10.1–10.2 | Descriptor dels connectors (targeta, filtres per funció/registre/nivell, cerca, semblants per equivalents, consells) | ✅ Claude |
+| 10.3–10.6 | Minijocs: 🧭 Quina funció té?, 🧩 Completa (majúscula a l'inici), 🔁 Substitueix, ⚡ Parelles | ✅ Claude |
+| 10.7 | Món obert, `?v=21`, SW, README | ✅ Claude |
 | Futur | Codi de classe al rànquing, mode examen | ⬜ |
 
 ## 🔍 Errors trobats a les revisions (perquè no tornin)
@@ -140,11 +142,8 @@
 
 ## ⏭️ Pas següent
 
-**Bloc 9 acabat** (2026-11-30): el món 🔁 irregulars està obert. La quota gratuïta d'opencode es va
-esgotar a la 9.3 (tots els models free, també big-pickle): les fases 9.3–9.9 les ha fet Claude.
-1. L'Oscar prova al mòbil a https://pi.iespai.com/phrasalverbs/ (canviar a 🔁 Irregulars: targetes,
-   filtres per patró, joc amb ✍️ Escriu-la, diccionari, Progrés, rànquing propi) → `./deploy-phrasalverbs.sh`.
-2. Bloc 10: 🔗 connectors.
+**Bloc 10 acabat** (2026-11-30): els tres mons oberts. Blocs 8–9 desplegats a les 20:40; bloc 10
+pendent de prova de l'Oscar a https://pi.iespai.com/phrasalverbs/ → `./deploy-phrasalverbs.sh` → push.
 
 ## 📌 Pendents fora del codi
 

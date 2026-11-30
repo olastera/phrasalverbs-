@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const base = new URL('../js/', import.meta.url).href;
-const filtres = await import(`${base}filtres.js?v=20`);
-const progres = await import(`${base}progres.js?v=20`);
-const repas = await import(`${base}repas.js?v=20`);
+const filtres = await import(`${base}filtres.js?v=21`);
+const progres = await import(`${base}progres.js?v=21`);
+const repas = await import(`${base}repas.js?v=21`);
 const dadesReals = JSON.parse(readFileSync(new URL('../contingut/phrasals.json', import.meta.url), 'utf8'));
 
 function fills(node) {

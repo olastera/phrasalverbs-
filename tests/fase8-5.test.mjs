@@ -5,9 +5,9 @@ import { readFileSync } from 'node:fs';
 const arrel = new URL('../', import.meta.url);
 const base = new URL('../js/', import.meta.url).href;
 const llegir = (nom) => readFileSync(new URL(nom, arrel), 'utf8');
-const carregaDiccionari = () => import(`${base}diccionari.js?v=20`);
-const progres = await import(`${base}progres.js?v=20`);
-const { MON_PHRASALS } = await import(`${base}mons.js?v=20`);
+const carregaDiccionari = () => import(`${base}diccionari.js?v=21`);
+const progres = await import(`${base}progres.js?v=21`);
+const { MON_PHRASALS } = await import(`${base}mons.js?v=21`);
 const dadesReals = JSON.parse(llegir('contingut/phrasals.json')).phrasals;
 
 function fills(node) {

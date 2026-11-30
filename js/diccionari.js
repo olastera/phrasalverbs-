@@ -1,8 +1,8 @@
-import { NIVELLS, ordenaPerLeitner } from './dades.js?v=20';
-import { alternaPreferit } from './progres.js?v=20';
-import { pintaExempleMarcat, pintaNota, renderFiltres } from './filtres.js?v=20';
-import { registra } from './analitica.js?v=20';
-import { MON_PHRASALS } from './mons.js?v=20';
+import { NIVELLS, ordenaPerLeitner } from './dades.js?v=21';
+import { alternaPreferit } from './progres.js?v=21';
+import { pintaExempleMarcat, pintaNota, renderFiltres } from './filtres.js?v=21';
+import { registra } from './analitica.js?v=21';
+import { MON_PHRASALS } from './mons.js?v=21';
 
 const ICONES_CAIXA = ['🆕', '😵', '🤔', '🧠'];
 const TEXTOS_CAIXA = [
@@ -60,11 +60,11 @@ export function semblantsDe(entrades, id, mon = MON_PHRASALS) {
   const ids = new Set(entrades.map((entry) => entry.id));
   const trobats = new Set();
   const entrada = entrades.find((entry) => entry.id === id);
-  for (const relacionat of mon.semblants(entrada) ?? []) {
+  for (const relacionat of mon.semblants(entrada, entrades) ?? []) {
     if (relacionat !== id && ids.has(relacionat)) trobats.add(relacionat);
   }
   for (const entry of entrades) {
-    if (entry.id !== id && (mon.semblants(entry) ?? []).includes(id)) trobats.add(entry.id);
+    if (entry.id !== id && (mon.semblants(entry, entrades) ?? []).includes(id)) trobats.add(entry.id);
   }
   return [...trobats]
     .map((relacionat) => entrades.find((entry) => entry.id === relacionat))

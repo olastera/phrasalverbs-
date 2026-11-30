@@ -1,6 +1,6 @@
 # 🦸 Phrasal Hero
 
-**Aprèn els *phrasal verbs* i els verbs irregulars de la PAU jugant.** Una web-app en català, d'estil
+**Aprèn els *phrasal verbs*, els verbs irregulars i els connectors de la PAU jugant.** Una web-app en català, d'estil
 màquina recreativa, pensada per als alumnes de 2n de Batxillerat que preparen l'examen d'anglès de les
 PAU a Catalunya.
 
@@ -17,8 +17,7 @@ PAU a Catalunya.
 ## 🎮 Què hi ha dins
 
 ### 🌍 Mons
-A l'Inici tries què vols practicar: **🦸 Phrasals**, **🔁 Irregulars** o **🔗 Connectors** (aquest
-últim, aviat). Cada món té les seves targetes, el seu joc, el seu diccionari i el seu rànquing, i el
+A l'Inici tries què vols practicar: **🦸 Phrasals**, **🔁 Irregulars** o **🔗 Connectors**. Cada món té les seves targetes, el seu joc, el seu diccionari i el seu rànquing, i el
 progrés de cada món es guarda per separat.
 
 ### 🔁 Verbs irregulars
@@ -35,6 +34,22 @@ ABA *come-came-come*, ABC *go-went-gone*) i per nivell. Al joc hi ha quatre mini
 
 Les respostes falses són errors reals dels alumnes (*bringed*, *bought* en lloc de *brought*), i mai
 no pot sortir com a falsa una forma que també sigui correcta.
+
+### 🔗 Connectors
+**74 connectors** per a la redacció (*however*, *moreover*, *despite*, *although*...), amb el
+significat, la funció, el registre (formal, neutre o informal), un exemple amb traducció, els
+equivalents i consells sobre els errors típics. Es poden filtrar per funció, per registre i per nivell.
+Al joc:
+
+| Minijoc | Què has de fer |
+|---|---|
+| 🧭 **Quina funció té?** | *however* → ⚖️ Contrast, ➕ Addició, ➡️ Conseqüència...? |
+| 🧩 **Completa la frase** | *The exam was difficult. ___, most students passed.* (amb majúscula si toca) |
+| 🔁 **Substitueix** | Quin connector pot substituir el de la frase? |
+| ⚡ **Parelles** | Ronda bonus: aparella cada connector amb el seu significat. |
+
+Les opcions falses són trampes revisades a mà (*although* en lloc de *despite*), que és el que avalua
+la PAU.
 
 ### 📚 Repassar
 Targetes que es giren (*flashcards*) amb **repetició espaiada** (sistema Leitner de 3 caixes).
@@ -90,8 +105,8 @@ verb base. El progrés es guarda al navegador (`localStorage`), no en cap servid
 - Cada entrada inclou el significat en català, un sinònim en anglès, un exemple, la frase amb el
   forat i la traducció. També porta llistes de phrasals semblants i de partícules prohibides, perquè
   les respostes falses no puguin ser correctes per casualitat.
-- També hi ha **74 connectors** (*however*, *moreover*...) a `contingut/connectors.json`, per al món
-  🔗 Connectors que arribarà aviat.
+- **74 connectors** (*however*, *moreover*...) a `contingut/connectors.json`, amb funció, registre,
+  equivalents i distractors revisats a mà.
 
 Les dades es generen amb els scripts de `tools/` (`gen_phrasals.py`, `gen_irregulars.py`,
 `gen_connectors.py`). No
@@ -116,6 +131,7 @@ phrasalverbs/
 │   ├── repas.js            targetes i Leitner
 │   ├── preguntes.js        funcions pures: preguntes, distractors i punts
 │   ├── preguntes-irregulars.js  minijocs dels verbs irregulars
+│   ├── preguntes-connectors.js  minijocs dels connectors
 │   ├── joc.js              pantalla de joc, rellotge i animacions
 │   ├── frases.js           frases i emojis del joc
 │   ├── so.js               sons generats amb Web Audio (sense fitxers d'àudio)
@@ -189,7 +205,6 @@ vella.
 
 ## 🗺️ Què ve ara
 
-- 🔗 Món dels **connectors** (les dades ja hi són).
 - 🏫 Codi de classe opcional al rànquing, per fer taules per grup.
 - 📝 Mode examen: 20 preguntes sense temps, amb nota sobre 10.
 

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const arrel = new URL('../', import.meta.url);
 const base = new URL('../js/', import.meta.url).href;
 const llegir = (nom) => readFileSync(new URL(nom, arrel), 'utf8');
-const mons = await import(`${base}mons.js?v=20`);
+const mons = await import(`${base}mons.js?v=21`);
 
 function elementFake(tag = 'div') {
   const classes = new Set();
@@ -57,19 +57,22 @@ function domFake() {
   return { nodes, document };
 }
 
-test('opcionsSelector retorna els tres mons en ordre; irregulars ja és disponible (fase 9.9)', () => {
-  const actius = { phrasals: [true, false, false], irregulars: [false, true, false], xyz: [true, false, false] };
+test('opcionsSelector retorna els tres mons en ordre, tots disponibles (fase 10.7)', () => {
+  const actius = {
+    phrasals: [true, false, false], irregulars: [false, true, false],
+    connectors: [false, false, true], xyz: [true, false, false]
+  };
   for (const [monActiu, esperat] of Object.entries(actius)) {
     const opcions = mons.opcionsSelector(monActiu);
     assert.equal(opcions.length, 3);
     assert.deepEqual(opcions.map((opcio) => opcio.id), ['phrasals', 'irregulars', 'connectors']);
     assert.deepEqual(opcions.map((opcio) => opcio.text), ['🦸 Phrasals', '🔁 Irregulars', '🔗 Connectors']);
     assert.deepEqual(opcions.map((opcio) => opcio.actiu), esperat);
-    assert.deepEqual(opcions.map((opcio) => opcio.disponible), [true, true, false]);
+    assert.deepEqual(opcions.map((opcio) => opcio.disponible), [true, true, true]);
   }
 });
 
-test('el selector pinta les opcions amb aria-pressed i 🔜 als mons que arriben', () => {
+test('el selector pinta les opcions amb aria-pressed (cap món amb 🔜)', () => {
   const dom = domFake();
   const contenidor = dom.document.getElementById('selector-mons');
   contenidor.replaceChildren(...mons.opcionsSelector('phrasals').map((opcio) => {
@@ -84,7 +87,7 @@ test('el selector pinta les opcions amb aria-pressed i 🔜 als mons que arriben
   assert.equal(contenidor.children.length, 3);
   assert.deepEqual(
     contenidor.children.map((boto) => boto.textContent),
-    ['🦸 Phrasals', '🔁 Irregulars', '🔗 Connectors 🔜']
+    ['🦸 Phrasals', '🔁 Irregulars', '🔗 Connectors']
   );
   assert.deepEqual(
     contenidor.children.map((boto) => boto.getAttribute('aria-pressed')),
@@ -92,7 +95,7 @@ test('el selector pinta les opcions amb aria-pressed i 🔜 als mons que arriben
   );
   assert.equal(contenidor.children[0].classList.contains('mon-aviat'), false);
   assert.equal(contenidor.children[1].classList.contains('mon-aviat'), false);
-  assert.equal(contenidor.children[2].classList.contains('mon-aviat'), true);
+  assert.equal(contenidor.children[2].classList.contains('mon-aviat'), false);
 });
 
 test('index.html té el selector de mons i el subtítol amb id', () => {
@@ -107,12 +110,12 @@ test('app.js prepara el món desat, passa mon als mòduls i recarrega en canviar
   const app = llegir('js/app.js');
   assert.match(app, /monPerId/);
   assert.match(app, /opcionsSelector/);
-  assert.match(app, /from '\.\/mons\.js\?v=20'/);
+  assert.match(app, /from '\.\/mons\.js\?v=21'/);
   assert.match(app, /vistaMon/);
   assert.match(app, /canviaMon/);
-  assert.match(app, /from '\.\/progres\.js\?v=20'/);
+  assert.match(app, /from '\.\/progres\.js\?v=21'/);
   assert.match(app, /fixaMon/);
-  assert.match(app, /from '\.\/analitica\.js\?v=20'/);
+  assert.match(app, /from '\.\/analitica\.js\?v=21'/);
   assert.match(app, /carregaConjunt\(mon\.fitxer\)/);
   assert.match(app, /iniciaRepas\(\{[\s\S]{0,120}?\bmon\b/);
   assert.match(app, /iniciaDiccionari\(\{[\s\S]{0,160}?\bmon\b/);

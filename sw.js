@@ -1,5 +1,5 @@
 /* Phrasal Hero — service worker (fase 5) */
-const CACHE = 'phrasalhero-v20';
+const CACHE = 'phrasalhero-v21';
 const SHELL = [
   './',
   'index.html',
@@ -7,26 +7,28 @@ const SHELL = [
   'icon-192.png',
   'icon-512.png',
   'apple-touch-icon.png',
-  'css/estils.css?v=20',
-  'js/app.js?v=20',
-  'js/analitica.js?v=20',
-  'js/dades.js?v=20',
-  'js/filtres.js?v=20',
-  'js/diccionari.js?v=20',
-  'js/frases.js?v=20',
-  'js/joc.js?v=20',
-  'js/mons.js?v=20',
-  'js/paraulotes.js?v=20',
-  'js/preguntes.js?v=20',
-  'js/preguntes-irregulars.js?v=20',
-  'js/progres.js?v=20',
-  'js/ranking.js?v=20',
-  'js/repas.js?v=20',
-  'js/so.js?v=20',
-  'fonts/nunito-latin.woff2?v=20',
-  'fonts/press-start-2p-400-latin.woff2?v=20',
+  'css/estils.css?v=21',
+  'js/app.js?v=21',
+  'js/analitica.js?v=21',
+  'js/dades.js?v=21',
+  'js/filtres.js?v=21',
+  'js/diccionari.js?v=21',
+  'js/frases.js?v=21',
+  'js/joc.js?v=21',
+  'js/mons.js?v=21',
+  'js/paraulotes.js?v=21',
+  'js/preguntes.js?v=21',
+  'js/preguntes-connectors.js?v=21',
+  'js/preguntes-irregulars.js?v=21',
+  'js/progres.js?v=21',
+  'js/ranking.js?v=21',
+  'js/repas.js?v=21',
+  'js/so.js?v=21',
+  'fonts/nunito-latin.woff2?v=21',
+  'fonts/press-start-2p-400-latin.woff2?v=21',
   'contingut/phrasals.json?v=3',
-  'contingut/irregulars.json?v=3'
+  'contingut/irregulars.json?v=3',
+  'contingut/connectors.json?v=3'
 ];
 
 self.addEventListener('install', (event) => {
