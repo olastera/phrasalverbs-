@@ -21,6 +21,11 @@ Pots triar què repasses: tots, els teus ⭐ preferits, 😵 els que falles, o f
 (*get*, *take*, *put*...), per tema o per nivell. A la cara del darrere hi ha el significat en
 català, un sinònim en anglès, una frase d'exemple i la seva traducció.
 
+Per començar, toca un filtre: el botó es torna rosa i hi posa **▶️ Començar**. Toca'l una altra
+vegada i comença el repàs (el botó gran de sota els filtres també funciona). Mentre repasses, el
+botó de dalt **← Repassar** et torna als filtres. Si deixes una sessió a mitges, queda desada i, quan
+tornes a entrar, pots continuar-la o començar-ne una de nova.
+
 Amb el teclat: `Espai` gira la targeta, `←` *encara no*, `→` *me'l sé*.
 
 ### 🕹️ Jugar
@@ -103,7 +108,7 @@ phrasalverbs/
 
 - **Sense dependències:** ni npm, ni bundlers, ni passos de compilació. Els fitxers es pugen tal
   qual al servidor.
-- **Mòduls ES** de JavaScript, amb versió a les URL (`?v=15`) perquè les memòries cau no serveixin
+- **Mòduls ES** de JavaScript, amb versió a les URL (`?v=N`) perquè les memòries cau no serveixin
   fitxers vells.
 - **Rutes relatives** a tot arreu: l'app funciona dins de qualsevol carpeta.
 
