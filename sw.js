@@ -1,5 +1,5 @@
 /* Phrasal Hero — service worker (fase 5) */
-const CACHE = 'phrasalhero-v17';
+const CACHE = 'phrasalhero-v18';
 const SHELL = [
   './',
   'index.html',
@@ -7,22 +7,22 @@ const SHELL = [
   'icon-192.png',
   'icon-512.png',
   'apple-touch-icon.png',
-  'css/estils.css?v=17',
-  'js/app.js?v=17',
-  'js/analitica.js?v=17',
-  'js/dades.js?v=17',
-  'js/filtres.js?v=17',
-  'js/diccionari.js?v=17',
-  'js/frases.js?v=17',
-  'js/joc.js?v=17',
-  'js/paraulotes.js?v=17',
-  'js/preguntes.js?v=17',
-  'js/progres.js?v=17',
-  'js/ranking.js?v=17',
-  'js/repas.js?v=17',
-  'js/so.js?v=17',
-  'fonts/nunito-latin.woff2?v=17',
-  'fonts/press-start-2p-400-latin.woff2?v=17',
+  'css/estils.css?v=18',
+  'js/app.js?v=18',
+  'js/analitica.js?v=18',
+  'js/dades.js?v=18',
+  'js/filtres.js?v=18',
+  'js/diccionari.js?v=18',
+  'js/frases.js?v=18',
+  'js/joc.js?v=18',
+  'js/paraulotes.js?v=18',
+  'js/preguntes.js?v=18',
+  'js/progres.js?v=18',
+  'js/ranking.js?v=18',
+  'js/repas.js?v=18',
+  'js/so.js?v=18',
+  'fonts/nunito-latin.woff2?v=18',
+  'fonts/press-start-2p-400-latin.woff2?v=18',
   'contingut/phrasals.json?v=3'
 ];
 

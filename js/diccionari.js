@@ -1,7 +1,7 @@
-import { NIVELLS, TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=17';
-import { alternaPreferit } from './progres.js?v=17';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=17';
-import { registra } from './analitica.js?v=17';
+import { NIVELLS, TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=18';
+import { alternaPreferit } from './progres.js?v=18';
+import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=18';
+import { registra } from './analitica.js?v=18';
 
 const ICONES_CAIXA = ['🆕', '😵', '🤔', '🧠'];
 const TEXTOS_CAIXA = [

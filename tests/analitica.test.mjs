@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { iniciaAnalitica, registra, registraPantalla, GA_ID } from '../js/analitica.js?v=17';
+import { iniciaAnalitica, registra, registraPantalla, GA_ID } from '../js/analitica.js?v=18';
 
 function finestraFalsa(hostname) {
   const afegits = [];

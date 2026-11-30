@@ -7,11 +7,11 @@ import {
   generaPreguntaC,
   multiplicador,
   puntsEncert
-} from './preguntes.js?v=17';
-import { estatPerDefecte, registraPartida } from './progres.js?v=17';
-import { creaSo } from './so.js?v=17';
-import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=17';
-import { registra } from './analitica.js?v=17';
+} from './preguntes.js?v=18';
+import { estatPerDefecte, registraPartida } from './progres.js?v=18';
+import { creaSo } from './so.js?v=18';
+import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=18';
+import { registra } from './analitica.js?v=18';
 
 const DURADA_MS = DURADA_SEGONS * 1000;
 const PAUSA_ENCERT_MS = 400;

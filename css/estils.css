@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/press-start-2p-400-latin.woff2?v=17') format('woff2');
+  src: url('../fonts/press-start-2p-400-latin.woff2?v=18') format('woff2');
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=17') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=18') format('woff2');
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=17') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=18') format('woff2');
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=17') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=18') format('woff2');
 }
 
 :root {
@@ -355,6 +355,14 @@ a { color: var(--cian); }
   background: var(--groc);
   color: #241200;
   box-shadow: 0 0 16px rgba(255, 225, 77, .35);
+}
+
+.xip.xip-comenca[aria-pressed="true"] {
+  border-color: var(--rosa);
+  background: linear-gradient(135deg, var(--rosa), #a41067);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 46, 151, .55);
+  animation: bategar 1.2s ease-in-out infinite;
 }
 
 .xip-compta { color: var(--text-suau); font-size: 12px; }

@@ -1,11 +1,11 @@
-import { carregaConjunt, comptaPerVerb } from './dades.js?v=17';
-import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte } from './progres.js?v=17';
-import { iniciaRepas } from './repas.js?v=17';
-import { iniciaDiccionari } from './diccionari.js?v=17';
-import { iniciaJoc } from './joc.js?v=17';
-import { creaSo } from './so.js?v=17';
-import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=17';
-import { iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=17';
+import { carregaConjunt, comptaPerVerb } from './dades.js?v=18';
+import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte } from './progres.js?v=18';
+import { iniciaRepas } from './repas.js?v=18';
+import { iniciaDiccionari } from './diccionari.js?v=18';
+import { iniciaJoc } from './joc.js?v=18';
+import { creaSo } from './so.js?v=18';
+import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=18';
+import { iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=18';
 
 const PANTALLES = ['inici', 'repas', 'joc', 'gameover', 'inicials', 'ranking', 'diccionari', 'progres'];
 const NOMBRE = new Intl.NumberFormat('ca-ES');
@@ -294,7 +294,7 @@ window.addEventListener('hashchange', mostraPantalla);
 function registraServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const registre = navigator.serviceWorker.register('sw.js?v=17');
+    const registre = navigator.serviceWorker.register('sw.js?v=18');
     registre.catch((error) => console.warn('SW no registrat', error));
   } catch (error) {
     console.warn('SW no registrat', error);

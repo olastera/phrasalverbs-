@@ -1,11 +1,11 @@
-import { TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=17';
+import { TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=18';
 import {
   actualitzaLeitner, alternaPreferit, desaRepasEnCurs,
   llegeixRepasEnCurs, registraActivitat
-} from './progres.js?v=17';
-import { fraseEncert, fraseError } from './frases.js?v=17';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=17';
-import { registra } from './analitica.js?v=17';
+} from './progres.js?v=18';
+import { fraseEncert, fraseError } from './frases.js?v=18';
+import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=18';
+import { registra } from './analitica.js?v=18';
 
 const LIMIT = 20;
 
@@ -47,7 +47,8 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
     resultat: node('resultat-repas'),
     resum: node('repas-resum'),
     resumText: node('repas-resum-text'),
-    repassaFallats: node('repas-repassa-fallats')
+    repassaFallats: node('repas-repassa-fallats'),
+    tornar: node('repas-tornar')
   };
 
   const perId = new Map(phrasals.map((entry) => [entry.id, entry]));
@@ -73,6 +74,10 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
       enCanvi: (valor) => {
         filtre = valor;
         actualitzaComptador();
+      },
+      alComencar: (valor) => {
+        filtre = valor;
+        comenca();
       }
     });
     actualitzaComptador();
@@ -84,7 +89,24 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
     elements.comenca.textContent = `▶️ Comença (${total} targetes)`;
   }
 
+  // Dins d'una sessió o del resum, "← Inici" torna a l'inici del repàs (els filtres).
+  function actualitzaTornar(dinsRepas) {
+    if (!elements.tornar) return;
+    elements.tornar.textContent = dinsRepas ? '← Repassar' : '← Inici';
+    elements.tornar.setAttribute('href', dinsRepas ? '#repas' : '#inici');
+  }
+
+  function tornaAlsFiltres() {
+    // La sessió continua desada: si hi tornes, et sortirà el bàner per continuar-la.
+    sessio = null;
+    actual = null;
+    vista = 'prep';
+    mostraPrep();
+    globalThis.scrollTo?.({ top: 0 });
+  }
+
   function mostraPrep() {
+    actualitzaTornar(false);
     elements.preparacio.hidden = false;
     elements.sessio.hidden = true;
     elements.resum.hidden = true;
@@ -93,6 +115,7 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
   }
 
   function mostraBanner(sessioDesada) {
+    actualitzaTornar(false);
     elements.preparacio.hidden = true;
     elements.sessio.hidden = true;
     elements.resum.hidden = true;
@@ -138,6 +161,8 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
   }
 
   function mostraSessio() {
+    actualitzaTornar(true);
+    globalThis.scrollTo?.({ top: 0 });
     elements.preparacio.hidden = true;
     elements.continua.hidden = true;
     elements.resum.hidden = true;
@@ -165,6 +190,7 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
     registra('repas_acabat', { encerts: sessio.ok, errors: sessio.ko, filtre: String(sessio.filtre ?? '') });
     desaRepasEnCurs(estat, null);
     desa();
+    actualitzaTornar(true);
     elements.sessio.hidden = true;
     elements.resum.hidden = false;
     elements.resumText.textContent = `✅ ${sessio.ok} · ❌ ${sessio.ko}`;
@@ -203,6 +229,11 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
   }
 
   elements.comenca.addEventListener('click', () => comenca());
+  elements.tornar?.addEventListener('click', (esdeveniment) => {
+    if (vista === 'prep') return;
+    esdeveniment.preventDefault();
+    tornaAlsFiltres();
+  });
   elements.botoContinuar.addEventListener('click', () => {
     sessio = llegeixRepasEnCurs(estat);
     if (!sessio) {
@@ -266,6 +297,7 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
       if (sessioDesada && !mateixaSessio) mostraBanner(sessioDesada);
       else if (vista === 'sessio' && sessio) mostraSessio();
       else if (vista === 'resum' && sessio) {
+        actualitzaTornar(true);
         elements.preparacio.hidden = true;
         elements.resum.hidden = false;
         elements.sessio.hidden = true;
