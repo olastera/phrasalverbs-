@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const base = new URL('../js/', import.meta.url).href;
-const mons = await import(`${base}mons.js?v=21`);
-const preguntes = await import(`${base}preguntes.js?v=21`);
+const mons = await import(`${base}mons.js?v=22`);
+const preguntes = await import(`${base}preguntes.js?v=22`);
 
 const conjunt = JSON.parse(await readFile(new URL('../contingut/phrasals.json', import.meta.url), 'utf8'));
 const dades = conjunt.phrasals;

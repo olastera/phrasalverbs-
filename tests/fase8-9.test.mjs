@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const arrel = new URL('../', import.meta.url);
 const base = new URL('../js/', import.meta.url).href;
 const llegir = (nom) => readFileSync(new URL(nom, arrel), 'utf8');
-const mons = await import(`${base}mons.js?v=21`);
+const mons = await import(`${base}mons.js?v=22`);
 
 function elementFake(tag = 'div') {
   const classes = new Set();
@@ -110,12 +110,12 @@ test('app.js prepara el món desat, passa mon als mòduls i recarrega en canviar
   const app = llegir('js/app.js');
   assert.match(app, /monPerId/);
   assert.match(app, /opcionsSelector/);
-  assert.match(app, /from '\.\/mons\.js\?v=21'/);
+  assert.match(app, /from '\.\/mons\.js\?v=22'/);
   assert.match(app, /vistaMon/);
   assert.match(app, /canviaMon/);
-  assert.match(app, /from '\.\/progres\.js\?v=21'/);
+  assert.match(app, /from '\.\/progres\.js\?v=22'/);
   assert.match(app, /fixaMon/);
-  assert.match(app, /from '\.\/analitica\.js\?v=21'/);
+  assert.match(app, /from '\.\/analitica\.js\?v=22'/);
   assert.match(app, /carregaConjunt\(mon\.fitxer\)/);
   assert.match(app, /iniciaRepas\(\{[\s\S]{0,120}?\bmon\b/);
   assert.match(app, /iniciaDiccionari\(\{[\s\S]{0,160}?\bmon\b/);

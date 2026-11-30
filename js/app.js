@@ -1,12 +1,12 @@
-import { carregaConjunt } from './dades.js?v=21';
-import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte, vistaMon, canviaMon } from './progres.js?v=21';
-import { monPerId, opcionsSelector } from './mons.js?v=21';
-import { iniciaRepas } from './repas.js?v=21';
-import { iniciaDiccionari } from './diccionari.js?v=21';
-import { iniciaJoc } from './joc.js?v=21';
-import { creaSo } from './so.js?v=21';
-import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=21';
-import { fixaMon, iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=21';
+import { carregaConjunt } from './dades.js?v=22';
+import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte, vistaMon, canviaMon } from './progres.js?v=22';
+import { monPerId, opcionsSelector } from './mons.js?v=22';
+import { iniciaRepas } from './repas.js?v=22';
+import { iniciaDiccionari } from './diccionari.js?v=22';
+import { iniciaJoc } from './joc.js?v=22';
+import { creaSo } from './so.js?v=22';
+import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=22';
+import { fixaMon, iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=22';
 
 const PANTALLES = ['inici', 'repas', 'joc', 'gameover', 'inicials', 'ranking', 'diccionari', 'progres'];
 const NOMBRE = new Intl.NumberFormat('ca-ES');
@@ -343,7 +343,7 @@ window.addEventListener('hashchange', mostraPantalla);
 function registraServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const registre = navigator.serviceWorker.register('sw.js?v=21');
+    const registre = navigator.serviceWorker.register('sw.js?v=22');
     registre.catch((error) => console.warn('SW no registrat', error));
   } catch (error) {
     console.warn('SW no registrat', error);

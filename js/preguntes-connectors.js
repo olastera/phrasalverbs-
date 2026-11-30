@@ -1,6 +1,6 @@
 // Minijocs del món 🔗 connectors. Funcions pures: reben les entrades de contingut/connectors.json.
 // Només es fan servir els distractors revisats a mà de les dades (mai se n'inventen).
-import { barreja, generaParelles } from './preguntes.js?v=21';
+import { barreja, generaParelles } from './preguntes.js?v=22';
 
 export const FUNCIONS = {
   addicio: '➕ Addició', contrast: '⚖️ Contrast', causa: '🔍 Causa',

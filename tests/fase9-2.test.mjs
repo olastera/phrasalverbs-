@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const base = new URL('../js/', import.meta.url).href;
-const mons = await import(`${base}mons.js?v=21`);
-const diccionari = await import(`${base}diccionari.js?v=21`);
-const progres = await import(`${base}progres.js?v=21`);
-const repas = await import(`${base}repas.js?v=21`);
+const mons = await import(`${base}mons.js?v=22`);
+const diccionari = await import(`${base}diccionari.js?v=22`);
+const progres = await import(`${base}progres.js?v=22`);
+const repas = await import(`${base}repas.js?v=22`);
 
 const conjunt = JSON.parse(readFileSync(new URL('../contingut/irregulars.json', import.meta.url), 'utf8'));
 const dades = conjunt.irregulars;

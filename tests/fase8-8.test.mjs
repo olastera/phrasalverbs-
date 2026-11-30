@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const base = new URL('../js/', import.meta.url).href;
-const carrega = (nom) => import(`${base}${nom}.js?v=21`);
+const carrega = (nom) => import(`${base}${nom}.js?v=22`);
 const { creaClientRanking } = await carrega('ranking');
 const { registra, fixaMon } = await carrega('analitica');
 

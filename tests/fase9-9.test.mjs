@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const arrel = new URL('../', import.meta.url);
 const llegir = (nom) => readFileSync(new URL(nom, arrel), 'utf8');
-const mons = await import(new URL('../js/mons.js?v=21', import.meta.url).href);
+const mons = await import(new URL('../js/mons.js?v=22', import.meta.url).href);
 const phrasals = JSON.parse(llegir('contingut/phrasals.json')).phrasals;
 const irregulars = JSON.parse(llegir('contingut/irregulars.json')).irregulars;
 

@@ -1,11 +1,11 @@
-import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=21';
-import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=21';
+import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=22';
+import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=22';
 import {
   generaCompletaFrase, generaEscriuForma, generaParellesIrregulars, generaTriaForma
-} from './preguntes-irregulars.js?v=21';
+} from './preguntes-irregulars.js?v=22';
 import {
   FUNCIONS, generaCompleta, generaFuncio, generaParellesConnectors, generaSubstitueix
-} from './preguntes-connectors.js?v=21';
+} from './preguntes-connectors.js?v=22';
 
 // Grups de filtres compartits entre mons.
 function grupResultats(entrades, estat) {

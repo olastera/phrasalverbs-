@@ -1,4 +1,4 @@
-import { MON_PHRASALS } from './mons.js?v=21';
+import { MON_PHRASALS } from './mons.js?v=22';
 
 export function pintaExempleMarcat(desti, exempleMarcat) {
   const trossos = String(exempleMarcat ?? '').split('**');

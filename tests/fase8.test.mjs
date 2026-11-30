@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const base = new URL('../js/', import.meta.url).href;
-const progres = await import(`${base}progres.js?v=21`);
+const progres = await import(`${base}progres.js?v=22`);
 
 function storageFake(initial = {}) {
   const map = new Map(Object.entries(initial));

@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/press-start-2p-400-latin.woff2?v=21') format('woff2');
+  src: url('../fonts/press-start-2p-400-latin.woff2?v=22') format('woff2');
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=21') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=22') format('woff2');
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=21') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=22') format('woff2');
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('../fonts/nunito-latin.woff2?v=21') format('woff2');
+  src: url('../fonts/nunito-latin.woff2?v=22') format('woff2');
 }
 
 :root {
@@ -543,7 +543,18 @@ a { color: var(--cian); }
 }
 
 .targeta-sinonim::before { content: '🔁 '; }
-.targeta-traduccio::before { content: '🇦🇩 '; }
+/* Senyera dibuixada (no hi ha emoji estàndard): 9 franges, 5 grogues i 4 vermelles. */
+.targeta-traduccio::before {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  height: .8em;
+  margin-right: .4em;
+  vertical-align: -.05em;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #fcdd09 0 11.111%, #da121a 11.111% 22.222%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
+}
 
 .targeta-exemple {
   margin: 4px 0 0;

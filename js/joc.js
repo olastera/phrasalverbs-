@@ -3,13 +3,13 @@ import {
   VIDES,
   multiplicador,
   puntsEncert
-} from './preguntes.js?v=21';
-import { MON_PHRASALS } from './mons.js?v=21';
-import { esFormaCorrecta } from './preguntes-irregulars.js?v=21';
-import { estatPerDefecte, registraPartida } from './progres.js?v=21';
-import { creaSo } from './so.js?v=21';
-import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=21';
-import { registra } from './analitica.js?v=21';
+} from './preguntes.js?v=22';
+import { MON_PHRASALS } from './mons.js?v=22';
+import { esFormaCorrecta } from './preguntes-irregulars.js?v=22';
+import { estatPerDefecte, registraPartida } from './progres.js?v=22';
+import { creaSo } from './so.js?v=22';
+import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=22';
+import { registra } from './analitica.js?v=22';
 
 const DURADA_MS = DURADA_SEGONS * 1000;
 const PAUSA_ENCERT_MS = 400;
