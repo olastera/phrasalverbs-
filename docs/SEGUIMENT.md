@@ -130,8 +130,8 @@
 - Aruba (30/11): després de publicar, `/phrasalverbs/` (la carpeta) va continuar servint
   l'`index.html` vell (`x-aruba-cache: HIT`) mentre `index.html` i els JS ja eren nous; HTML vell +
   JS nou petava pel selector de mons. **Solució:** `app.js` comprova cada element abans de fer-lo
-  servir (`ed47bc6`). Pendent de decidir: `.htaccess` amb `Cache-Control: no-cache` per a
-  `index.html`, com a `/webs` i `/volei`.
+  servir (`ed47bc6`) i `.htaccess` amb `Cache-Control: no-cache` per a `index.html`, `sw.js` i el
+  manifest (desplegat el 30/11 a les 21:05, com a `/webs` i `/volei`).
 
 - Icones (5): Pillow no llegeix `.woff2` i va caure a la font per defecte → "P" blanca i deformada.
   **Solució (Claude):** la "P" es dibuixa en pixel-art amb rectangles a `tools/gen_icones.py`.
@@ -163,8 +163,7 @@ README reorganitzat per mons (`792b9a9`).
   (`6b0dd62b0f883e6c3eea44ee`).
 
 Pendent:
-1. `.htaccess` sense memòria cau per a `index.html`, `sw.js` i el manifest (vegeu errors trobats).
-2. Futur: codi de classe al rànquing, mode examen.
+1. Futur: codi de classe al rànquing, mode examen.
 
 ## 📌 Pendents fora del codi
 

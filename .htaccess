@@ -1,0 +1,10 @@
+# El proxy d'Aruba pot servir un index.html antic després de publicar (x-aruba-cache: HIT).
+# La pàgina, el service worker i el manifest sempre s'han de demanar de nou al servidor.
+# (Els JS i el CSS porten ?v=N i ja es renoven sols.)
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+</IfModule>
