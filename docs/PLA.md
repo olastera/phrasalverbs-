@@ -705,17 +705,11 @@ Les fases marcades 🔒 les fa Claude.
 | Fase | Què | Qui |
 |---|---|---|
 | 8.1 🔒 | Progrés per món a `js/progres.js` (`MONS`, `vistaMon`, `canviaMon`) | Claude ✅ |
-| 8.3 | `js/mons.js`: descriptor del món phrasals | opencode |
-| 8.4 | `repas.js` + `filtres.js` reben el món | opencode |
-| 8.5 | `diccionari.js` rep el món | opencode |
-| 8.6 | `joc.js` rep els generadors del món | opencode |
-| 8.7 | `api/ranking.php`: columna `mon` i `top` per món | opencode (revisió de seguretat de Claude) |
-| 8.8 | `ranking.js` i analítica envien `mon` | opencode |
-| 8.9 | Selector de mons a l'Inici | opencode |
-| 8.10 | `sw.js` i `?v=19` | opencode |
-| 9.1 🔒 | Dades dels irregulars | Claude |
-| 9.2–9.9 | Món irregulars: targeta i filtres, diccionari, 4 minijocs, activar-lo | opencode |
-| 10.1–10.7 | Món connectors: targeta i filtres, diccionari, 3 minijocs + parelles, activar-lo | opencode |
+| 8.3–8.10 | Descriptor, repàs, diccionari, joc, API, rànquing, selector, versions | opencode ✅ |
+| 9.1 🔒 | Dades dels irregulars | Claude ✅ |
+| 9.2 | Descriptor del món irregulars | opencode ✅ |
+| 9.3–9.9 | Diccionari, 4 minijocs i activació del món | Claude ✅ (quota d'opencode esgotada) |
+| 10.1–10.7 | Món connectors: targeta i filtres, diccionari, 3 minijocs + parelles, activar-lo | Claude ✅ |
 
 **Progrés per món (fase 8.1, ja feta).** El progrés dels phrasals continua a l'arrel de l'estat
 (com abans, i així no cal migrar res del que ja tenen desat els alumnes). Els altres mons són a

@@ -80,10 +80,11 @@
 | 9.2 | Descriptor del món irregulars (targeta, filtres per patró, cerca) | ✅ opencode (`a48ebb5`) |
 | 9.3 | Diccionari: comptador, exemple del participi, consells (`pintaNota`) | ✅ Claude (`6e36b1e`): quota d'opencode esgotada |
 | 9.4–9.8 | Minijocs: 🎯 Tria, 🧩 Completa, ✍️ Escriu-la (5 s de marge), ⚡ Parelles | ✅ Claude (`48565b9`) |
-| 9.9 | Món obert, textos per món (diccionari, Progrés per patró), `?v=20`, SW, README | ✅ Claude |
+| 9.9 | Món obert, textos per món (diccionari, Progrés per patró), `?v=20`, SW, README | ✅ Claude (`5949c31`), desplegat 2026-11-30 20:40 |
 | 10.1–10.2 | Descriptor dels connectors (targeta, filtres per funció/registre/nivell, cerca, semblants per equivalents, consells) | ✅ Claude |
 | 10.3–10.6 | Minijocs: 🧭 Quina funció té?, 🧩 Completa (majúscula a l'inici), 🔁 Substitueix, ⚡ Parelles | ✅ Claude |
-| 10.7 | Món obert, `?v=21`, SW, README | ✅ Claude |
+| 10.7 | Món obert, `?v=21`, SW, README | ✅ Claude (`34b172e`) |
+| — | Senyera dibuixada amb CSS davant de la traducció (abans 🇦🇩), `?v=22` | ✅ Claude (`3f9999d`), desplegat 2026-11-30 20:49 |
 | Futur | Codi de classe al rànquing, mode examen | ⬜ |
 
 ## 🔍 Errors trobats a les revisions (perquè no tornin)
@@ -121,6 +122,17 @@
 - Camins duplicats (encert / error) que fan el mateix: el de l'error no comprovava la ronda bonus.
   **Norma:** un sol punt de pas a la pregunta següent (`continuaDespresPregunta`).
 
+- Opencode amb la quota gratuïta esgotada (30/11, a la 9.3): **no falla, es penja** després de la
+  capçalera `> build · <model>`. Passa amb tots els models free (deepseek, mimo, big-pickle).
+  **Com detectar-ho:** `~/.local/share/opencode/log/opencode.log` diu "Free usage limit reached".
+- `pkill -f "<patró>"` també mata la mateixa ordre de shell que el conté. **Norma:** buscar el PID
+  amb `ps` i fer `kill <pid>`.
+- Aruba (30/11): després de publicar, `/phrasalverbs/` (la carpeta) va continuar servint
+  l'`index.html` vell (`x-aruba-cache: HIT`) mentre `index.html` i els JS ja eren nous; HTML vell +
+  JS nou petava pel selector de mons. **Solució:** `app.js` comprova cada element abans de fer-lo
+  servir (`ed47bc6`). Pendent de decidir: `.htaccess` amb `Cache-Control: no-cache` per a
+  `index.html`, com a `/webs` i `/volei`.
+
 - Icones (5): Pillow no llegeix `.woff2` i va caure a la font per defecte → "P" blanca i deformada.
   **Solució (Claude):** la "P" es dibuixa en pixel-art amb rectangles a `tools/gen_icones.py`.
 
@@ -142,11 +154,20 @@
 
 ## ⏭️ Pas següent
 
-**Bloc 10 acabat** (2026-11-30): els tres mons oberts. Blocs 8–9 desplegats a les 20:40; bloc 10
-pendent de prova de l'Oscar a https://pi.iespai.com/phrasalverbs/ → `./deploy-phrasalverbs.sh` → push.
+**Fet el 2026-11-30:** blocs 8, 9 i 10 desplegats (els tres mons oberts, `?v=22`), push a GitHub,
+README reorganitzat per mons (`792b9a9`).
+- Post del blog **publicat**: https://www.iespai.com/2026/11/30/phrasal-hero-joc-phrasal-verbs-pau/
+  (id 3376; imatge destacada nova amb els tres mons, `phrasal-hero-tres-mons.png`).
+- Carrusel de 5 diapositives (`docs/posts/2026-11-phrasal-hero/carrusel/` al repo d'Iespai)
+  enviat amb Publora a Instagram (`6b0dd6280f883e6c3eea4444`) i LinkedIn
+  (`6b0dd62b0f883e6c3eea44ee`).
+
+Pendent:
+1. `.htaccess` sense memòria cau per a `index.html`, `sw.js` i el manifest (vegeu errors trobats).
+2. Futur: codi de classe al rànquing, mode examen.
 
 ## 📌 Pendents fora del codi
 
-- Enllaçar Phrasal Hero des d'algun lloc d'iespai.com quan estigui publicat.
+- Enllaçar Phrasal Hero des d'algun lloc d'iespai.com (el post ja és publicat).
 - El projecte és al repo d'Iespai (des del commit `0fd6955`). Decidir si més endavant va a un
   repo propi (com Sender).
