@@ -10,6 +10,23 @@ export function pintaExempleMarcat(desti, exempleMarcat) {
   }));
 }
 
+// Consell amb *cursiva* i ~~ratllat~~ (error típic), sense innerHTML.
+export function pintaNota(desti, text) {
+  const nodes = [];
+  const patro = /~~(.+?)~~|\*(.+?)\*/g;
+  const font = String(text ?? '');
+  let ultim = 0;
+  for (const coincidencia of font.matchAll(patro)) {
+    if (coincidencia.index > ultim) nodes.push(document.createTextNode(font.slice(ultim, coincidencia.index)));
+    const element = document.createElement(coincidencia[1] !== undefined ? 's' : 'em');
+    element.textContent = coincidencia[1] ?? coincidencia[2];
+    nodes.push(element);
+    ultim = coincidencia.index + coincidencia[0].length;
+  }
+  if (ultim < font.length) nodes.push(document.createTextNode(font.slice(ultim)));
+  desti.replaceChildren(...nodes);
+}
+
 export const TEXT_XIP_COMENCA = '▶️ Començar';
 
 // Si es passa `alComencar`, el xip triat es converteix en el botó "▶️ Començar"

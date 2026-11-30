@@ -1298,3 +1298,7 @@ kbd {
   .joc-ratxa.pop, .gameover-record { animation: none; }
   .casella-inicials.activa, .ranking-fila.ressaltada { animation: none; }
 }
+
+/* Diccionari: consell (irregulars i connectors) */
+.diccionari-nota { color: var(--groc); font-size: 14px; }
+.diccionari-nota s { color: var(--vermell); }

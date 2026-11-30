@@ -1,6 +1,6 @@
 import { NIVELLS, ordenaPerLeitner } from './dades.js?v=19';
 import { alternaPreferit } from './progres.js?v=19';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=19';
+import { pintaExempleMarcat, pintaNota, renderFiltres } from './filtres.js?v=19';
 import { registra } from './analitica.js?v=19';
 import { MON_PHRASALS } from './mons.js?v=19';
 
@@ -239,6 +239,27 @@ export function iniciaDiccionari({
     traduccio.textContent = d.traduccio ?? '';
     fitxa.append(traduccio);
 
+    for (const extra of mon.extres?.(entry) ?? []) {
+      const exempleExtra = document.createElement('p');
+      exempleExtra.className = 'diccionari-exemple';
+      exempleExtra.setAttribute('lang', 'en');
+      pintaExempleMarcat(exempleExtra, extra.exempleMarcat ?? '');
+      if (ambVeu()) exempleExtra.append(creaBotoVeu(String(extra.exempleMarcat ?? '').replaceAll('**', '')));
+      const traduccioExtra = document.createElement('p');
+      traduccioExtra.textContent = extra.traduccio ?? '';
+      fitxa.append(exempleExtra, traduccioExtra);
+    }
+
+    const textNota = mon.nota?.(entry) ?? '';
+    if (textNota) {
+      const nota = document.createElement('p');
+      nota.className = 'diccionari-nota';
+      const cos = document.createElement('span');
+      pintaNota(cos, textNota);
+      nota.append(document.createTextNode('💡 '), cos);
+      fitxa.append(nota);
+    }
+
     const etiquetes = document.createElement('div');
     etiquetes.className = 'diccionari-etiquetes';
     etiquetes.append(
@@ -326,13 +347,13 @@ export function iniciaDiccionari({
   function render() {
     const trobats = resultats();
     const ambFiltre = Boolean(consulta) || filtre !== 'tots';
-    elements.compta.textContent = `${trobats.length} ${ambFiltre ? 'resultats' : 'phrasals'}`;
+    elements.compta.textContent = `${trobats.length} ${ambFiltre ? 'resultats' : (mon.nomPlural ?? 'phrasals')}`;
     elements.repassa.textContent = trobats.length > 20 ? "📚 Repassa'n 20" : '📚 Repassa aquests';
     elements.repassa.disabled = trobats.length === 0;
     elements.buit.hidden = trobats.length !== 0;
     elements.buitQuery.textContent = consulta;
     elements.buit.replaceChildren(
-      document.createTextNode('🤷 Cap phrasal amb «'),
+      document.createTextNode(`🤷 Cap ${mon.nomSingular ?? 'phrasal'} amb «`),
       elements.buitQuery,
       document.createTextNode('». Prova-ho en anglès o en català.')
     );

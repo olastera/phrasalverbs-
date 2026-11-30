@@ -26,6 +26,7 @@ export const MON_PHRASALS = {
   id: 'phrasals',
   nom: 'Phrasals',
   nomPlural: 'phrasals',
+  nomSingular: 'phrasal',
   emoji: '🦸',
   disponible: true,
   subtitol: 'Domina els phrasal verbs per a la PAU 💪',
@@ -82,6 +83,7 @@ export const MON_IRREGULARS = {
   id: 'irregulars',
   nom: 'Irregulars',
   nomPlural: 'verbs',
+  nomSingular: 'verb',
   emoji: '🔁',
   disponible: false, // s'activa a la fase 9.9
   subtitol: 'Els verbs irregulars: go, went, gone 💥',
@@ -115,7 +117,10 @@ export const MON_IRREGULARS = {
   ],
   campsCerca: (e) => [e.infinitiu, e.passat.join(' '), e.participi.join(' '), e.significat,
     e.exemplePassat, e.exempleParticipi, e.traduccioPassat, e.traduccioParticipi],
-  semblants: (e) => e.confusions ?? []
+  semblants: (e) => e.confusions ?? [],
+  // Al diccionari: l'exemple del participi i el consell.
+  extres: (e) => [{ exempleMarcat: e.exempleMarcatParticipi, traduccio: e.traduccioParticipi }],
+  nota: (e) => e.nota ?? ''
 };
 
 export const MONS_APP = {
