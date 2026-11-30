@@ -1,8 +1,8 @@
-import { NIVELLS, ordenaPerLeitner } from './dades.js?v=19';
-import { alternaPreferit } from './progres.js?v=19';
-import { pintaExempleMarcat, pintaNota, renderFiltres } from './filtres.js?v=19';
-import { registra } from './analitica.js?v=19';
-import { MON_PHRASALS } from './mons.js?v=19';
+import { NIVELLS, ordenaPerLeitner } from './dades.js?v=20';
+import { alternaPreferit } from './progres.js?v=20';
+import { pintaExempleMarcat, pintaNota, renderFiltres } from './filtres.js?v=20';
+import { registra } from './analitica.js?v=20';
+import { MON_PHRASALS } from './mons.js?v=20';
 
 const ICONES_CAIXA = ['🆕', '😵', '🤔', '🧠'];
 const TEXTOS_CAIXA = [

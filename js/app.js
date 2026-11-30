@@ -1,12 +1,12 @@
-import { carregaConjunt, comptaPerVerb } from './dades.js?v=19';
-import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte, vistaMon, canviaMon } from './progres.js?v=19';
-import { monPerId, opcionsSelector } from './mons.js?v=19';
-import { iniciaRepas } from './repas.js?v=19';
-import { iniciaDiccionari } from './diccionari.js?v=19';
-import { iniciaJoc } from './joc.js?v=19';
-import { creaSo } from './so.js?v=19';
-import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=19';
-import { fixaMon, iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=19';
+import { carregaConjunt } from './dades.js?v=20';
+import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte, vistaMon, canviaMon } from './progres.js?v=20';
+import { monPerId, opcionsSelector } from './mons.js?v=20';
+import { iniciaRepas } from './repas.js?v=20';
+import { iniciaDiccionari } from './diccionari.js?v=20';
+import { iniciaJoc } from './joc.js?v=20';
+import { creaSo } from './so.js?v=20';
+import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=20';
+import { fixaMon, iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=20';
 
 const PANTALLES = ['inici', 'repas', 'joc', 'gameover', 'inicials', 'ranking', 'diccionari', 'progres'];
 const NOMBRE = new Intl.NumberFormat('ca-ES');
@@ -112,6 +112,9 @@ function renderSelector() {
     return boto;
   }));
   node('subtitol-inici').textContent = mon.subtitol;
+  node('diccionari-pista').textContent = mon.pistaDiccionari;
+  node('progres-grup-titol').textContent = mon.grupProgres.titol;
+  node('diccionari-cerca').setAttribute('aria-label', `Cerca ${mon.nomPlural}`);
 }
 
 function renderResum() {
@@ -137,13 +140,20 @@ function creaBarra(valor, total, color, clase) {
 function renderProgres() {
   if (!conjunt) return;
   const comptes = { nous: 0, caixa1: 0, caixa2: 0, caixa3: 0 };
-  const dominatsPerVerb = new Map();
+  // Grups del Progrés segons el món (verb base als phrasals, patró als irregulars).
+  const grups = new Map();
   for (const entry of entrades) {
     const caixa = vista.leitner[entry.id]?.caixa ?? 0;
     const clau = caixa === 0 ? 'nous' : `caixa${caixa}`;
     comptes[clau] += 1;
-    if (caixa === 3) dominatsPerVerb.set(entry.verb, (dominatsPerVerb.get(entry.verb) ?? 0) + 1);
+    const valor = mon.grupProgres.valor(entry);
+    const grup = grups.get(valor) ?? { valor, quantitat: 0, dominats: 0 };
+    grup.quantitat += 1;
+    if (caixa === 3) grup.dominats += 1;
+    grups.set(valor, grup);
   }
+  const ordenats = [...grups.values()]
+    .sort((a, b) => b.quantitat - a.quantitat || String(a.valor).localeCompare(String(b.valor), 'ca'));
 
   const caixes = [
     ['🆕 Nous', comptes.nous, '--cian'],
@@ -163,8 +173,7 @@ function renderProgres() {
     return fila;
   }));
 
-  node('progres-verbs').replaceChildren(...comptaPerVerb(entrades).map(({ valor, quantitat }) => {
-    const dominats = dominatsPerVerb.get(valor) ?? 0;
+  node('progres-verbs').replaceChildren(...ordenats.map(({ valor, quantitat, dominats }) => {
     const fila = document.createElement('div');
     fila.className = 'verb';
     const nom = document.createElement('strong');
@@ -328,7 +337,7 @@ window.addEventListener('hashchange', mostraPantalla);
 function registraServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const registre = navigator.serviceWorker.register('sw.js?v=19');
+    const registre = navigator.serviceWorker.register('sw.js?v=20');
     registre.catch((error) => console.warn('SW no registrat', error));
   } catch (error) {
     console.warn('SW no registrat', error);

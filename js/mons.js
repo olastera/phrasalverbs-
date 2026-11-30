@@ -1,8 +1,8 @@
-import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=19';
-import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=19';
+import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=20';
+import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=20';
 import {
   generaCompletaFrase, generaEscriuForma, generaParellesIrregulars, generaTriaForma
-} from './preguntes-irregulars.js?v=19';
+} from './preguntes-irregulars.js?v=20';
 
 // Grups de filtres compartits entre mons.
 function grupResultats(entrades, estat) {
@@ -33,6 +33,8 @@ export const MON_PHRASALS = {
   emoji: '🦸',
   disponible: true,
   subtitol: 'Domina els phrasal verbs per a la PAU 💪',
+  pistaDiccionari: 'Cerca per anglès, català o sinònim. Tots els phrasals al teu abast. 🔍',
+  grupProgres: { titol: '📖 Progrés per verb base', valor: (e) => e.verb },
   fitxer: 'phrasals',
   entrades: (conjunt) => conjunt?.phrasals ?? [],
   titol: (entry) => entry.phrasal,
@@ -88,8 +90,10 @@ export const MON_IRREGULARS = {
   nomPlural: 'verbs',
   nomSingular: 'verb',
   emoji: '🔁',
-  disponible: false, // s'activa a la fase 9.9
+  disponible: true,
   subtitol: 'Els verbs irregulars: go, went, gone 💥',
+  pistaDiccionari: 'Cerca qualsevol forma (went, gone…) o en català. Tots els verbs al teu abast. 🔍',
+  grupProgres: { titol: '🔤 Progrés per patró', valor: (e) => PATRONS[e.patro] ?? e.patro },
   fitxer: 'irregulars',
   entrades: (conjunt) => conjunt?.irregulars ?? [],
   titol: (e) => e.infinitiu,

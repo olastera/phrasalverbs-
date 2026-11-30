@@ -1,12 +1,12 @@
-import { ordenaPerLeitner } from './dades.js?v=19';
-import { MON_PHRASALS } from './mons.js?v=19';
+import { ordenaPerLeitner } from './dades.js?v=20';
+import { MON_PHRASALS } from './mons.js?v=20';
 import {
   actualitzaLeitner, alternaPreferit, desaRepasEnCurs,
   llegeixRepasEnCurs, registraActivitat
-} from './progres.js?v=19';
-import { fraseEncert, fraseError } from './frases.js?v=19';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=19';
-import { registra } from './analitica.js?v=19';
+} from './progres.js?v=20';
+import { fraseEncert, fraseError } from './frases.js?v=20';
+import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=20';
+import { registra } from './analitica.js?v=20';
 
 const LIMIT = 20;
 

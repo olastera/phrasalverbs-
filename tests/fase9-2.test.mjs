@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const base = new URL('../js/', import.meta.url).href;
-const mons = await import(`${base}mons.js?v=19`);
-const diccionari = await import(`${base}diccionari.js?v=19`);
-const progres = await import(`${base}progres.js?v=19`);
-const repas = await import(`${base}repas.js?v=19`);
+const mons = await import(`${base}mons.js?v=20`);
+const diccionari = await import(`${base}diccionari.js?v=20`);
+const progres = await import(`${base}progres.js?v=20`);
+const repas = await import(`${base}repas.js?v=20`);
 
 const conjunt = JSON.parse(readFileSync(new URL('../contingut/irregulars.json', import.meta.url), 'utf8'));
 const dades = conjunt.irregulars;
@@ -125,8 +125,8 @@ test('fase 9.2: semblants de bring inclou buy', () => {
 
 test('fase 9.2: MONS_APP i monPerId', () => {
   assert.equal(mons.MONS_APP.irregulars, mons.MON_IRREGULARS);
-  assert.equal(mons.MONS_APP.irregulars.disponible, false);
-  assert.equal(mons.monPerId('irregulars'), mons.MON_PHRASALS);
+  assert.equal(mons.MONS_APP.irregulars.disponible, true); // obert a la fase 9.9
+  assert.equal(mons.monPerId('irregulars'), mons.MON_IRREGULARS);
 });
 
 test('fase 9.2: iniciaRepas mostra una targeta del món irregulars', () => {

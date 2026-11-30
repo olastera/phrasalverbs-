@@ -9,7 +9,7 @@
   <title>🦸 Phrasal Hero</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/estils.css?v=19">
+  <link rel="stylesheet" href="css/estils.css?v=20">
 </head>
 <body>
   <div class="fons" aria-hidden="true">
@@ -227,7 +227,7 @@
         <h2 id="titul-diccionari">📖 Diccionari</h2>
         <a class="boto-tornar" href="#inici">← Inici</a>
       </div>
-      <p class="pista">Cerca per anglès, català o sinònim. Tots els <strong>161 phrasals</strong> al teu abast. 🔍</p>
+      <p id="diccionari-pista" class="pista">Cerca per anglès, català o sinònim. Tots els phrasals al teu abast. 🔍</p>
       <input id="diccionari-cerca" class="diccionari-cerca" type="search" placeholder="Busca en anglès o en català…" autocomplete="off" enterkeyhint="search" aria-label="Cerca phrasals">
       <button type="button" id="diccionari-filtres-boto" class="boto boto-petit boto-filtres" aria-controls="diccionari-filtres" aria-expanded="false">🎛️ Filtres</button>
       <div id="diccionari-filtres" class="filtres" hidden></div>
@@ -248,7 +248,7 @@
       <h3 class="subtitul-seccio">🧠 Caixes Leitner</h3>
       <div id="caixes" class="caixes"></div>
 
-      <h3 class="subtitul-seccio">📖 Progrés per verb base</h3>
+      <h3 id="progres-grup-titol" class="subtitul-seccio">📖 Progrés per verb base</h3>
       <div id="progres-verbs" class="progres-verbs"></div>
 
       <button type="button" id="boto-esborra" class="boto boto-perill">🗑️ Esborrar el meu progrés</button>
@@ -268,6 +268,6 @@
 
   <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
 
-  <script type="module" src="js/app.js?v=19"></script>
+  <script type="module" src="js/app.js?v=20"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const base = new URL('../js/', import.meta.url).href;
-const mons = await import(`${base}mons.js?v=19`);
-const preguntes = await import(`${base}preguntes.js?v=19`);
+const mons = await import(`${base}mons.js?v=20`);
+const preguntes = await import(`${base}preguntes.js?v=20`);
 
 const conjunt = JSON.parse(await readFile(new URL('../contingut/phrasals.json', import.meta.url), 'utf8'));
 const dades = conjunt.phrasals;
@@ -56,15 +56,16 @@ test('fase 8.3: generadors del joc i parelles', () => {
   assert.equal(mons.MON_PHRASALS.joc.parelles, preguntes.generaParelles);
 });
 
-test('fase 8.3: MONS_APP té els tres mons i només phrasals està disponible', () => {
+test('fase 8.3: MONS_APP té els tres mons (connectors encara no disponible)', () => {
   assert.deepEqual(Object.keys(mons.MONS_APP), ['phrasals', 'irregulars', 'connectors']);
   assert.equal(mons.MONS_APP.phrasals.disponible, true);
-  assert.equal(mons.MONS_APP.irregulars.disponible, false);
+  assert.equal(mons.MONS_APP.irregulars.disponible, true); // obert a la fase 9.9
   assert.equal(mons.MONS_APP.connectors.disponible, false);
 });
 
 test('fase 8.3: monPerId cau a phrasals si no existeix o no està disponible', () => {
   assert.equal(mons.monPerId('phrasals'), mons.MON_PHRASALS);
-  assert.equal(mons.monPerId('irregulars'), mons.MON_PHRASALS);
+  assert.equal(mons.monPerId('irregulars'), mons.MONS_APP.irregulars);
+  assert.equal(mons.monPerId('connectors'), mons.MON_PHRASALS);
   assert.equal(mons.monPerId('xyz'), mons.MON_PHRASALS);
 });

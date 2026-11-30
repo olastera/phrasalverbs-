@@ -1,4 +1,4 @@
-import { normalitzaInicials, teParaulota } from './paraulotes.js?v=19';
+import { normalitzaInicials, teParaulota } from './paraulotes.js?v=20';
 
 const URL_API = 'api/ranking.php';
 const MIDA_CASELLES = 5;

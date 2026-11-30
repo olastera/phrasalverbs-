@@ -1,7 +1,8 @@
 # 🦸 Phrasal Hero
 
-**Aprèn els *phrasal verbs* de la PAU jugant.** Una web-app en català, d'estil màquina recreativa,
-pensada per als alumnes de 2n de Batxillerat que preparen l'examen d'anglès de les PAU a Catalunya.
+**Aprèn els *phrasal verbs* i els verbs irregulars de la PAU jugant.** Una web-app en català, d'estil
+màquina recreativa, pensada per als alumnes de 2n de Batxillerat que preparen l'examen d'anglès de les
+PAU a Catalunya.
 
 ▶️ **Juga-hi:** <https://www.iespai.com/phrasalverbs/>
 
@@ -14,6 +15,26 @@ pensada per als alumnes de 2n de Batxillerat que preparen l'examen d'anglès de 
 ---
 
 ## 🎮 Què hi ha dins
+
+### 🌍 Mons
+A l'Inici tries què vols practicar: **🦸 Phrasals**, **🔁 Irregulars** o **🔗 Connectors** (aquest
+últim, aviat). Cada món té les seves targetes, el seu joc, el seu diccionari i el seu rànquing, i el
+progrés de cada món es guarda per separat.
+
+### 🔁 Verbs irregulars
+**120 verbs** amb les tres formes (*go, went, gone*), el significat en català i dos exemples (passat i
+participi) amb traducció. Es poden filtrar per **patró** (AAA *cut-cut-cut*, ABB *buy-bought-bought*,
+ABA *come-came-come*, ABC *go-went-gone*) i per nivell. Al joc hi ha quatre minijocs:
+
+| Minijoc | Què has de fer |
+|---|---|
+| 🎯 **Tria la forma** | *Passat de bring?* → *brought*, *bringed*, *bought* o *bring*. |
+| 🧩 **Completa la frase** | *We ___ to the beach last Sunday. (go)* |
+| ✍️ **Escriu-la** | *go → ___ → gone*: l'escrius tu (valen *learnt* i *learned*). Tens 5 s de marge sense rellotge. |
+| ⚡ **Parelles** | Ronda bonus: aparella cada verb amb el seu participi. |
+
+Les respostes falses són errors reals dels alumnes (*bringed*, *bought* en lloc de *brought*), i mai
+no pot sortir com a falsa una forma que també sigui correcta.
 
 ### 📚 Repassar
 Targetes que es giren (*flashcards*) amb **repetició espaiada** (sistema Leitner de 3 caixes).
@@ -62,15 +83,18 @@ verb base. El progrés es guarda al navegador (`localStorage`), no en cap servid
 
 ## 📖 El contingut
 
+- **120 verbs irregulars** (`contingut/irregulars.json`), en 3 nivells, amb exemples, traducció,
+  patró, verbs que es confonen (*lie/lay*, *bring/buy*...) i consells.
 - **161 phrasal verbs** de 67 verbs base, en 11 temes i 3 nivells de dificultat
   (`contingut/phrasals.json`).
 - Cada entrada inclou el significat en català, un sinònim en anglès, un exemple, la frase amb el
   forat i la traducció. També porta llistes de phrasals semblants i de partícules prohibides, perquè
   les respostes falses no puguin ser correctes per casualitat.
-- També hi ha **74 connectors** (*however*, *moreover*...) a `contingut/connectors.json`, preparats
-  per a una secció futura.
+- També hi ha **74 connectors** (*however*, *moreover*...) a `contingut/connectors.json`, per al món
+  🔗 Connectors que arribarà aviat.
 
-Les dades es generen amb els scripts de `tools/` (`gen_phrasals.py`, `gen_connectors.py`). No
+Les dades es generen amb els scripts de `tools/` (`gen_phrasals.py`, `gen_irregulars.py`,
+`gen_connectors.py`). No
 s'editen a mà.
 
 ---
@@ -87,9 +111,11 @@ phrasalverbs/
 ├── js/
 │   ├── app.js              arrencada, navegació entre pantalles, registre del service worker
 │   ├── dades.js            càrrega de contingut/*.json
+│   ├── mons.js             descriptor de cada món (targeta, filtres, cerca, minijocs)
 │   ├── progres.js          l'únic mòdul que toca el localStorage
 │   ├── repas.js            targetes i Leitner
 │   ├── preguntes.js        funcions pures: preguntes, distractors i punts
+│   ├── preguntes-irregulars.js  minijocs dels verbs irregulars
 │   ├── joc.js              pantalla de joc, rellotge i animacions
 │   ├── frases.js           frases i emojis del joc
 │   ├── so.js               sons generats amb Web Audio (sense fitxers d'àudio)
@@ -101,7 +127,7 @@ phrasalverbs/
 ├── api/
 │   ├── ranking.php         API del rànquing (PHP + SQLite)
 │   └── dades/              base de dades SQLite, tancada amb .htaccess
-├── contingut/              phrasals.json i connectors.json
+├── contingut/              phrasals.json, irregulars.json i connectors.json
 ├── tests/                  tests automàtics (node:test)
 └── tools/                  generadors de dades i d'icones (Python)
 ```
@@ -117,9 +143,9 @@ L'API (`api/ranking.php`) és un sol fitxer PHP amb PDO i SQLite:
 
 | Petició | Què fa |
 |---|---|
-| `POST ?accio=inici` | Abans de cada partida dona un *token* d'un sol ús. |
+| `POST ?accio=inici&mon=…` | Abans de cada partida dona un *token* d'un sol ús, lligat al món. |
 | `POST ?accio=guardar` | Desa `{token, inicials, punts, encerts}` si tot quadra. |
-| `GET ?accio=top&periode=setmana\|sempre` | Retorna el top 10. |
+| `GET ?accio=top&periode=setmana\|sempre&mon=…` | Retorna el top 10 d'aquell món. |
 
 Una puntuació es desa només si el token és vàlid i no s'ha fet servir, la partida ha durat un temps
 raonable i els punts són possibles amb aquells encerts (màxim 60 per encert). Les inicials passen un
@@ -163,7 +189,7 @@ vella.
 
 ## 🗺️ Què ve ara
 
-- 🔗 Secció de **connectors** (les dades ja hi són).
+- 🔗 Món dels **connectors** (les dades ja hi són).
 - 🏫 Codi de classe opcional al rànquing, per fer taules per grup.
 - 📝 Mode examen: 20 preguntes sense temps, amb nota sobre 10.
 

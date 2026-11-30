@@ -76,8 +76,11 @@
 | 8.8 | `ranking.js` (inici/top amb `mon`) i analítica (`fixaMon`, paràmetre `mon`) | ✅ opencode, revisada (224 tests) |
 | 8.9 | Selector de mons a l'Inici; l'app arrenca amb el món desat (canviar = desar + `location.reload()`) | ✅ opencode, revisada (229 tests) |
 | 8.10 | `?v=19`, memòria cau `phrasalhero-v19`, `js/mons.js` al SW, `paraulotes.js?v=12` corregit | ✅ opencode, revisada; Claude arregla un test intermitent de 3A (229 tests) |
-| 9.1 🔒 | Dades: `tools/gen_irregulars.py` → `contingut/irregulars.json` (147 verbs: 59/50/38 per nivell) | ⏳ Claude, pendent de revisió de l'Oscar |
-| 9.2–9.9 | 🔁 Món irregulars | ⬜ opencode |
+| 9.1 🔒 | Dades: `tools/gen_irregulars.py` → `contingut/irregulars.json` (120 verbs: 59/50/11) | ✅ Claude (`6af6788`) |
+| 9.2 | Descriptor del món irregulars (targeta, filtres per patró, cerca) | ✅ opencode (`a48ebb5`) |
+| 9.3 | Diccionari: comptador, exemple del participi, consells (`pintaNota`) | ✅ Claude (`6e36b1e`): quota d'opencode esgotada |
+| 9.4–9.8 | Minijocs: 🎯 Tria, 🧩 Completa, ✍️ Escriu-la (5 s de marge), ⚡ Parelles | ✅ Claude (`48565b9`) |
+| 9.9 | Món obert, textos per món (diccionari, Progrés per patró), `?v=20`, SW, README | ✅ Claude |
 | 10.x | 🔗 Connectors | ⬜ |
 | Futur | Codi de classe al rànquing, mode examen | ⬜ |
 
@@ -137,10 +140,11 @@
 
 ## ⏭️ Pas següent
 
-**Bloc 8 acabat** (2026-11-30). Fases 8.3–8.10 fetes per opencode (`opencode run --pure -m
-opencode/deepseek-v4.1-flash-free`, llançat per Claude) i revisades; encàrrecs a `docs/encarrecs/`.
-1. Bloc 8 amb commit `b939f40` (sense desplegar: es desplegarà amb els irregulars).
-2. Bloc 9: **9.1 (Claude)** dades fetes (147 verbs), pendents de la revisió de l'Oscar.
+**Bloc 9 acabat** (2026-11-30): el món 🔁 irregulars està obert. La quota gratuïta d'opencode es va
+esgotar a la 9.3 (tots els models free, també big-pickle): les fases 9.3–9.9 les ha fet Claude.
+1. L'Oscar prova al mòbil a https://pi.iespai.com/phrasalverbs/ (canviar a 🔁 Irregulars: targetes,
+   filtres per patró, joc amb ✍️ Escriu-la, diccionari, Progrés, rànquing propi) → `./deploy-phrasalverbs.sh`.
+2. Bloc 10: 🔗 connectors.
 
 ## 📌 Pendents fora del codi
 
