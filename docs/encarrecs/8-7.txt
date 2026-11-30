@@ -1,0 +1,78 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.7: el rànquing de l'API té una taula per a cada món.
+
+Fitxers que pots MODIFICAR: api/ranking.php. Fitxer que pots CREAR: tests/fase8-7.test.mjs.
+Cap altre (ni js/, ni index.html, ni api/dades/). Pots LLEGIR: tests/fase3a.test.mjs.
+MAI obris, copiïs ni modifiquis api/dades/ranking.db: és la base de dades real.
+
+Objectiu: cada puntuació pertany a un món ('phrasals', 'irregulars' o 'connectors'). Les
+puntuacions que ja hi ha a la base de dades de producció són del món 'phrasals' i NO es poden perdre.
+Les apps que encara no envien `mon` han de funcionar igual que ara (món 'phrasals').
+
+Canvis a api/ranking.php (no canviïs res més: paraulotes, temps, punts, token, transaccions i
+capçaleres queden igual):
+
+1) Constant nova: const MONS = ['phrasals', 'irregulars', 'connectors'];
+
+2) Funció nova monDemanat(): string
+   $mon = $_GET['mon'] ?? 'phrasals';
+   si !is_string($mon) o !in_array($mon, MONS, true) → error('mon_invalid');
+   retorna $mon.
+   (El món SEMPRE ve de la llista blanca; mai s'escriu a SQL concatenat: sempre amb ? preparat.)
+
+3) Migració dins bd(), just després dels CREATE TABLE que ja hi ha:
+   - Funció auxiliar teColumna(PDO $pdo, string $taula, string $columna): bool amb
+     "PRAGMA table_info($taula)" (la $taula només pot ser 'puntuacions' o 'partides', escrites
+     al codi; mai venen de l'usuari).
+   - Si a puntuacions no hi ha la columna mon:
+       ALTER TABLE puntuacions ADD COLUMN mon TEXT NOT NULL DEFAULT 'phrasals'
+   - Si a partides no hi ha la columna mon:
+       ALTER TABLE partides ADD COLUMN mon TEXT NOT NULL DEFAULT 'phrasals'
+   - CREATE INDEX IF NOT EXISTS idx_mon_punts ON puntuacions(mon, punts DESC)
+   (Les taules noves es poden crear igual que ara i que l'ALTER hi afegeixi la columna, o bé
+   posar-hi ja la columna al CREATE; el resultat ha de ser el mateix.)
+
+4) inici($pdo, $mon): desa el món a la partida:
+   INSERT INTO partides (token, inici, usat, mon) VALUES (?, ?, 0, ?)
+
+5) guardar: el món NO el decideix el client al guardar; surt del token:
+   SELECT inici, usat, mon FROM partides WHERE token = ?
+   i la puntuació s'insereix amb aquest mon:
+   INSERT INTO puntuacions (inicials, punts, encerts, creat, mon) VALUES (?, ?, ?, ?, ?)
+   posicio() rep també $mon i compta només puntuacions d'aquell món (AND mon = ?).
+
+6) top($pdo, $periode, $mon): només puntuacions d'aquell món (WHERE mon = ? [AND creat >= ?]).
+
+7) Al final del fitxer: $mon = monDemanat(); s'ha de cridar per a 'inici' i 'top' (per a
+   'guardar' no cal: el món surt del token). Per a 'inici' i 'top' un mon invàlid → 400 mon_invalid.
+
+Tests obligatoris a tests/fase8-7.test.mjs. Copia l'estructura de tests/fase3a.test.mjs
+(servidor php -S amb PHRASAL_DB apuntant a un fitxer de tests/tmp/), però:
+- fes servir el PORT 8087 (no el 8082: els fitxers de test s'executen alhora);
+- una base de dades pròpia: tests/tmp/ranking-8-7-${process.pid}.db.
+Casos:
+a) Migració: ABANS d'arrencar el servidor, crea la base de dades amb l'esquema ANTIC (taules
+   puntuacions i partides SENSE columna mon, exactament com els CREATE TABLE d'abans d'aquesta
+   fase) i una puntuació antiga ('ANNA', 500 punts). Després, top amb mon=phrasals&periode=sempre
+   la retorna i top amb mon=irregulars&periode=sempre retorna la llista buida.
+b) Sense paràmetre mon, top retorna el mateix que amb mon=phrasals.
+c) inici amb mon=irregulars + guardar (ajustant l'inici de la partida com fa fase3a perquè el
+   temps sigui vàlid) → la puntuació surt a top de irregulars i NO a top de phrasals.
+d) mon=xyz a inici i a top → HTTP 400 amb error 'mon_invalid'; mon[]=x → 400 també.
+e) Les posicions (posicioSetmana i posicioSempre) es compten dins del món: una puntuació de
+   100 punts a 'connectors' és la posició 1 encara que a 'phrasals' hi hagi 500.
+Esborra la base de dades de test al final (after), com fa fase3a.

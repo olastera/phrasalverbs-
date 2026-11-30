@@ -1,7 +1,8 @@
-import { NIVELLS, TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=18';
-import { alternaPreferit } from './progres.js?v=18';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=18';
-import { registra } from './analitica.js?v=18';
+import { NIVELLS, ordenaPerLeitner } from './dades.js?v=19';
+import { alternaPreferit } from './progres.js?v=19';
+import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=19';
+import { registra } from './analitica.js?v=19';
+import { MON_PHRASALS } from './mons.js?v=19';
 
 const ICONES_CAIXA = ['🆕', '😵', '🤔', '🧠'];
 const TEXTOS_CAIXA = [
@@ -25,50 +26,53 @@ export function normalitza(text) {
     .trim();
 }
 
-function perPhrasal(a, b) {
-  return String(a.phrasal ?? '').localeCompare(String(b.phrasal ?? ''), 'ca');
+function perTitol(a, b, mon) {
+  return String(mon.titol(a) ?? '').localeCompare(String(mon.titol(b) ?? ''), 'ca');
 }
 
-function camps(entry) {
-  return {
-    phrasal: normalitza(entry.phrasal),
-    sinonim: normalitza(entry.sinonim),
-    significat: normalitza(entry.significat),
-    exemple: normalitza(entry.exemple),
-    traduccio: normalitza(entry.traduccio)
-  };
+export function cercaEntrades(entrades, consulta, mon = MON_PHRASALS) {
+  const q = normalitza(consulta);
+  if (!q) return entrades.slice().sort((a, b) => perTitol(a, b, mon));
+  const grups = [];
+  for (const entry of entrades) {
+    const camps = mon.campsCerca(entry).map(normalitza);
+    let index;
+    if (camps[0].startsWith(q)) index = 0;
+    else if (camps[0].includes(q)) index = 1;
+    else {
+      const k = camps.findIndex((camp, i) => i > 0 && camp.includes(q));
+      if (k === -1) continue;
+      index = k + 1;
+    }
+    (grups[index] ??= []).push(entry);
+  }
+  return grups
+    .filter(Boolean)
+    .flatMap((grup) => grup.sort((a, b) => perTitol(a, b, mon)));
 }
 
 export function cercaPhrasals(phrasals, consulta) {
-  const q = normalitza(consulta);
-  if (!q) return phrasals.slice().sort(perPhrasal);
-  const grups = [[], [], [], [], [], []];
-  for (const entry of phrasals) {
-    const text = camps(entry);
-    if (text.phrasal.startsWith(q)) grups[0].push(entry);
-    else if (text.phrasal.includes(q)) grups[1].push(entry);
-    else if (text.sinonim.includes(q)) grups[2].push(entry);
-    else if (text.significat.includes(q)) grups[3].push(entry);
-    else if (text.exemple.includes(q)) grups[4].push(entry);
-    else if (text.traduccio.includes(q)) grups[5].push(entry);
+  return cercaEntrades(phrasals, consulta, MON_PHRASALS);
+}
+
+export function semblantsDe(entrades, id, mon = MON_PHRASALS) {
+  if (!entrades.some((entry) => entry.id === id)) return [];
+  const ids = new Set(entrades.map((entry) => entry.id));
+  const trobats = new Set();
+  const entrada = entrades.find((entry) => entry.id === id);
+  for (const relacionat of mon.semblants(entrada) ?? []) {
+    if (relacionat !== id && ids.has(relacionat)) trobats.add(relacionat);
   }
-  return grups.flatMap((grup) => grup.sort(perPhrasal));
+  for (const entry of entrades) {
+    if (entry.id !== id && (mon.semblants(entry) ?? []).includes(id)) trobats.add(entry.id);
+  }
+  return [...trobats]
+    .map((relacionat) => entrades.find((entry) => entry.id === relacionat))
+    .sort((a, b) => perTitol(a, b, mon));
 }
 
 export function semblants(phrasals, id) {
-  if (!phrasals.some((entry) => entry.id === id)) return [];
-  const ids = new Set(phrasals.map((entry) => entry.id));
-  const trobats = new Set();
-  const entrada = phrasals.find((entry) => entry.id === id);
-  for (const relacionat of entrada.similars ?? []) {
-    if (relacionat !== id && ids.has(relacionat)) trobats.add(relacionat);
-  }
-  for (const entry of phrasals) {
-    if (entry.id !== id && (entry.similars ?? []).includes(id)) trobats.add(entry.id);
-  }
-  return [...trobats]
-    .map((relacionat) => phrasals.find((entry) => entry.id === relacionat))
-    .sort(perPhrasal);
+  return semblantsDe(phrasals, id, MON_PHRASALS);
 }
 
 function parlaTexte(text) {
@@ -114,7 +118,7 @@ function creaEtiqueta(text, classe) {
 }
 
 export function iniciaDiccionari({
-  estat, phrasals, desa, avisa, navega, repas,
+  estat, phrasals, desa, avisa, navega, repas, mon = MON_PHRASALS,
   aleatori = Math.random, parla = parlaTexte, teVeuAnglesa = veuAnglesaDisponible
 }) {
   const elements = {
@@ -142,8 +146,8 @@ export function iniciaDiccionari({
   }
 
   function resultats() {
-    const filtrats = filtraConjunt(phrasals, filtre, estat);
-    return consulta ? cercaPhrasals(filtrats, consulta) : filtrats;
+    const filtrats = mon.filtra(phrasals, filtre, estat);
+    return consulta ? cercaEntrades(filtrats, consulta, mon) : filtrats;
   }
 
   function caixaDe(entry) {
@@ -155,6 +159,7 @@ export function iniciaDiccionari({
       contenidor: elements.filtres,
       phrasals,
       estat,
+      mon,
       filtre,
       enCanvi: (valor) => {
         filtre = valor;
@@ -196,43 +201,48 @@ export function iniciaDiccionari({
     fitxa.className = 'diccionari-fitxa';
     fitxa.hidden = true;
 
+    const d = mon.targeta(entry).darrere;
+    const exempleText = d.exempleMarcat ?? `**${mon.titol(entry)}**`;
+
     const cap = document.createElement('div');
     cap.className = 'diccionari-fitxa-cap';
     const nom = document.createElement('strong');
     nom.className = 'diccionari-phrasal';
-    nom.textContent = entry.phrasal;
+    nom.textContent = mon.titol(entry);
     nom.setAttribute('lang', 'en');
     cap.append(nom);
-    if (ambVeu()) cap.append(creaBotoVeu(entry.phrasal));
+    if (ambVeu()) cap.append(creaBotoVeu(mon.pronuncia(entry)));
     fitxa.append(cap);
 
     const significat = document.createElement('p');
-    significat.textContent = entry.significat;
+    significat.textContent = d.significat;
     fitxa.append(significat);
 
-    const sinonim = document.createElement('p');
-    sinonim.append(document.createTextNode('≈ '));
-    const sinonimText = document.createElement('span');
-    sinonimText.textContent = entry.sinonim ?? '';
-    sinonimText.setAttribute('lang', 'en');
-    sinonim.append(sinonimText);
-    fitxa.append(sinonim);
+    if (d.sinonim) {
+      const sinonim = document.createElement('p');
+      sinonim.append(document.createTextNode('≈ '));
+      const sinonimText = document.createElement('span');
+      sinonimText.textContent = d.sinonim;
+      sinonimText.setAttribute('lang', 'en');
+      sinonim.append(sinonimText);
+      fitxa.append(sinonim);
+    }
 
     const exemple = document.createElement('p');
     exemple.className = 'diccionari-exemple';
     exemple.setAttribute('lang', 'en');
-    pintaExempleMarcat(exemple, entry.exempleMarcat ?? `**${entry.phrasal}**`);
-    if (ambVeu()) exemple.append(creaBotoVeu(entry.exemple));
+    pintaExempleMarcat(exemple, exempleText);
+    if (ambVeu()) exemple.append(creaBotoVeu(exempleText.replaceAll('**', '')));
     fitxa.append(exemple);
 
     const traduccio = document.createElement('p');
-    traduccio.textContent = entry.traduccio ?? '';
+    traduccio.textContent = d.traduccio ?? '';
     fitxa.append(traduccio);
 
     const etiquetes = document.createElement('div');
     etiquetes.className = 'diccionari-etiquetes';
     etiquetes.append(
-      creaEtiqueta(TEMES[entry.tema] ?? entry.tema, 'etiqueta-tema'),
+      creaEtiqueta(d.etiqueta, 'etiqueta-tema'),
       creaEtiqueta(NIVELLS[entry.nivell] ?? String(entry.nivell), 'etiqueta-nivell'),
       creaEtiqueta(TEXTOS_CAIXA[caixaDe(entry)], 'etiqueta-caixa')
     );
@@ -250,7 +260,7 @@ export function iniciaDiccionari({
     });
     fitxa.append(estrella);
 
-    const relacionats = semblants(phrasals, entry.id);
+    const relacionats = semblantsDe(phrasals, entry.id, mon);
     if (relacionats.length > 0) {
       const seccio = document.createElement('div');
       seccio.className = 'diccionari-semblants';
@@ -258,7 +268,7 @@ export function iniciaDiccionari({
       titol.textContent = '🔗 Es confon amb:';
       seccio.append(titol);
       for (const related of relacionats) {
-        const enllaç = creaBoto(related.phrasal, 'boto-petit');
+        const enllaç = creaBoto(mon.titol(related), 'boto-petit');
         enllaç.setAttribute('lang', 'en');
         enllaç.addEventListener('click', () =>obreSemblant(related.id));
         seccio.append(enllaç);
@@ -282,7 +292,7 @@ export function iniciaDiccionari({
     cap.className = 'diccionari-fila-cap';
     const nom = document.createElement('strong');
     nom.className = 'diccionari-phrasal';
-    nom.textContent = entry.phrasal;
+    nom.textContent = mon.titol(entry);
     nom.setAttribute('lang', 'en');
     const caixa = document.createElement('span');
     caixa.className = 'diccionari-caixa';

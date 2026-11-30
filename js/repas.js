@@ -1,11 +1,12 @@
-import { TEMES, filtraConjunt, ordenaPerLeitner } from './dades.js?v=18';
+import { ordenaPerLeitner } from './dades.js?v=19';
+import { MON_PHRASALS } from './mons.js?v=19';
 import {
   actualitzaLeitner, alternaPreferit, desaRepasEnCurs,
   llegeixRepasEnCurs, registraActivitat
-} from './progres.js?v=18';
-import { fraseEncert, fraseError } from './frases.js?v=18';
-import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=18';
-import { registra } from './analitica.js?v=18';
+} from './progres.js?v=19';
+import { fraseEncert, fraseError } from './frases.js?v=19';
+import { pintaExempleMarcat, renderFiltres } from './filtres.js?v=19';
+import { registra } from './analitica.js?v=19';
 
 const LIMIT = 20;
 
@@ -20,7 +21,7 @@ function avui() {
   return `${data.getFullYear()}-${mes}-${dia}`;
 }
 
-export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.random }) {
+export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.random, mon = MON_PHRASALS }) {
   const elements = {
     filtres: node('filtres'),
     comptador: node('repas-comptador'),
@@ -36,6 +37,7 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
     barraProgres: document.querySelector('.barra-progres'),
     estrella: node('repas-estrella'),
     targeta: node('targeta'),
+    pregunta: node('targeta-pregunta'),
     phrasal: node('targeta-phrasal'),
     forat: node('targeta-forat'),
     tema: node('targeta-tema'),
@@ -78,13 +80,14 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
       alComencar: (valor) => {
         filtre = valor;
         comenca();
-      }
+      },
+      mon
     });
     actualitzaComptador();
   }
 
   function actualitzaComptador() {
-    const total = Math.min(LIMIT, filtraConjunt(phrasals, filtre, estat).length);
+    const total = Math.min(LIMIT, mon.filtra(phrasals, filtre, estat).length);
     elements.comptador.textContent = String(total);
     elements.comenca.textContent = `▶️ Comença (${total} targetes)`;
   }
@@ -139,14 +142,16 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
     elements.targeta.classList.remove('girada');
     elements.accions.hidden = true;
     elements.resultat.textContent = '';
-    elements.phrasal.textContent = actual.phrasal;
-    elements.forat.textContent = actual.forat;
-    elements.significat.textContent = actual.significat;
-    elements.sinonim.textContent = actual.sinonim;
-    elements.tema.textContent = TEMES[actual.tema] ?? actual.tema;
-    elements.traduccio.textContent = actual.traduccio;
+    const t = mon.targeta(actual);
+    if (elements.pregunta) elements.pregunta.textContent = t.davant.pregunta;
+    elements.phrasal.textContent = t.davant.titol;
+    elements.forat.textContent = t.davant.text;
+    elements.tema.textContent = t.darrere.etiqueta;
+    elements.significat.textContent = t.darrere.significat;
+    elements.sinonim.textContent = t.darrere.sinonim ?? '';
+    elements.traduccio.textContent = t.darrere.traduccio ?? '';
 
-    pintaExempleMarcat(elements.exemple, actual.exempleMarcat);
+    pintaExempleMarcat(elements.exemple, t.darrere.exempleMarcat);
 
     const preferit = estat.preferits.includes(actual.id);
     elements.estrella.textContent = preferit ? '🌟' : '⭐';
@@ -172,7 +177,7 @@ export function iniciaRepas({ estat, phrasals, desa, avisa, aleatori = Math.rand
 
   function comenca(ids, filtreSessio = filtre) {
     const seleccionats = ids ?? ordenaPerLeitner(
-      filtraConjunt(phrasals, filtre, estat), estat.leitner, LIMIT
+      mon.filtra(phrasals, filtre, estat), estat.leitner, LIMIT
     ).map((entry) => entry.id);
     if (seleccionats.length === 0) {
       avisa('😵 No hi ha targetes amb aquest filtre. Prova un altre!');

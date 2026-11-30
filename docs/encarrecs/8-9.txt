@@ -1,0 +1,81 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. A part del selector de mons nou, l'app ha de funcionar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.9: selector de mons a l'Inici i l'app arrenca amb el món desat.
+
+Fitxers que pots MODIFICAR: js/mons.js, js/app.js, index.html, css/estils.css.
+Fitxer que pots CREAR: tests/fase8-9.test.mjs. Cap altre.
+Pots LLEGIR: js/progres.js (MONS, vistaMon, canviaMon), js/ranking.js, js/analitica.js,
+tests/fase2d.test.mjs i tests/fase7.test.mjs (com proven app.js i index.html llegint el text).
+
+Idea: el món es tria a l'Inici. Canviar de món desa l'elecció i RECARREGA la pàgina
+(location.reload()); en arrencar, l'app ho prepara tot amb el món desat. Així no cal tornar a
+iniciar mòduls en calent. Avui només phrasals està disponible: els altres dos surten com "🔜".
+
+1) js/mons.js: funció exportada pura opcionsSelector(monActiu) que retorna, per a cada món de
+   MONS_APP i en aquest ordre:
+     { id, text: `${emoji} ${nom}`, actiu: id === monPerId(monActiu).id, disponible }
+   (si el món desat no està disponible, l'actiu és phrasals).
+
+2) index.html, dins de <section id="inici">:
+   - al <p class="subtitul"> afegeix-hi id="subtitol-inici";
+   - just després d'aquest <p>, afegeix:
+     <div id="selector-mons" class="selector-mons" role="group" aria-label="Tria què vols practicar"></div>
+   Res més a index.html.
+
+3) css/estils.css: estils de .selector-mons (flex, wrap, gap 8px, centrat, marge inferior 18px),
+   dels seus botons .boto-mon (com un xip gran: min-height 44px, vora arrodonida, cian), de
+   .boto-mon[aria-pressed="true"] (fons rosa com .boto-principal) i de .boto-mon.mon-aviat
+   (opacitat .55). A 360 px d'amplada no hi pot haver scroll horitzontal.
+
+4) js/app.js:
+   - Imports nous: MONS_APP no cal; sí monPerId i opcionsSelector de './mons.js?v=18';
+     vistaMon i canviaMon de './progres.js?v=18'; fixaMon de './analitica.js?v=18'.
+   - Just després de `const estat = carregaEstat();`:
+       const mon = monPerId(estat.monActiu);
+       canviaMon(estat, mon.id);
+       const vista = vistaMon(estat, mon.id);
+       fixaMon(mon.id);
+   - creaClientRanking({ mon: () => mon.id }).
+   - iniciaRanking({ estat: vista, ... }). (iniciaInicials continua amb `estat`: les inicials són comunes.)
+   - carregaDades: conjunt = await carregaConjunt(mon.fitxer); i en lloc de conjunt.phrasals fes
+     servir una variable `entrades = mon.entrades(conjunt)` (comprova que no sigui buida, com ara).
+     iniciaRepas({ estat: vista, phrasals: entrades, mon, desa, avisa });
+     iniciaDiccionari({ estat: vista, phrasals: entrades, mon, ... la resta igual });
+     iniciaJoc({ phrasals: entrades, mon, leitner: () => vista.leitner, estat: () => vista, ... la resta igual }).
+   - renderResum i renderProgres: conjunt.phrasals → entrades; estat.leitner → vista.leitner;
+     estat.records → vista.records. (estat.ratxaDies es queda: és comuna.)
+   - Nova funció renderSelector(): omple #selector-mons amb un <button type="button"
+     class="boto-mon"> per a cada element d'opcionsSelector(mon.id): textContent = text;
+     aria-pressed = actiu; si !disponible afegeix la classe 'mon-aviat' i el text ' 🔜' al final.
+     En clicar:
+       - si !disponible → avisa('🔜 Aviat! Estem preparant aquest món.');
+       - si és l'actiu → no fa res;
+       - si no → canviaMon(estat, id); desa(); location.reload();
+     També posa node('subtitol-inici').textContent = mon.subtitol.
+     Crida renderSelector() una vegada a l'arrencada (on es crida renderSo()).
+   - Al botó d'esborrar el progrés, després de Object.assign(estat, estatPerDefecte()), afegeix
+     canviaMon(estat, mon.id); (perquè l'app continuï al mateix món).
+   Res de innerHTML.
+
+Tests obligatoris a tests/fase8-9.test.mjs:
+- opcionsSelector('phrasals'), opcionsSelector('irregulars') i opcionsSelector('xyz'): 3 opcions
+  en ordre phrasals/irregulars/connectors, l'actiu és sempre phrasals (és l'únic disponible),
+  textos '🦸 Phrasals', '🔁 Irregulars', '🔗 Connectors'.
+- index.html té id="selector-mons" i id="subtitol-inici".
+- app.js (llegint el text, com fa fase2d): importa monPerId, opcionsSelector, vistaMon, canviaMon
+  i fixaMon; crida carregaConjunt(mon.fitxer); passa `mon` a iniciaRepas, iniciaDiccionari i
+  iniciaJoc; conté location.reload(); no conté 'conjunt.phrasals'.
+- css/estils.css té .selector-mons i .boto-mon.

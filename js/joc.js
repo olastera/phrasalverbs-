@@ -1,17 +1,14 @@
 import {
   DURADA_SEGONS,
   VIDES,
-  generaParelles,
-  generaPreguntaA,
-  generaPreguntaB,
-  generaPreguntaC,
   multiplicador,
   puntsEncert
-} from './preguntes.js?v=18';
-import { estatPerDefecte, registraPartida } from './progres.js?v=18';
-import { creaSo } from './so.js?v=18';
-import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=18';
-import { registra } from './analitica.js?v=18';
+} from './preguntes.js?v=19';
+import { MON_PHRASALS } from './mons.js?v=19';
+import { estatPerDefecte, registraPartida } from './progres.js?v=19';
+import { creaSo } from './so.js?v=19';
+import { fraseEncert, fraseError, fraseGameOver } from './frases.js?v=19';
+import { registra } from './analitica.js?v=19';
 
 const DURADA_MS = DURADA_SEGONS * 1000;
 const PAUSA_ENCERT_MS = 400;
@@ -20,11 +17,6 @@ const BONUS_DURADA_MS = 15000;
 const BONUS_PAUSA_MS = 1000;
 const BONUS_ERROR_MS = 400;
 const PARELLES = 5;
-const ETIQUETES_TIPUS = {
-  A: '🤔 Què vol dir?',
-  B: '🧩 Completa la frase',
-  C: '🔁 Substitueix'
-};
 
 function nivellsPermesos(numero) {
   if (numero <= 5) return [1];
@@ -32,11 +24,10 @@ function nivellsPermesos(numero) {
   return [1, 2, 3];
 }
 
-function triaGenerador(aleatori) {
-  const valor = aleatori();
-  if (valor < 1 / 3) return generaPreguntaA;
-  if (valor < 2 / 3) return generaPreguntaB;
-  return generaPreguntaC;
+function triaGenerador(aleatori, mon) {
+  const tipus = Object.keys(mon.joc.generadors);
+  const index = Math.min(tipus.length - 1, Math.floor(aleatori() * tipus.length));
+  return mon.joc.generadors[tipus[index]];
 }
 
 const rellotgeNatiu = {
@@ -58,6 +49,7 @@ export function iniciaJoc({
   desa = () => {},
   so = null,
   demanaToken = null,
+  mon = MON_PHRASALS,
   redueixMoviment = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
 } = {}) {
   const node = (id) => dom.getElementById(id);
@@ -164,7 +156,7 @@ export function iniciaJoc({
       const entrada = perId.get(id);
       const fila = dom.createElement('li');
       const nom = dom.createElement('strong');
-      nom.textContent = entrada?.phrasal ?? id;
+      nom.textContent = (entrada && mon.titol(entrada)) ?? id;
       nom.setAttribute('lang', 'en');
       fila.append(nom, dom.createTextNode(` — ${entrada?.significat ?? ''}`));
       return fila;
@@ -351,12 +343,12 @@ export function iniciaJoc({
     node('joc-opcions').hidden = true;
     node('joc-resultat').textContent = '';
     node('bonus-titol').textContent = '⚡ RONDA BONUS: Parelles';
-    node('bonus-estat').textContent = '⚡ Uneix cada phrasal amb el seu significat';
+    node('bonus-estat').textContent = mon.joc.textBonus;
     node('bonus-esquerra').replaceChildren(...rondaBonus.esquerra.map((entry) => {
       const boto = dom.createElement('button');
       boto.type = 'button';
       boto.className = 'boto boto-resposta bonus-boto';
-      boto.textContent = entry.phrasal;
+      boto.textContent = mon.titol(entry);
       boto.setAttribute('lang', 'en');
       boto.dataset.id = entry.id;
       boto.dataset.significat = entry.significat;
@@ -375,7 +367,7 @@ export function iniciaJoc({
   }
 
   function comencaBonus() {
-    const ronda = generaParelles(phrasals, {
+    const ronda = mon.joc.parelles(phrasals, {
       aleatori,
       nivells: nivellsPermesos(preguntesFetes),
       exclosos: [...usats]
@@ -412,7 +404,7 @@ export function iniciaJoc({
     for (const fill of node('bonus-esquerra').children) fill.classList.remove('seleccionada');
     rondaBonus.seleccionat = { entry, boto };
     boto.classList.add('seleccionada');
-    node('bonus-estat').textContent = `🎯 ${entry.phrasal}: tria el significat`;
+    node('bonus-estat').textContent = `🎯 ${mon.titol(entry)}: tria el significat`;
   }
 
   function responDreta(significat, boto) {
@@ -431,7 +423,7 @@ export function iniciaJoc({
       ratxa = 0;
       esquerra.classList.add('erronia');
       boto.classList.add('erronia');
-      node('bonus-estat').textContent = `😵 ${entry.phrasal} = ${rondaBonus.solucio[entry.id]}`;
+      node('bonus-estat').textContent = `😵 ${mon.titol(entry)} = ${rondaBonus.solucio[entry.id]}`;
       mostraCap();
 
       if (vides === 0) {
@@ -451,7 +443,7 @@ export function iniciaJoc({
         bonusErrorTimeoutId = null;
         esquerra.classList.remove('erronia');
         boto.classList.remove('erronia');
-        node('bonus-estat').textContent = '⚡ Uneix cada phrasal amb el seu significat';
+        node('bonus-estat').textContent = mon.joc.textBonus;
       });
       return;
     }
@@ -473,7 +465,7 @@ export function iniciaJoc({
     esquerra.classList.add('encert');
     boto.classList.add('encert');
     rondaBonus.encerts += 1;
-    node('bonus-estat').textContent = `⚡ ${entry.phrasal} = ${significat}`;
+    node('bonus-estat').textContent = `⚡ ${mon.titol(entry)} = ${significat}`;
     mostraPuntsVolants(guanyats, boto);
     mostraCap();
 
@@ -528,7 +520,7 @@ export function iniciaJoc({
     const traduccioNode = node('joc-traduccio');
     preguntaNode.dataset.tipus = pregunta.tipus;
     preguntaNode.dataset.id = pregunta.id;
-    node('joc-tipus').textContent = ETIQUETES_TIPUS[pregunta.tipus] ?? ETIQUETES_TIPUS.A;
+    node('joc-tipus').textContent = mon.joc.etiquetes[pregunta.tipus] ?? Object.values(mon.joc.etiquetes)[0];
     preguntaNode.setAttribute('lang', pregunta.tipus === 'C' ? 'ca' : 'en');
 
     if (pregunta.tipus === 'B') {
@@ -577,7 +569,7 @@ export function iniciaJoc({
   }
 
   function seguentPregunta() {
-    const genera = triaGenerador(aleatori);
+    const genera = triaGenerador(aleatori, mon);
     const numero = preguntesFetes + 1;
     const nivells = nivellsPermesos(numero);
     let candidats = phrasals.filter((entry) => !usats.has(entry.id) && nivells.includes(entry.nivell));

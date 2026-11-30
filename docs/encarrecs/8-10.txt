@@ -1,0 +1,31 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- En aquesta fase SÍ que has de canviar les versions ?v= (és l'objectiu).
+- Als tests existents NOMÉS hi pots canviar les versions.
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.10: versions noves (?v=19) i service worker.
+
+Fitxers que pots MODIFICAR: index.html, sw.js, css/estils.css, js/*.js, tests/*.mjs
+(NOMÉS per canviar versions com diu aquí). Cap fitxer nou.
+
+1) Canvia TOTS els '?v=18' per '?v=19' a index.html, sw.js, css/estils.css, js/*.js i
+   tests/*.mjs (imports, enllaços, fonts i el registre del service worker a app.js).
+2) js/ranking.js importa './paraulotes.js?v=12' (versió antiga, errònia): posa-hi ?v=19.
+3) sw.js: CACHE = 'phrasalhero-v19' i afegeix 'js/mons.js?v=19' a la llista SHELL
+   (en ordre alfabètic dins dels js/). La resta igual.
+4) Els tests que comproven la versió (p. ex. tests/fase7.test.mjs: "totes les versions
+   estàtiques són ?v=18" i el nom de la memòria cau phrasalhero-v18) passen a 19.
+   Si algun test comprova la llista exacta de fitxers de sw.js, afegeix-hi js/mons.js.
+5) Comprova amb grep que no queda cap '?v=18', cap 'v=12' ni cap 'phrasalhero-v18' a index.html,
+   sw.js, css/, js/ ni tests/ (a docs/ sí que en pot quedar).
+No canviïs res més.

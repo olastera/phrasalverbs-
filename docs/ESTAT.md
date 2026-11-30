@@ -523,6 +523,134 @@ Per al desplegament (Fase 6): a Aruba, `api/dades/` ha de tenir permís d'escrip
   `semblants(phrasals, 'b') === ['a']` amb les dades sintètiques del test.
 - No s'ha provat en navegador real: la verificació és de tests, sintaxi i lectura de fitxers.
 
+## Fase 8.3: descriptor del món phrasals (2026-11-30)
+
+- `js/mons.js` (nou): mòdul ES sense DOM ni `localStorage` que exporta `MON_PHRASALS`,
+  `MONS_APP` i `monPerId(id)`.
+  - `MON_PHRASALS` descriu el món dels phrasals: `entrades`, `titol`, `pronuncia`, `targeta`,
+    `filtra`, `grupsFiltres`, `campsCerca`, `semblants` i `joc` (generadors A/B/C, etiquetes,
+    parelles i text bonus).
+  - `grupsFiltres(entrades, estat)` retorna els quatre grups de `renderFiltres` com a dades;
+    els comptatges de favorits, fallats i nivell surten de `filtraConjunt`.
+  - `MONS_APP` conté `phrasals` (disponible), `irregulars` i `connectors` (encara no disponibles).
+  - `monPerId(id)` només retorna un món si existeix i té `disponible === true`; si no,
+    `MON_PHRASALS`.
+- `tests/fase8-3.test.mjs` (nou, 9 tests): entrades, titol/pronuncia, targeta, grups i comptatges,
+  filtre per verb, camps de cerca, generadors/parelles, claus de `MONS_APP` i `monPerId`.
+- No s'ha tocat cap fitxer existent (ni `?v=`, ni `index.html`, ni `sw.js`, ni les dades).
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **204 tests, 204 passats,
+  0 fallats** (195 anteriors + 9 nous).
+
+## Fase 8.4: repassar i filtres reben el món (2026-11-30)
+
+- `js/filtres.js`: `renderFiltres` accepta `mon = MON_PHRASALS` (import de `./mons.js?v=18`) i
+  construeix els grups amb `mon.grupsFiltres(phrasals, estat)`; s'han tret els imports de dades que
+  ja no es fan servir. `creaXip`, `alComencar`, `xip-comenca` i `aria-pressed` no canvien.
+- `js/repas.js`: `iniciaRepas` accepta `mon = MON_PHRASALS`; el comptador i l'inici de sessió fan
+  servir `mon.filtra`, i `renderFiltres` rep el `mon`. `mostraTargeta` omple els camps amb
+  `mon.targeta(actual)` (inclosa la pregunta nova) i s'han tret `TEMES` i `filtraConjunt`.
+- `index.html`: només s'ha afegit `id="targeta-pregunta"` a l'etiqueta de la cara del davant.
+- `tests/fase8-4.test.mjs` (nou, 5 tests): targeta i pregunta amb un món fals, comptador amb
+  `mon.filtra`, grups de filtres del món fals, 4 grups amb les 161 entrades reals i `id` a l'HTML.
+- Sense canvis de `?v=` (tot queda a `?v=18`) ni de les dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **209 tests, 209 passats,
+  0 fallats** (204 anteriors + 5 nous).
+
+## Fase 8.5: el diccionari rep el món (2026-11-30)
+
+- `js/diccionari.js`: noves funcions `cercaEntrades(entrades, consulta, mon = MON_PHRASALS)` i
+  `semblantsDe(entrades, id, mon = MON_PHRASALS)`; `cercaPhrasals` i `semblants` hi deleguen amb
+  `MON_PHRASALS` i donen exactament el mateix resultat. `iniciaDiccionari` accepta `mon`, fa servir
+  `mon.filtra`, `mon.campsCerca`, `mon.semblants`, `mon.titol`, `mon.pronuncia` i
+  `mon.targeta(entry).darrere` per a la fitxa (sense pintar «≈» si no hi ha sinònim) i passa el
+  món a `renderFiltres`. S'han tret `TEMES` i `filtraConjunt` dels imports.
+- `tests/fase8-5.test.mjs` (nou, 4 tests): equivalència amb `cercaPhrasals` per a sis consultes amb
+  les 161 entrades reals, ordenació per camps amb un món fals de tres camps, `semblantsDe` simètric
+  i el diccionari amb un món fals (títol a les files i darrere sense sinònim).
+- Sense canvis de `?v=` (tot queda a `?v=18`) ni de les dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **213 tests, 213 passats,
+  0 fallats** (209 anteriors + 4 nous).
+
+## Fase 8.6: el joc rep el món (2026-11-30)
+
+- `js/joc.js`: `iniciaJoc` accepta `mon = MON_PHRASALS` (import de `./mons.js?v=18`). `triaGenerador`
+  rep el món i tria entre `Object.keys(mon.joc.generadors)` amb una sola crida a `aleatori()`
+  (mateix resultat A/B/C amb tres generadors). Les etiquetes surten de `mon.joc.etiquetes`, la ronda
+  bonus de `mon.joc.parelles` i `mon.joc.textBonus`, i els noms de phrasal (bonus i fallats del Game
+  Over) de `mon.titol(entry)`. S'han tret els imports de `generaPreguntaA/B/C` i `generaParelles`.
+- `tests/fase8-6.test.mjs` (nou, 3 tests): món fals d'un sol generador amb la seva etiqueta,
+  tria A/B/C per defecte amb aleatori 0.1/0.5/0.9 i `mon.titol` a la llista de fallats.
+- Sense canvis de `?v=` (tot queda a `?v=18`), de la resta de fitxers ni de les dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **216 tests, 216 passats,
+  0 fallats** (213 anteriors + 3 nous).
+
+## Fase 8.7: rànquing per món (2026-11-30)
+
+- `api/ranking.php`: nova constant `MONS` i `monDemanat()` (llista blanca, per defecte
+  `phrasals`; valor no vàlid o `mon[]` → 400 `mon_invalid`).
+- Migració a `bd()` amb `teColumna()` + `PRAGMA table_info`: `ALTER TABLE puntuacions` i
+  `ALTER TABLE partides` afegeixen `mon TEXT NOT NULL DEFAULT 'phrasals'` si falten, i es crea
+  `idx_mon_punts ON puntuacions(mon, punts DESC)`. Les puntuacions antigues queden a `phrasals`.
+- `inici($pdo, $mon)` desa el món a la partida; `guardar` el llegeix del token (mai del client) i
+  l'insereix a la puntuació. `posicio()` i `top()` filtren sempre amb `AND mon = ?`.
+- `tests/fase8-7.test.mjs` (nou, 5 tests, port 8087 i BD pròpia): migració des de l'esquema antic
+  amb una puntuació d'ANNA a phrasals, `top` sense `mon` igual que phrasals, partida d'irregulars
+  només al seu rànquing, `mon` invàlid/`mon[]` → 400 i posicions comptades dins del món.
+- Nota: s'ha hagut d'actualitzar l'assert d'esquema de `tests/fase3a.test.mjs` perquè ara inclou
+  `mon`; la resta de tests antics no s'han tocat. Sense canvis de `?v=` ni de dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **221 tests, 221 passats,
+  0 fallats** (216 anteriors + 5 nous).
+
+## Fase 8.8: el rànquing i l'analítica envien el món (2026-11-30)
+
+- `js/ranking.js`: `creaClientRanking` accepta `mon = () => 'phrasals'` (funció, perquè el món pot
+  canviar). `demanaToken` envia `accio=inici&mon=...` i `top` envia `...&mon=...&t=...`; `guarda`
+  no canvia (el servidor treu el món del token).
+- `js/analitica.js`: `let monActual = 'phrasals'` i `fixaMon(mon)` (només accepta strings no buits).
+  `registra` fusiona `{ mon: monActual, ...parametres }`, així que `registraPantalla` també envia el
+  món i un `mon` explícit als paràmetres té prioritat.
+- `tests/fase8-8.test.mjs` (nou, 3 tests): URLs amb `mon` per defecte i amb `mon` personalitzat
+  (i `guarda` sense `mon`), i `registra`/`fixaMon` (canvi, string buit i paràmetre explícit).
+- Nota: `tests/fase3b.test.mjs` tenia una assert de la URL exacta de `top` sense `mon`; s'ha
+  actualitzat només aquesta expectativa perquè el nou contracte hi afegeix `mon=phrasals`. La resta
+  de tests antics no s'han tocat. Sense canvis de `?v=` (tot queda a `?v=18`) ni de dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **224 tests, 224 passats,
+  0 fallats** (221 anteriors + 3 nous).
+
+## Fase 8.9: selector de mons a l'Inici (2026-11-30)
+
+- `js/mons.js`: nova funció pura `opcionsSelector(monActiu)` que retorna, en l'ordre
+  phrasals/irregulars/connectors, `{ id, text: 'emoji nom', actiu, disponible }`; si el món desat
+  no està disponible, l'actiu és phrasals (via `monPerId`).
+- `index.html`: `id="subtitol-inici"` al subtítol i `#selector-mons` (`role="group"`) just a sota.
+- `css/estils.css`: `.selector-mons` (flex, wrap, gap 8px, centrat, marge inferior 18px),
+  `.boto-mon` (xip cian de 44px), `.boto-mon[aria-pressed="true"]` (rosa) i `.mon-aviat` (opacitat .55).
+- `js/app.js`: imports de `monPerId`/`opcionsSelector`, `vistaMon`/`canviaMon` i `fixaMon`; després de
+  carregar l'estat es resol el món desat, es fixa a l'analítica i es crea la vista. El rànquing i els
+  mòduls (repàs, diccionari, joc) treballen amb `vista` i `mon`, i les dades es carreguen amb
+  `mon.fitxer` i `mon.entrades(conjunt)`. `renderResum`/`renderProgres` fan servir `entrades` i la
+  vista. `renderSelector()` pinta els botons, avisa dels mons «🔜», desa i fa `location.reload()` en
+  canviar de món; esborrar el progrés conserva el món actual.
+- `tests/fase8-9.test.mjs` (nou, 5 tests): `opcionsSelector` per a tres valors, pintat amb DOM fals,
+  ids a `index.html`, text d'`app.js` i estils del CSS.
+- Sense canvis de `?v=` (tot queda a `?v=18`) ni de les dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **229 tests, 229 passats,
+  0 fallats** (224 anteriors + 5 nous).
+
+## Fase 8.10: versions noves (?v=19) i service worker (2026-11-30)
+
+- Tots els `?v=18` passen a `?v=19` a `index.html`, `sw.js`, `css/estils.css`, `js/*.js` i
+  `tests/*.mjs` (imports, enllaços, fonts i el registre del service worker).
+- `js/ranking.js`: la importació de `paraulotes.js` passa de `?v=12` a `?v=19`.
+- `sw.js`: `CACHE = 'phrasalhero-v19'` i `js/mons.js?v=19` afegit a `SHELL` (entre `joc` i
+  `paraulotes`).
+- Tests existents: només s'han actualitzat les versions (títol i asserts de `fase7.test.mjs`);
+  no s'ha tocat cap altra comprovació.
+- `grep`: no queda cap `?v=18`, `v=12` ni `phrasalhero-v18` a `index.html`, `sw.js`, `css/`, `js/`
+  ni `tests/`.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **229 tests, 229 passats,
+  0 fallats**.
+
 ## Pendent
 
 - Desplegament real per part d'en Oscar (`./deploy-phrasalverbs.sh`, sense `--prova`).

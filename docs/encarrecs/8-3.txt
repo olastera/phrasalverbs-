@@ -1,0 +1,84 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només §10 "Blocs 8–10: mons".
+Fase 8.3. Fes NOMÉS això i atura't.
+
+Fitxers que pots CREAR: js/mons.js i tests/fase8-3.test.mjs. Cap altre.
+Fitxers que pots LLEGIR (sense canviar-los): js/dades.js, js/filtres.js, js/diccionari.js,
+js/preguntes.js, js/joc.js, js/repas.js, tests/fase8.test.mjs.
+NO modifiquis cap fitxer existent (ni index.html, ni sw.js, ni cap ?v=). No facis commits.
+
+Crea js/mons.js (mòdul ES, sense DOM, sense localStorage). Imports amb ?v=18:
+  NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt  de './dades.js?v=18'
+  generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles  de './preguntes.js?v=18'
+
+Exporta exactament:
+
+1) export const MON_PHRASALS = {
+     id: 'phrasals',
+     nom: 'Phrasals',
+     emoji: '🦸',
+     disponible: true,
+     subtitol: 'Domina els phrasal verbs per a la PAU 💪',
+     fitxer: 'phrasals',                 // contingut/phrasals.json, llista a conjunt.phrasals
+     entrades: (conjunt) => conjunt?.phrasals ?? [],
+     titol: (entry) => entry.phrasal,    // text principal (targeta, diccionari, parelles)
+     pronuncia: (entry) => entry.phrasal,
+     targeta: (entry) => ({
+       davant: { pregunta: '🤔 Què vol dir?', titol: entry.phrasal, text: entry.forat },
+       darrere: {
+         etiqueta: TEMES[entry.tema] ?? entry.tema,
+         significat: entry.significat,
+         sinonim: entry.sinonim,
+         exempleMarcat: entry.exempleMarcat,
+         traduccio: entry.traduccio
+       }
+     }),
+     filtra: (entrades, filtre, estat) => filtraConjunt(entrades, filtre, estat),
+     grupsFiltres: (entrades, estat) => [ ... ],   // vegeu més avall
+     campsCerca: (entry) => [entry.phrasal, entry.sinonim, entry.significat, entry.exemple, entry.traduccio],
+     semblants: (entry) => entry.similars ?? [],
+     joc: {
+       generadors: { A: generaPreguntaA, B: generaPreguntaB, C: generaPreguntaC },
+       etiquetes: { A: '🤔 Què vol dir?', B: '🧩 Completa la frase', C: '🔁 Substitueix' },
+       parelles: generaParelles,
+       textBonus: '⚡ Uneix cada phrasal amb el seu significat'
+     }
+   };
+
+   grupsFiltres retorna els MATEIXOS grups i opcions que avui crea renderFiltres a js/filtres.js,
+   com a dades: [{ titol, opcions: [[valor, etiqueta, comptatge], ...] }, ...]:
+     { titol: '🎯 Resultats', opcions: [['tots','🌐 Tots',N], ['favorits','⭐ Els meus',N], ['fallats','😵 Els que fallo',N]] }
+     { titol: '🔤 Per verb base', opcions: comptaPerVerb(...) → [`verb:${valor}`, valor, quantitat] }
+     { titol: '🏷️ Per tema',      opcions: comptaPerTema(...) → [`tema:${valor}`, etiqueta, quantitat] }
+     { titol: '📈 Per nivell',    opcions: [1,2,3] → [`nivell:${n}`, NIVELLS[n], filtraConjunt(..., `nivell:${n}`, estat).length] }
+   Els comptatges de favorits i fallats es calculen amb filtraConjunt com a filtres.js.
+
+2) export const MONS_APP = {
+     phrasals: MON_PHRASALS,
+     irregulars: { id: 'irregulars', nom: 'Irregulars', emoji: '🔁', disponible: false,
+                   subtitol: 'Els verbs irregulars: go, went, gone 💥', fitxer: 'irregulars' },
+     connectors: { id: 'connectors', nom: 'Connectors', emoji: '🔗', disponible: false,
+                   subtitol: 'Connectors per a la redacció de la PAU ✍️', fitxer: 'connectors' }
+   };
+
+3) export function monPerId(id) → MONS_APP[id] si existeix i té disponible === true;
+   si no, MON_PHRASALS.
+
+Tests obligatoris a tests/fase8-3.test.mjs (node:test, mateix estil que tests/fase8.test.mjs,
+carregant contingut/phrasals.json real):
+- MON_PHRASALS.entrades({phrasals: dades}) retorna les 161 entrades; entrades({}) retorna [].
+- titol i pronuncia de 'put-off' són 'put off'.
+- targeta('put-off'): davant.titol 'put off', davant.text === entry.forat,
+  darrere.etiqueta === '📖 Estudis', darrere.significat === entry.significat.
+- grupsFiltres(dades, estat buit): 4 grups amb els títols de dalt; la primera opció és
+  ['tots','🌐 Tots',161]; el grup de verbs té una opció ['verb:get','get',12];
+  la suma dels comptatges del grup de nivell és 161.
+- filtra(dades, 'verb:get', {}) té 12 entrades.
+- campsCerca('put-off')[0] === 'put off'; semblants({}) és [].
+- joc.generadors té A, B i C i són les funcions de preguntes.js; joc.parelles === generaParelles.
+- MONS_APP té les claus phrasals, irregulars, connectors; només phrasals és disponible.
+- monPerId('phrasals'), monPerId('irregulars') (encara no disponible) i monPerId('xyz')
+  retornen MON_PHRASALS.
+
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS (195 d'abans + els nous). Afegeix a docs/ESTAT.md una secció curta
+"Fase 8.3" (què has fet, tests) i atura't.

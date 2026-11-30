@@ -1,0 +1,57 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.5: el Diccionari rep el món.
+
+Fitxers que pots MODIFICAR: js/diccionari.js. Fitxer que pots CREAR: tests/fase8-5.test.mjs.
+Cap altre. Pots LLEGIR: js/mons.js, js/filtres.js, tests/fase7.test.mjs.
+
+js/diccionari.js:
+1) Nova funció exportada cercaEntrades(entrades, consulta, mon = MON_PHRASALS) (import de
+   './mons.js?v=18'). Fa el mateix que cercaPhrasals però amb els camps de mon.campsCerca(entry)
+   (llista ordenada: el primer és el títol). Ordre dels resultats:
+     grup 0: el camp 0 normalitzat comença per la consulta;
+     grup 1: el camp 0 conté la consulta;
+     grup k+1 (k = 1, 2, ...): el camp k conté la consulta (el primer camp que coincideixi mana).
+   Dins de cada grup, ordre alfabètic per mon.titol(entry) amb localeCompare(..., 'ca').
+   Consulta buida → totes ordenades per mon.titol. Els camps undefined compten com a ''.
+   cercaPhrasals(phrasals, consulta) passa a ser: return cercaEntrades(phrasals, consulta, MON_PHRASALS);
+   (ha de donar EXACTAMENT el mateix resultat que ara: els tests de la fase 7 ho comproven).
+2) Nova funció exportada semblantsDe(entrades, id, mon = MON_PHRASALS): igual que semblants però
+   amb mon.semblants(entry) en lloc de entry.similars, i ordenat per mon.titol.
+   semblants(phrasals, id) passa a ser: return semblantsDe(phrasals, id, MON_PHRASALS);
+3) iniciaDiccionari rep un paràmetre opcional nou `mon = MON_PHRASALS` i:
+   - filtraConjunt(...) → mon.filtra(phrasals, filtre, estat);
+   - cercaPhrasals(...) → cercaEntrades(filtrats, consulta, mon);
+   - semblants(...) → semblantsDe(phrasals, entry.id, mon);
+   - renderFiltres rep també `mon`;
+   - a creaFila i creaFitxa, entry.phrasal → mon.titol(entry) (nom, botó 🔊 amb
+     mon.pronuncia(entry), i el text dels botons de semblants amb mon.titol(related));
+   - a creaFitxa, significat/sinonim/exempleMarcat/traduccio i l'etiqueta de tema surten de
+     const d = mon.targeta(entry).darrere (d.significat, d.sinonim, d.exempleMarcat, d.traduccio,
+     d.etiqueta). Si d.sinonim és buit o no existeix, no pintis el paràgraf «≈». L'exemple per al
+     botó 🔊 de l'exemple és d.exempleMarcat sense els '**' (replaceAll('**', '')).
+   - L'etiqueta de nivell (NIVELLS[entry.nivell]) i la caixa Leitner queden igual.
+   Treu els imports que deixin de fer-se servir.
+
+Tests obligatoris a tests/fase8-5.test.mjs:
+- cercaEntrades amb les 161 entrades reals i MON_PHRASALS dona el mateix (mateixos ids i ordre)
+  que cercaPhrasals per a les consultes: '', 'get', 'up', 'ajornar', 'postpone', 'deures'.
+- cercaEntrades amb un món fals (campsCerca: e => [e.inf, e.passat, e.cat], titol: e => e.inf)
+  i entrades [{id:'go',inf:'go',passat:'went',cat:'anar'},{id:'be',inf:'be',passat:'was',cat:'ser'}]:
+  'went' → ['go']; 'ser' → ['be']; '' → ['be','go']; 'g' → ['go'].
+- semblantsDe amb un món fals on semblants(e) retorna e.conf: és simètric com semblants.
+- iniciaDiccionari amb el món fals (afegint-hi filtra, grupsFiltres, targeta, pronuncia) pinta el
+  títol del món a les files (classe 'diccionari-phrasal') i no peta si el darrere no té sinonim.

@@ -1,0 +1,45 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.6: el Joc rep el món.
+
+Fitxers que pots MODIFICAR: js/joc.js. Fitxer que pots CREAR: tests/fase8-6.test.mjs. Cap altre.
+Pots LLEGIR: js/mons.js, js/preguntes.js, tests/fase2a.test.mjs, tests/fase4a.test.mjs.
+
+js/joc.js, funció iniciaJoc: nou paràmetre opcional `mon = MON_PHRASALS` (import de
+'./mons.js?v=18'). Canvis (i res més):
+1) triaGenerador passa a rebre la llista de generadors del món:
+     const tipus = Object.keys(mon.joc.generadors);   // ['A','B','C'] als phrasals
+     const index = Math.min(tipus.length - 1, Math.floor(aleatori() * tipus.length));
+     genera = mon.joc.generadors[tipus[index]];
+   Amb 3 generadors ha de donar exactament el mateix que ara (valor < 1/3 → A, < 2/3 → B, si no C).
+   Crida aleatori() UNA sola vegada, com ara (els tests depenen de l'ordre de les crides).
+2) ETIQUETES_TIPUS[...] → mon.joc.etiquetes[pregunta.tipus] ?? Object.values(mon.joc.etiquetes)[0].
+3) generaParelles(...) → mon.joc.parelles(...), amb els mateixos arguments.
+4) Els textos '⚡ Uneix cada phrasal amb el seu significat' → mon.joc.textBonus.
+5) entry.phrasal / entrada?.phrasal al bonus i a la llista de fallats del Game Over →
+   mon.titol(entry) (amb el mateix ?? id on n'hi ha).
+6) Treu els imports de preguntes.js que deixin de fer-se servir (generaPreguntaA/B/C,
+   generaParelles); DURADA_SEGONS, VIDES, multiplicador i puntsEncert continuen igual.
+NO canviïs mostraPregunta (el pintat de cada tipus de pregunta) ni cap regla de joc.
+
+Tests obligatoris a tests/fase8-6.test.mjs (reaprofita l'entorn de joc de tests/fase2a o fase4a
+copiant-lo al teu fitxer):
+- Amb un món fals amb UN sol generador { A: genFals } (genFals retorna una pregunta de tipus 'A'
+  vàlida, amb la forma que retorna generaPreguntaA) i etiquetes { A: '🎯 Prova' }, la partida
+  mostra '🎯 Prova' a 'joc-tipus' i genFals s'ha cridat.
+- Sense `mon`, amb aleatori fix 0.1 / 0.5 / 0.9 el tipus és A / B / C (com ara).
+- mon.titol es fa servir al Game Over: amb un món fals on titol(e) = e.id.toUpperCase(), un
+  phrasal fallat surt en majúscules a la llista de fallats.

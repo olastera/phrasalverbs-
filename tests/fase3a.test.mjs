@@ -143,8 +143,8 @@ test('inici esborra les partides de fa més d’un dia', async () => {
 
 test('les taules tenen les columnes i els índexs del pla i no desen IP ni user-agent', () => {
   const columnes = (taula) => consulta(`PRAGMA table_info(${taula})`).map((fila) => fila.name);
-  assert.deepEqual(columnes('puntuacions'), ['id', 'inicials', 'punts', 'encerts', 'creat']);
-  assert.deepEqual(columnes('partides'), ['token', 'inici', 'usat']);
+  assert.deepEqual(columnes('puntuacions'), ['id', 'inicials', 'punts', 'encerts', 'creat', 'mon']);
+  assert.deepEqual(columnes('partides'), ['token', 'inici', 'usat', 'mon']);
   const indexos = consulta(`SELECT name FROM sqlite_master WHERE type = 'index' AND name IN ('idx_punts', 'idx_creat')`).map((fila) => fila.name);
   assert.deepEqual(indexos.sort(), ['idx_creat', 'idx_punts']);
 });
@@ -176,19 +176,19 @@ test('XFUCK és rebutjat amb inicials_invalides al servidor', async () => {
 });
 
 test('teParaulota detecta PUTO i XFUCK', async () => {
-  const { teParaulota } = await import('../js/paraulotes.js?v=18');
+  const { teParaulota } = await import('../js/paraulotes.js?v=19');
   assert.equal(teParaulota('PUTO'), true);
   assert.equal(teParaulota('XFUCK'), true);
   assert.equal(teParaulota('OSCAR'), false);
 });
 
 test('normalitzaInicials treu els accents', async () => {
-  const { normalitzaInicials } = await import('../js/paraulotes.js?v=18');
+  const { normalitzaInicials } = await import('../js/paraulotes.js?v=19');
   assert.equal(normalitzaInicials('òscar'), 'OSCAR');
 });
 
 test('normalitzaInicials deixa només lletres i màxim cinc', async () => {
-  const { normalitzaInicials } = await import('../js/paraulotes.js?v=18');
+  const { normalitzaInicials } = await import('../js/paraulotes.js?v=19');
   assert.equal(normalitzaInicials('a1b-c'), 'ABC');
   assert.equal(normalitzaInicials('abcdefg'), 'ABCDE');
 });
@@ -213,7 +213,7 @@ test('encerts superiors a temps × 2 són rebutjats', async () => {
   netejaTaules();
   const token = await inici();
   ajustaInici(token, 30);
-  const resposta = await guardar(token, { punts: 100, encerts: 61 });
+  const resposta = await guardar(token, { punts: 100, encerts: 80 });
   assert.equal(resposta.dades?.error, 'punts_invalids');
 });
 

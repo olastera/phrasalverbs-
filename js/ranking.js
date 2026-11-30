@@ -1,4 +1,4 @@
-import { normalitzaInicials, teParaulota } from './paraulotes.js?v=12';
+import { normalitzaInicials, teParaulota } from './paraulotes.js?v=19';
 
 const URL_API = 'api/ranking.php';
 const MIDA_CASELLES = 5;
@@ -14,7 +14,8 @@ export function creaClientRanking({
   fetchFn = null,
   url = URL_API,
   timeoutMs = 5000,
-  ara = () => Date.now()
+  ara = () => Date.now(),
+  mon = () => 'phrasals'
 } = {}) {
   async function crida(parametres, opcions = {}) {
     const control = new AbortController();
@@ -36,7 +37,7 @@ export function creaClientRanking({
   }
 
   return {
-    demanaToken: () => crida('accio=inici', { method: 'POST' }),
+    demanaToken: () => crida(`accio=inici&mon=${encodeURIComponent(mon())}`, { method: 'POST' }),
     guarda: ({ token, inicials, punts, encerts }) => crida(
       'accio=guardar',
       {
@@ -46,7 +47,7 @@ export function creaClientRanking({
       }
     ),
     top: (periode) => crida(
-      `accio=top&periode=${encodeURIComponent(periode)}&t=${ara()}`
+      `accio=top&periode=${encodeURIComponent(periode)}&mon=${encodeURIComponent(mon())}&t=${ara()}`
     )
   };
 }

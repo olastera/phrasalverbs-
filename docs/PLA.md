@@ -684,6 +684,46 @@ permet).
 - Proves al navegador (les fa l'Oscar): cerca, filtres, fitxa, ⭐, 🔊, 🔗, "Repassa aquests",
   360 px d'amplada i mode avió.
 
+### Blocs 8–10: mons 🌍 (🦸 Phrasals · 🔁 Irregulars · 🔗 Connectors)
+
+Decidit amb l'Oscar el 2026-11-30. L'app continua sent **Phrasal Hero** (mateixa URL i PWA), però
+té tres **mons**. A l'Inici hi ha un selector de món i els botons Repassar / Jugar / Rànquing /
+Diccionari funcionen amb el món triat. Cada món té les quatre peces: targetes (Leitner + filtres),
+joc contrarellotge (90 s, 3 vides, mateixa puntuació), diccionari i **rànquing propi**.
+
+- **🔁 Verbs irregulars:** ~120 verbs, les 3 formes (infinitiu → passat simple → participi),
+  amb significat en català. Dades a `contingut/irregulars.json` (les fa Claude amb
+  `tools/gen_irregulars.py`; no es toquen a mà). Minijocs: 🎯 Tria la forma, ✍️ Escriu-la,
+  🧩 Completa la frase i ⚡ Parelles bonus (infinitiu ↔ participi).
+- **🔗 Connectors:** dades ja fetes (§13). Minijocs A/B/C de §13 + ⚡ Parelles bonus.
+
+**Fases petites.** Cada fase té un sol objectiu, toca 1–3 fitxers i porta els seus tests. L'encàrrec
+concret de cada fase (fitxers que es poden tocar, signatures, exemples i tests) és al bloc
+"Pas següent" de `docs/SEGUIMENT.md`. **Fes només el que diu l'encàrrec** i atura't.
+Les fases marcades 🔒 les fa Claude.
+
+| Fase | Què | Qui |
+|---|---|---|
+| 8.1 🔒 | Progrés per món a `js/progres.js` (`MONS`, `vistaMon`, `canviaMon`) | Claude ✅ |
+| 8.3 | `js/mons.js`: descriptor del món phrasals | opencode |
+| 8.4 | `repas.js` + `filtres.js` reben el món | opencode |
+| 8.5 | `diccionari.js` rep el món | opencode |
+| 8.6 | `joc.js` rep els generadors del món | opencode |
+| 8.7 | `api/ranking.php`: columna `mon` i `top` per món | opencode (revisió de seguretat de Claude) |
+| 8.8 | `ranking.js` i analítica envien `mon` | opencode |
+| 8.9 | Selector de mons a l'Inici | opencode |
+| 8.10 | `sw.js` i `?v=19` | opencode |
+| 9.1 🔒 | Dades dels irregulars | Claude |
+| 9.2–9.9 | Món irregulars: targeta i filtres, diccionari, 4 minijocs, activar-lo | opencode |
+| 10.1–10.7 | Món connectors: targeta i filtres, diccionari, 3 minijocs + parelles, activar-lo | opencode |
+
+**Progrés per món (fase 8.1, ja feta).** El progrés dels phrasals continua a l'arrel de l'estat
+(com abans, i així no cal migrar res del que ja tenen desat els alumnes). Els altres mons són a
+`estat.mons.irregulars` i `estat.mons.connectors`, amb els mateixos camps (`leitner`, `preferits`,
+`repasEnCurs`, `records`, `estadistiques`). `so`, `ratxaDies` i `ultimesInicials` són comuns.
+`vistaMon(estat, mon)` retorna un objecte amb la forma de sempre que apunta al món: **els mòduls
+reben aquesta vista com a `estat`** i no han de saber en quin món són.
+
 ---
 
 ## 11. Normes per a l'agent (opencode)
@@ -703,8 +743,7 @@ permet).
 
 ## 12. Futur (no fer ara)
 
-- 🔗 **Connectors**: les dades ja són a `contingut/connectors.json` (vegeu §13). El disseny de la
-  fase s'afegirà quan el joc dels phrasals estigui acabat.
+- (🔗 Connectors i 🔁 irregulars: ara són els blocs 8–10 de §10.)
 - Codi de classe opcional al rànquing (`2BATA`) per fer taules per grup.
 - Mode "examen": 20 preguntes sense temps, amb nota sobre 10.
 

@@ -1,24 +1,30 @@
-import { carregaConjunt, comptaPerVerb } from './dades.js?v=18';
-import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte } from './progres.js?v=18';
-import { iniciaRepas } from './repas.js?v=18';
-import { iniciaDiccionari } from './diccionari.js?v=18';
-import { iniciaJoc } from './joc.js?v=18';
-import { creaSo } from './so.js?v=18';
-import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=18';
-import { iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=18';
+import { carregaConjunt, comptaPerVerb } from './dades.js?v=19';
+import { carregaEstat, desaEstat, desaSo, esborraProgres, estatPerDefecte, vistaMon, canviaMon } from './progres.js?v=19';
+import { monPerId, opcionsSelector } from './mons.js?v=19';
+import { iniciaRepas } from './repas.js?v=19';
+import { iniciaDiccionari } from './diccionari.js?v=19';
+import { iniciaJoc } from './joc.js?v=19';
+import { creaSo } from './so.js?v=19';
+import { creaClientRanking, iniciaInicials, iniciaRanking } from './ranking.js?v=19';
+import { fixaMon, iniciaAnalitica, registra, registraPantalla } from './analitica.js?v=19';
 
 const PANTALLES = ['inici', 'repas', 'joc', 'gameover', 'inicials', 'ranking', 'diccionari', 'progres'];
 const NOMBRE = new Intl.NumberFormat('ca-ES');
 iniciaAnalitica(); // abans de la primera pantalla, perquè compti la primera visita
 const estat = carregaEstat();
+const mon = monPerId(estat.monActiu);
+canviaMon(estat, mon.id);
+const vista = vistaMon(estat, mon.id);
+fixaMon(mon.id);
 const so = creaSo({ activat: () => estat.so });
 let conjunt = null;
+let entrades = [];
 let repas = null;
 let diccionari = null;
 let joc = null;
 let modalAccio = null;
-const clientRanking = creaClientRanking();
-const ranking = iniciaRanking({ estat, client: clientRanking });
+const clientRanking = creaClientRanking({ mon: () => mon.id });
+const ranking = iniciaRanking({ estat: vista, client: clientRanking });
 const inicials = iniciaInicials({
   estat,
   client: clientRanking,
@@ -84,12 +90,36 @@ function renderSo() {
   boto.setAttribute('aria-label', estat.so ? 'Silenciar el so' : 'Activar el so');
 }
 
+function renderSelector() {
+  const contenidor = node('selector-mons');
+  contenidor.replaceChildren(...opcionsSelector(mon.id).map((opcio) => {
+    const boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = 'boto-mon';
+    boto.textContent = opcio.disponible ? opcio.text : `${opcio.text} 🔜`;
+    boto.setAttribute('aria-pressed', String(opcio.actiu));
+    if (!opcio.disponible) boto.classList.add('mon-aviat');
+    boto.addEventListener('click', () => {
+      if (!opcio.disponible) {
+        avisa('🔜 Aviat! Estem preparant aquest món.');
+        return;
+      }
+      if (opcio.actiu) return;
+      canviaMon(estat, opcio.id);
+      desa();
+      location.reload();
+    });
+    return boto;
+  }));
+  node('subtitol-inici').textContent = mon.subtitol;
+}
+
 function renderResum() {
   if (!conjunt) return;
-  const dominats = conjunt.phrasals.filter((entry) => estat.leitner[entry.id]?.caixa === 3).length;
-  const record = estat.records[0]?.punts ?? 0;
+  const dominats = entrades.filter((entry) => vista.leitner[entry.id]?.caixa === 3).length;
+  const record = vista.records[0]?.punts ?? 0;
   const dies = estat.ratxaDies.dies ?? 0;
-  node('resum-dominats').textContent = `${dominats}/${conjunt.phrasals.length}`;
+  node('resum-dominats').textContent = `${dominats}/${entrades.length}`;
   node('resum-record').textContent = NOMBRE.format(record);
   node('resum-ratxa').textContent = `${dies} ${dies === 1 ? 'dia' : 'dies'}`;
 }
@@ -108,8 +138,8 @@ function renderProgres() {
   if (!conjunt) return;
   const comptes = { nous: 0, caixa1: 0, caixa2: 0, caixa3: 0 };
   const dominatsPerVerb = new Map();
-  for (const entry of conjunt.phrasals) {
-    const caixa = estat.leitner[entry.id]?.caixa ?? 0;
+  for (const entry of entrades) {
+    const caixa = vista.leitner[entry.id]?.caixa ?? 0;
     const clau = caixa === 0 ? 'nous' : `caixa${caixa}`;
     comptes[clau] += 1;
     if (caixa === 3) dominatsPerVerb.set(entry.verb, (dominatsPerVerb.get(entry.verb) ?? 0) + 1);
@@ -129,11 +159,11 @@ function renderProgres() {
     const numero = document.createElement('span');
     numero.className = 'caixa-num';
     numero.textContent = String(quantitat);
-    fila.append(nom, numero, creaBarra(quantitat, conjunt.phrasals.length, color, 'caixa-barra'));
+    fila.append(nom, numero, creaBarra(quantitat, entrades.length, color, 'caixa-barra'));
     return fila;
   }));
 
-  node('progres-verbs').replaceChildren(...comptaPerVerb(conjunt.phrasals).map(({ valor, quantitat }) => {
+  node('progres-verbs').replaceChildren(...comptaPerVerb(entrades).map(({ valor, quantitat }) => {
     const dominats = dominatsPerVerb.get(valor) ?? 0;
     const fila = document.createElement('div');
     fila.className = 'verb';
@@ -163,16 +193,18 @@ function mostraPantalla() {
 
 async function carregaDades() {
   try {
-    conjunt = await carregaConjunt('phrasals');
-    if (!Array.isArray(conjunt.phrasals) || conjunt.phrasals.length === 0) {
+    conjunt = await carregaConjunt(mon.fitxer);
+    entrades = mon.entrades(conjunt);
+    if (!Array.isArray(entrades) || entrades.length === 0) {
       throw new Error('Fitxer de dades buit');
     }
     node('error-dades').hidden = true;
     node('boto-retry').hidden = true;
-    repas = iniciaRepas({ estat, phrasals: conjunt.phrasals, desa, avisa });
+    repas = iniciaRepas({ estat: vista, phrasals: entrades, mon, desa, avisa });
     diccionari = iniciaDiccionari({
-      estat,
-      phrasals: conjunt.phrasals,
+      estat: vista,
+      phrasals: entrades,
+      mon,
       desa,
       avisa,
       navega: (hash) => { location.hash = hash; },
@@ -180,9 +212,10 @@ async function carregaDades() {
       aleatori: Math.random
     });
     joc = iniciaJoc({
-      phrasals: conjunt.phrasals,
-      leitner: () => estat.leitner,
-      estat: () => estat,
+      phrasals: entrades,
+      mon,
+      leitner: () => vista.leitner,
+      estat: () => vista,
       desa,
       so,
       demanaToken: () => clientRanking.demanaToken(),
@@ -265,6 +298,7 @@ node('boto-esborra').addEventListener('click', () => {
     accio: () => {
       esborraProgres();
       Object.assign(estat, estatPerDefecte());
+      canviaMon(estat, mon.id);
       desa();
       repas?.refresca();
       renderResum();
@@ -294,7 +328,7 @@ window.addEventListener('hashchange', mostraPantalla);
 function registraServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const registre = navigator.serviceWorker.register('sw.js?v=18');
+    const registre = navigator.serviceWorker.register('sw.js?v=19');
     registre.catch((error) => console.warn('SW no registrat', error));
   } catch (error) {
     console.warn('SW no registrat', error);
@@ -302,6 +336,7 @@ function registraServiceWorker() {
 }
 
 renderSo();
+renderSelector();
 mostraPantalla();
 carregaDades();
 window.addEventListener('load', registraServiceWorker, { once: true });

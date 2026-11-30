@@ -1,0 +1,42 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.8: el client del rànquing i l'analítica envien el món.
+
+Fitxers que pots MODIFICAR: js/ranking.js, js/analitica.js. Fitxer que pots CREAR:
+tests/fase8-8.test.mjs. Cap altre (app.js es connecta a la fase 8.9).
+Pots LLEGIR: api/ranking.php, tests/fase3b.test.mjs, tests/analitica.test.mjs.
+
+1) js/ranking.js, creaClientRanking: nou paràmetre opcional `mon = () => 'phrasals'` (una
+   FUNCIÓ que retorna el món actual, perquè pot canviar).
+   - demanaToken crida 'accio=inici&mon=' + encodeURIComponent(mon())
+   - top(periode) crida `accio=top&periode=...&mon=${encodeURIComponent(mon())}&t=...`
+   - guarda NO canvia (el servidor treu el món del token).
+   Res més canvia a ranking.js.
+
+2) js/analitica.js:
+   - Variable de mòdul `let monActual = 'phrasals';` i funció exportada fixaMon(mon) que la
+     canvia (només si mon és un string no buit).
+   - registra(nom, parametres, finestra) envia { mon: monActual, ...parametres } (si els
+     paràmetres ja porten mon, mana el dels paràmetres).
+   - registraPantalla continua cridant registra, així que també porta mon.
+   Res més canvia.
+
+Tests obligatoris a tests/fase8-8.test.mjs:
+- creaClientRanking amb un fetchFn fals que guarda les URL: sense `mon`, demanaToken i top porten
+  'mon=phrasals'; amb mon: () => 'irregulars', porten 'mon=irregulars'; la URL de guarda no porta mon.
+- registra amb una finestra falsa amb gtag que guarda les crides: per defecte el paràmetre mon és
+  'phrasals'; després de fixaMon('connectors') és 'connectors'; fixaMon('') no el canvia;
+  registra('x', { mon: 'y' }) envia mon 'y'. Al final del test torna a fixaMon('phrasals').

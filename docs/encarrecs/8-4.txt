@@ -1,0 +1,56 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la fase 8.10): els imports nous també amb ?v=18.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- El paràmetre nou `mon` és OPCIONAL i val MON_PHRASALS per defecte (els tests antics no el passen).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 8.4: Repassar i els filtres reben el món.
+
+Fitxers que pots MODIFICAR: js/filtres.js, js/repas.js, index.html (només el canvi indicat).
+Fitxer que pots CREAR: tests/fase8-4.test.mjs. Cap altre.
+Pots LLEGIR: js/mons.js, js/dades.js, tests/fase1.test.mjs, tests/fase8-3.test.mjs.
+
+1) js/filtres.js, funció renderFiltres:
+   - Nou paràmetre opcional `mon = MON_PHRASALS` (import de './mons.js?v=18').
+   - Els grups ja no s'escriuen a mà: surten de `mon.grupsFiltres(phrasals, estat)`, que retorna
+     [{ titol, opcions: [[valor, etiqueta, comptatge], ...] }]. Per a cada grup crida
+     creaGrup(grup.titol, grup.opcions). Esborra el codi que construïa els grups a mà i els imports
+     que deixin de fer-se servir.
+   - Tota la resta (creaXip, alComencar, xip-comenca, aria-pressed) queda igual.
+
+2) index.html: a la targeta de Repassar, al <span class="cara-etiqueta">🤔 Què vol dir?</span>
+   de la cara del davant, afegeix-hi id="targeta-pregunta". Res més a index.html.
+
+3) js/repas.js, funció iniciaRepas:
+   - Nou paràmetre opcional `mon = MON_PHRASALS` (import de './mons.js?v=18').
+   - On ara es crida filtraConjunt(phrasals, filtre, estat), crida mon.filtra(phrasals, filtre, estat)
+     (2 llocs: actualitzaComptador i comenca).
+   - A renderFiltres passa-hi també `mon`.
+   - A mostraTargeta, en lloc de llegir camps del phrasal directament, fes
+       const t = mon.targeta(actual);
+     i omple: pregunta (node 'targeta-pregunta', si existeix) = t.davant.pregunta;
+     phrasal = t.davant.titol; forat = t.davant.text; tema = t.darrere.etiqueta;
+     significat = t.darrere.significat; sinonim = t.darrere.sinonim ?? '';
+     traduccio = t.darrere.traduccio ?? ''; pintaExempleMarcat(exemple, t.darrere.exempleMarcat).
+   - Treu els imports que deixin de fer-se servir (TEMES, filtraConjunt si ja no cal).
+
+Tests obligatoris a tests/fase8-4.test.mjs:
+- Amb un món fals propi del test (objecte amb filtra, grupsFiltres i targeta que retornen textos
+  inventats, p. ex. davant.titol 'GO', darrere.significat 'anar'), iniciaRepas({ ..., mon }) i
+  clicar 'repas-comenca' mostra 'GO' a 'targeta-phrasal', 'anar' a 'targeta-significat' i
+  davant.pregunta a 'targeta-pregunta'.
+- Amb el món fals, el comptador ('repas-comptador') fa servir mon.filtra (p. ex. un filtra que
+  només retorna 2 entrades → '2').
+- renderFiltres amb el món fals crea un grup per cada element de grupsFiltres (mira
+  contenidor.children) amb el títol i els xips indicats.
+- Sense passar `mon`, renderFiltres amb les 161 entrades reals crea 4 grups (com abans).
+- index.html conté id="targeta-pregunta".

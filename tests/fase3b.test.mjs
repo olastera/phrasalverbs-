@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const base = new URL('../js/', import.meta.url).href;
-const carrega = (nom) => import(`${base}${nom}.js?v=18`);
+const carrega = (nom) => import(`${base}${nom}.js?v=19`);
 const { creaClientRanking, iniciaInicials, iniciaRanking } = await carrega('ranking');
 
 function respostaJson(dades) {
@@ -136,8 +136,8 @@ test('top afegeix &t=Date.now() per evitar la memòria cau d’Aruba', async () 
   });
   await client.top('setmana');
   await client.top('sempre');
-  assert.equal(urls[0], 'api/ranking.php?accio=top&periode=setmana&t=123456789');
-  assert.equal(urls[1], 'api/ranking.php?accio=top&periode=sempre&t=123456789');
+  assert.equal(urls[0], 'api/ranking.php?accio=top&periode=setmana&mon=phrasals&t=123456789');
+  assert.equal(urls[1], 'api/ranking.php?accio=top&periode=sempre&mon=phrasals&t=123456789');
 });
 
 test('guarda envia token, inicials, punts i encerts per POST', async () => {
@@ -638,5 +638,5 @@ test('l’HTML i l’app connecten les pantalles noves, el botó i la versió 9'
   assert.doesNotMatch(html, /\?v=8|\?v=9/);
   assert.doesNotMatch(css, /\?v=8|\?v=9/);
   assert.doesNotMatch(app, /\?v=8|\?v=9/);
-  assert.match(app, /ranking\.js\?v=18/);
+  assert.match(app, /ranking\.js\?v=19/);
 });

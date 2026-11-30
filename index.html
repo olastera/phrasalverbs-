@@ -9,7 +9,7 @@
   <title>🦸 Phrasal Hero</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/estils.css?v=18">
+  <link rel="stylesheet" href="css/estils.css?v=19">
 </head>
 <body>
   <div class="fons" aria-hidden="true">
@@ -28,7 +28,8 @@
   <main class="contenidor">
     <section id="inici" class="pantalla" aria-labelledby="titul-inici">
       <h1 id="titul-inici" class="logotip">🦸 <span>PHRASAL<br>HERO</span></h1>
-      <p class="subtitul">Domina els phrasal verbs per a la PAU 💪</p>
+      <p class="subtitul" id="subtitol-inici">Domina els phrasal verbs per a la PAU 💪</p>
+      <div id="selector-mons" class="selector-mons" role="group" aria-label="Tria què vols practicar"></div>
 
       <div class="menu-principal">
         <button type="button" class="boto boto-repassar" data-ruta="#repas">📚 <span>Repassar</span></button>
@@ -86,7 +87,7 @@
         <div id="targeta" class="targeta" role="button" tabindex="0" aria-label="Gira la targeta per veure la resposta">
           <div class="targeta-inner">
             <div class="cara cara-davant">
-              <span class="cara-etiqueta">🤔 Què vol dir?</span>
+              <span id="targeta-pregunta" class="cara-etiqueta">🤔 Què vol dir?</span>
               <strong id="targeta-phrasal" class="targeta-phrasal" lang="en"></strong>
               <p id="targeta-forat" class="targeta-forat" lang="en"></p>
               <span class="pista-gir">Toca per girar 👆</span>
@@ -263,6 +264,6 @@
 
   <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
 
-  <script type="module" src="js/app.js?v=18"></script>
+  <script type="module" src="js/app.js?v=19"></script>
 </body>
 </html>

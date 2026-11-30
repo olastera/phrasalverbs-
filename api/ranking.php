@@ -9,6 +9,9 @@ const PARAULOTES = [
   'CUNT', 'PUSSY', 'BITCH', 'NIGG', 'FAG', 'SEX', 'PORN', 'ASS'
 ];
 
+// Mons dels quals es poden desar puntuacions.
+const MONS = ['phrasals', 'irregulars', 'connectors'];
+
 date_default_timezone_set('Europe/Madrid');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -23,6 +26,25 @@ function resposta(array $dades, int $estat = 200): void
 function error(string $codi, int $estat = 400): void
 {
   resposta(['ok' => false, 'error' => $codi], $estat);
+}
+
+// Món demanat a la URL. Sempre surt de la llista blanca MONS.
+function monDemanat(): string
+{
+  $mon = $_GET['mon'] ?? 'phrasals';
+  if (!is_string($mon) || !in_array($mon, MONS, true)) error('mon_invalid');
+  return $mon;
+}
+
+function teColumna(PDO $pdo, string $taula, string $columna): bool
+{
+  // Les taules només poden ser les que escriu el codi, mai dades de l'usuari.
+  if (!in_array($taula, ['puntuacions', 'partides'], true)) return false;
+  $consulta = $pdo->query("PRAGMA table_info($taula)");
+  foreach ($consulta->fetchAll() as $fila) {
+    if ($fila['name'] === $columna) return true;
+  }
+  return false;
 }
 
 function bd(): PDO
@@ -55,6 +77,17 @@ function bd(): PDO
       inici INTEGER NOT NULL,
       usat INTEGER NOT NULL DEFAULT 0
     )');
+    // Migració: les puntuacions antigues passen a ser del món phrasals.
+    // Si dues peticions migren alhora, la segona troba la columna ja feta: no és un error.
+    foreach (['puntuacions', 'partides'] as $taula) {
+      if (teColumna($pdo, $taula, 'mon')) continue;
+      try {
+        $pdo->exec("ALTER TABLE $taula ADD COLUMN mon TEXT NOT NULL DEFAULT 'phrasals'");
+      } catch (PDOException $excepcio) {
+        if (!teColumna($pdo, $taula, 'mon')) throw $excepcio;
+      }
+    }
+    $pdo->exec('CREATE INDEX IF NOT EXISTS idx_mon_punts ON puntuacions(mon, punts DESC)');
     return $pdo;
   } catch (PDOException $excepcio) {
     error('bd_error', 500);
@@ -76,10 +109,10 @@ function iniciSetmana(): string
   return $avui->modify('-' . ((int) $avui->format('N') - 1) . ' days')->format('Y-m-d H:i:s');
 }
 
-function posicio(PDO $pdo, int $punts, string $creat, int $id, bool $setmana): int
+function posicio(PDO $pdo, int $punts, string $creat, int $id, bool $setmana, string $mon): int
 {
-  $sql = 'SELECT COUNT(*) FROM puntuacions WHERE (punts > ? OR (punts = ? AND (creat < ? OR (creat = ? AND id < ?))))';
-  $parametres = [$punts, $punts, $creat, $creat, $id];
+  $sql = 'SELECT COUNT(*) FROM puntuacions WHERE (punts > ? OR (punts = ? AND (creat < ? OR (creat = ? AND id < ?)))) AND mon = ?';
+  $parametres = [$punts, $punts, $creat, $creat, $id, $mon];
   if ($setmana) {
     $sql .= ' AND creat >= ?';
     $parametres[] = iniciSetmana();
@@ -89,13 +122,13 @@ function posicio(PDO $pdo, int $punts, string $creat, int $id, bool $setmana): i
   return (int) $consulta->fetchColumn() + 1;
 }
 
-function inici(PDO $pdo): void
+function inici(PDO $pdo, string $mon): void
 {
   $consulta = $pdo->prepare('DELETE FROM partides WHERE inici < ?');
   $consulta->execute([time() - 86400]);
   $token = bin2hex(random_bytes(16));
-  $consulta = $pdo->prepare('INSERT INTO partides (token, inici, usat) VALUES (?, ?, 0)');
-  $consulta->execute([$token, time()]);
+  $consulta = $pdo->prepare('INSERT INTO partides (token, inici, usat, mon) VALUES (?, ?, 0, ?)');
+  $consulta->execute([$token, time(), $mon]);
   resposta(['ok' => true, 'token' => $token]);
 }
 
@@ -106,7 +139,7 @@ function guardar(PDO $pdo, string $cos): void
 
   $token = $dades['token'] ?? null;
   if (!is_string($token) || !preg_match('/^[0-9a-f]{32}$/', $token)) error('token_invalid');
-  $consulta = $pdo->prepare('SELECT inici, usat FROM partides WHERE token = ?');
+  $consulta = $pdo->prepare('SELECT inici, usat, mon FROM partides WHERE token = ?');
   $consulta->execute([$token]);
   $partida = $consulta->fetch();
   // Tancar la lectura: si queda oberta, manté un bloqueig que fa fallar escriptures simultànies.
@@ -141,11 +174,11 @@ function guardar(PDO $pdo, string $cos): void
       $pdo->exec('ROLLBACK');
       error('token_invalid');
     }
-    $consulta = $pdo->prepare('INSERT INTO puntuacions (inicials, punts, encerts, creat) VALUES (?, ?, ?, ?)');
-    $consulta->execute([$inicials, $punts, $encerts, $creat]);
+    $consulta = $pdo->prepare('INSERT INTO puntuacions (inicials, punts, encerts, creat, mon) VALUES (?, ?, ?, ?, ?)');
+    $consulta->execute([$inicials, $punts, $encerts, $creat, $partida['mon']]);
     $id = (int) $pdo->lastInsertId();
-    $posicioSetmana = posicio($pdo, $punts, $creat, $id, true);
-    $posicioSempre = posicio($pdo, $punts, $creat, $id, false);
+    $posicioSetmana = posicio($pdo, $punts, $creat, $id, true, $partida['mon']);
+    $posicioSempre = posicio($pdo, $punts, $creat, $id, false, $partida['mon']);
     $pdo->exec('COMMIT');
   } catch (PDOException $excepcio) {
     try { $pdo->exec('ROLLBACK'); } catch (PDOException $ignorada) {}
@@ -155,13 +188,13 @@ function guardar(PDO $pdo, string $cos): void
   resposta(['ok' => true, 'posicioSetmana' => $posicioSetmana, 'posicioSempre' => $posicioSempre]);
 }
 
-function top(PDO $pdo, string $periode): void
+function top(PDO $pdo, string $periode, string $mon): void
 {
   if (!in_array($periode, ['setmana', 'sempre'], true)) error('periode_invalid');
-  $sql = 'SELECT inicials, punts, creat FROM puntuacions';
-  $parametres = [];
+  $sql = 'SELECT inicials, punts, creat FROM puntuacions WHERE mon = ?';
+  $parametres = [$mon];
   if ($periode === 'setmana') {
-    $sql .= ' WHERE creat >= ?';
+    $sql .= ' AND creat >= ?';
     $parametres[] = iniciSetmana();
   }
   $sql .= ' ORDER BY punts DESC, creat ASC, id ASC LIMIT 10';
@@ -192,7 +225,11 @@ $cos = file_get_contents('php://input');
 if (strlen($cos) > 1024) error('cos_massat_gran');
 
 $pdo = bd();
-if ($accio === 'inici') inici($pdo);
+if ($accio === 'inici') {
+  $mon = monDemanat();
+  inici($pdo, $mon);
+}
 if ($accio === 'guardar') guardar($pdo, $cos);
 $periode = $_GET['periode'] ?? 'setmana';
-top($pdo, is_string($periode) ? $periode : '');
+$mon = monDemanat();
+top($pdo, is_string($periode) ? $periode : '', $mon);

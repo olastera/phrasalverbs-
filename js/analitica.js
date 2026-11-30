@@ -5,6 +5,12 @@ export const GA_ID = 'G-KJNSZ0HZ9C';
 export const HOST_PRODUCCIO = 'www.iespai.com';
 
 let actiu = false;
+// Món actual per a l'analítica; es pot canviar des de fora amb fixaMon().
+let monActual = 'phrasals';
+
+export function fixaMon(mon) {
+  if (typeof mon === 'string' && mon !== '') monActual = mon;
+}
 
 export function iniciaAnalitica({ finestra = globalThis, id = GA_ID } = {}) {
   try {
@@ -32,7 +38,7 @@ export function iniciaAnalitica({ finestra = globalThis, id = GA_ID } = {}) {
 // Envia un esdeveniment. Mai no ha de trencar l'app (sense xarxa, bloquejadors, tests...).
 export function registra(nom, parametres = {}, finestra = globalThis) {
   try {
-    if (typeof finestra.gtag === 'function') finestra.gtag('event', nom, parametres);
+    if (typeof finestra.gtag === 'function') finestra.gtag('event', nom, { mon: monActual, ...parametres });
   } catch {
     // res
   }

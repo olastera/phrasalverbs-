@@ -2,7 +2,7 @@
 
 > Quadern de bitàcola de l'Oscar i de Claude: on som, què s'ha decidit i què ve ara.
 > Opencode escriu el seu propi informe tècnic a `docs/ESTAT.md`. Aquest document és la visió general.
-> **Última actualització: 24/11/2026**
+> **Última actualització: 30/11/2026**
 
 ---
 
@@ -33,7 +33,9 @@
 | Fonts | Allotjades a `fonts/` (no Google Fonts, per privacitat dels menors i per l'ús offline) |
 | Analítica | GA4 `G-KJNSZ0HZ9C` **sense galetes**, només a producció (`js/analitica.js`, decidit el 2026-11-25) |
 | Partida a mitges | No es desa (arcade). La sessió de repàs a mitges sí |
-| Connectors | Fase futura. Les dades ja estan fetes |
+| Mons (30/11) | L'app té 3 mons: 🦸 Phrasals · 🔁 Irregulars · 🔗 Connectors, triats amb un selector a l'Inici. Cada món: targetes, joc, diccionari i rànquing propi |
+| Irregulars | ~120 verbs, 3 formes (infinitiu, passat, participi). Minijocs: tria, escriu, completa i parelles |
+| Fases petites (30/11) | Cada fase: 1 objectiu, 1–3 fitxers, tests propis. opencode fa les senzilles; Claude les 🔒 (estat, arquitectura, API, dades) |
 
 ## 📦 Dades (fetes per Claude, NO les toca opencode)
 
@@ -65,7 +67,18 @@
 | **5** | PWA (manifest, service worker, icones) | ✅ Feta, revisada i provada al mòbil (commit `e12e6ff`) |
 | **6** | Script `deploy-phrasalverbs.sh` (el desplegament el fa l'Oscar) | ✅ Feta i **desplegada** el 2026-11-25 (26 fitxers, 6/6 comprovacions HTTP OK); provada al mòbil a producció |
 | **7** | Diccionari 📖: cerca ca/en, filtres, fitxa, ⭐, 🔊 pronunciació, 🔗 semblants, "Repassa aquests" | ✅ Feta, revisada, provada al mòbil i desplegada (2026-11-25) |
-| Futur | Connectors, codi de classe al rànquing, mode examen | ⬜ |
+| 8.1 🔒 | Progrés per món (`MONS`, `vistaMon`, `canviaMon`) a `js/progres.js` + `tests/fase8.test.mjs` | ✅ Feta per Claude (2026-11-30), 195 tests OK |
+| 8.3 | `js/mons.js`: descriptor del món phrasals | ✅ Feta per opencode (`opencode run`, deepseek-v4.1-flash-free), revisada per Claude, 204 tests OK |
+| 8.4 | `repas.js` + `filtres.js` reben el món (`targeta-pregunta` a index.html) | ✅ opencode, revisada (209 tests) |
+| 8.5 | `diccionari.js` rep el món (`cercaEntrades`, `semblantsDe`) | ✅ opencode, revisada (213 tests) |
+| 8.6 | `joc.js` rep generadors, etiquetes, parelles i títol del món | ✅ opencode, revisada (216 tests) |
+| 8.7 | `api/ranking.php`: columna `mon` (migració sense perdre puntuacions), token lligat al món, `top` per món | ✅ opencode, revisada + retoc de Claude (migració simultània), 221 tests |
+| 8.8 | `ranking.js` (inici/top amb `mon`) i analítica (`fixaMon`, paràmetre `mon`) | ✅ opencode, revisada (224 tests) |
+| 8.9 | Selector de mons a l'Inici; l'app arrenca amb el món desat (canviar = desar + `location.reload()`) | ✅ opencode, revisada (229 tests) |
+| 8.10 | `?v=19`, memòria cau `phrasalhero-v19`, `js/mons.js` al SW, `paraulotes.js?v=12` corregit | ✅ opencode, revisada; Claude arregla un test intermitent de 3A (229 tests) |
+| 9.x | 🔁 Verbs irregulars (9.1 dades: Claude) | ⬜ |
+| 10.x | 🔗 Connectors | ⬜ |
+| Futur | Codi de classe al rànquing, mode examen | ⬜ |
 
 ## 🔍 Errors trobats a les revisions (perquè no tornin)
 
@@ -121,36 +134,13 @@
   no s'han de pujar a producció.
 - Opencode no pot fer proves de navegador al Pi. **Les proves visuals les fa l'Oscar.**
 
-## ⏭️ Pas següent: encàrrec per a opencode (fase 7: Diccionari)
+## ⏭️ Pas següent
 
-Decidit a 2026-11-25 (6 desplegada i provada al mòbil): diccionari **només de phrasals**, amb tots
-els extres (⭐ i caixa, "Repassa aquests", 🔗 semblants i 🔊 pronunciació). Disseny complet a
-`docs/PLA.md` §10 Fase 7.
-
-```
-Projecte: www/phrasalverbs/. Llegeix AGENTS.md, docs/PLA.md (§1, §2, §4.2, §6, §9 i §10 Fase 7)
-i docs/ESTAT.md.
-NO toquis api/, js/paraulotes.js, js/ranking.js ni contingut/*.json.
-No canviïs cap regla de joc ni com funciona Repassar. No facis commits ni desplegaments.
-
-Fes la fase 7: Diccionari, exactament com diu docs/PLA.md §10 Fase 7:
-- pantalla #diccionari i botó "📖 Diccionari" a l'Inici;
-- js/diccionari.js amb normalitza(), cercaPhrasals() i semblants() exportades (pures) i la part
-  de DOM;
-- xips de filtre reaprofitats de Repassar i plegats sota "🎛️ Filtres";
-- llista amb la caixa Leitner, fitxa desplegable amb ⭐, 🔊 (speechSynthesis), 🔗 semblants;
-- botó "📚 Repassa aquests" (màxim 20, ordenaPerLeitner) que obre Repassar amb aquests ids;
-- tot a ?v=16, memòria cau phrasalhero-v16 i js/diccionari.js a la llista de sw.js.
-Res de innerHTML amb text de l'usuari. Ha de quedar bé a 360 px.
-
-Tests obligatoris: tests/fase7.test.mjs amb tots els criteris d'acceptació de la Fase 7.
-Executa tots els tests (els 158 d'abans també han de passar, posant-los a ?v=16), actualitza
-docs/ESTAT.md i atura't.
-```
-
-Després de la 7: revisió de Claude → prova de l'Oscar a https://pi.iespai.com/phrasalverbs/
-(cerca, filtres, fitxa, ⭐, 🔊, 🔗, "Repassa aquests", 360 px, mode avió) → commit →
-`./deploy-phrasalverbs.sh` → `git push`.
+**Bloc 8 acabat** (2026-11-30). Fases 8.3–8.10 fetes per opencode (`opencode run --pure -m
+opencode/deepseek-v4.1-flash-free`, llançat per Claude) i revisades; encàrrecs a `docs/encarrecs/`.
+1. L'Oscar prova al mòbil a https://pi.iespai.com/phrasalverbs/ (selector de mons, repàs, joc,
+   diccionari, rànquing) → commit → `./deploy-phrasalverbs.sh` → `git push`.
+2. Bloc 9: **9.1 (Claude)** dades `contingut/irregulars.json` amb `tools/gen_irregulars.py`.
 
 ## 📌 Pendents fora del codi
 

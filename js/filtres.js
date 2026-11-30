@@ -1,4 +1,4 @@
-import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=18';
+import { MON_PHRASALS } from './mons.js?v=19';
 
 export function pintaExempleMarcat(desti, exempleMarcat) {
   const trossos = String(exempleMarcat ?? '').split('**');
@@ -14,7 +14,7 @@ export const TEXT_XIP_COMENCA = '▶️ Començar';
 
 // Si es passa `alComencar`, el xip triat es converteix en el botó "▶️ Començar"
 // i un segon toc sobre el mateix xip crida alComencar(valor).
-export function renderFiltres({ contenidor, phrasals, estat, filtre, enCanvi, alComencar }) {
+export function renderFiltres({ contenidor, phrasals, estat, filtre, enCanvi, alComencar, mon = MON_PHRASALS }) {
   function creaXip(valor, etiqueta, comptatge) {
     const boto = document.createElement('button');
     boto.type = 'button';
@@ -52,22 +52,7 @@ export function renderFiltres({ contenidor, phrasals, estat, filtre, enCanvi, al
     return grup;
   }
 
-  const fallatsCount = filtraConjunt(phrasals, 'fallats', estat).length;
-  const preferitsCount = filtraConjunt(phrasals, 'favorits', estat).length;
-  contenidor.replaceChildren(
-    creaGrup('🎯 Resultats', [
-      ['tots', '🌐 Tots', phrasals.length],
-      ['favorits', '⭐ Els meus', preferitsCount],
-      ['fallats', '😵 Els que fallo', fallatsCount]
-    ]),
-    creaGrup('🔤 Per verb base', comptaPerVerb(phrasals).map((v) => [
-      `verb:${v.valor}`, v.valor, v.quantitat
-    ])),
-    creaGrup('🏷️ Per tema', comptaPerTema(phrasals).map((t) => [
-      `tema:${t.valor}`, t.etiqueta, t.quantitat
-    ])),
-    creaGrup('📈 Per nivell', [1, 2, 3].map((n) => [
-      `nivell:${n}`, NIVELLS[n], filtraConjunt(phrasals, `nivell:${n}`, estat).length
-    ]))
-  );
+  // Els grups surten del descriptor del món.
+  const grups = mon.grupsFiltres(phrasals, estat);
+  contenidor.replaceChildren(...grups.map((grup) => creaGrup(grup.titol, grup.opcions)));
 }
