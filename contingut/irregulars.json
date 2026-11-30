@@ -1,0 +1,4027 @@
+{
+ "versio": 1,
+ "irregulars": [
+  {
+   "id": "be",
+   "infinitiu": "be",
+   "passat": [
+    "was",
+    "were"
+   ],
+   "participi": [
+    "been"
+   ],
+   "significat": "ser, estar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I was very tired after the match.",
+   "exempleMarcatPassat": "I **was** very tired after the match.",
+   "foratPassat": "I ___ very tired after the match.",
+   "traduccioPassat": "Estava molt cansat després del partit.",
+   "exempleParticipi": "Have you ever been to London?",
+   "exempleMarcatParticipi": "Have you ever **been** to London?",
+   "foratParticipi": "Have you ever ___ to London?",
+   "traduccioParticipi": "Has estat mai a Londres?",
+   "distractorsPassat": [
+    "been",
+    "is",
+    "be"
+   ],
+   "distractorsParticipi": [
+    "was",
+    "be",
+    "being"
+   ],
+   "confusions": [],
+   "nota": "*was* amb I/he/she/it; *were* amb you/we/they."
+  },
+  {
+   "id": "have",
+   "infinitiu": "have",
+   "passat": [
+    "had"
+   ],
+   "participi": [
+    "had"
+   ],
+   "significat": "tenir, haver",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "We had a great time at the party.",
+   "exempleMarcatPassat": "We **had** a great time at the party.",
+   "foratPassat": "We ___ a great time at the party.",
+   "traduccioPassat": "Ens ho vam passar molt bé a la festa.",
+   "exempleParticipi": "She has had the same phone for five years.",
+   "exempleMarcatParticipi": "She has **had** the same phone for five years.",
+   "foratParticipi": "She has ___ the same phone for five years.",
+   "traduccioParticipi": "Fa cinc anys que té el mateix mòbil.",
+   "distractorsPassat": [
+    "haved",
+    "have",
+    "has"
+   ],
+   "distractorsParticipi": [
+    "haved",
+    "have",
+    "has"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "do",
+   "infinitiu": "do",
+   "passat": [
+    "did"
+   ],
+   "participi": [
+    "done"
+   ],
+   "significat": "fer",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I did my homework before dinner.",
+   "exempleMarcatPassat": "I **did** my homework before dinner.",
+   "foratPassat": "I ___ my homework before dinner.",
+   "traduccioPassat": "Vaig fer els deures abans de sopar.",
+   "exempleParticipi": "Have you done the exercises yet?",
+   "exempleMarcatParticipi": "Have you **done** the exercises yet?",
+   "foratParticipi": "Have you ___ the exercises yet?",
+   "traduccioParticipi": "Ja has fet els exercicis?",
+   "distractorsPassat": [
+    "doed",
+    "done",
+    "made"
+   ],
+   "distractorsParticipi": [
+    "did",
+    "doed",
+    "made"
+   ],
+   "confusions": [
+    "make"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "go",
+   "infinitiu": "go",
+   "passat": [
+    "went"
+   ],
+   "participi": [
+    "gone",
+    "been"
+   ],
+   "significat": "anar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "We went to the beach last Sunday.",
+   "exempleMarcatPassat": "We **went** to the beach last Sunday.",
+   "foratPassat": "We ___ to the beach last Sunday.",
+   "traduccioPassat": "Diumenge passat vam anar a la platja.",
+   "exempleParticipi": "Mum has gone to the supermarket.",
+   "exempleMarcatParticipi": "Mum has **gone** to the supermarket.",
+   "foratParticipi": "Mum has ___ to the supermarket.",
+   "traduccioParticipi": "La mare ha anat al súper.",
+   "distractorsPassat": [
+    "goed",
+    "gone",
+    "been"
+   ],
+   "distractorsParticipi": [
+    "goed",
+    "went",
+    "go"
+   ],
+   "confusions": [],
+   "nota": "*has gone*: hi ha anat i encara hi és; *has been*: hi ha anat i ja ha tornat."
+  },
+  {
+   "id": "get",
+   "infinitiu": "get",
+   "passat": [
+    "got"
+   ],
+   "participi": [
+    "got",
+    "gotten"
+   ],
+   "significat": "aconseguir, rebre, arribar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I got a new bike for my birthday.",
+   "exempleMarcatPassat": "I **got** a new bike for my birthday.",
+   "foratPassat": "I ___ a new bike for my birthday.",
+   "traduccioPassat": "Pel meu aniversari em van regalar una bici nova.",
+   "exempleParticipi": "Your English has got much better.",
+   "exempleMarcatParticipi": "Your English has **got** much better.",
+   "foratParticipi": "Your English has ___ much better.",
+   "traduccioParticipi": "El teu anglès ha millorat molt.",
+   "distractorsPassat": [
+    "getted",
+    "gotten",
+    "get"
+   ],
+   "distractorsParticipi": [
+    "getted",
+    "get",
+    "goted"
+   ],
+   "confusions": [],
+   "nota": "*gotten* és la forma americana."
+  },
+  {
+   "id": "make",
+   "infinitiu": "make",
+   "passat": [
+    "made"
+   ],
+   "participi": [
+    "made"
+   ],
+   "significat": "fer, fabricar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "My grandmother made a chocolate cake.",
+   "exempleMarcatPassat": "My grandmother **made** a chocolate cake.",
+   "foratPassat": "My grandmother ___ a chocolate cake.",
+   "traduccioPassat": "La meva àvia va fer un pastís de xocolata.",
+   "exempleParticipi": "This table is made of wood.",
+   "exempleMarcatParticipi": "This table is **made** of wood.",
+   "foratParticipi": "This table is ___ of wood.",
+   "traduccioParticipi": "Aquesta taula és feta de fusta.",
+   "distractorsPassat": [
+    "maked",
+    "did",
+    "make"
+   ],
+   "distractorsParticipi": [
+    "maked",
+    "done",
+    "make"
+   ],
+   "confusions": [
+    "do"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "say",
+   "infinitiu": "say",
+   "passat": [
+    "said"
+   ],
+   "participi": [
+    "said"
+   ],
+   "significat": "dir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "She said that she was busy.",
+   "exempleMarcatPassat": "She **said** that she was busy.",
+   "foratPassat": "She ___ that she was busy.",
+   "traduccioPassat": "Va dir que estava enfeinada.",
+   "exempleParticipi": "Nobody has said anything about the exam.",
+   "exempleMarcatParticipi": "Nobody has **said** anything about the exam.",
+   "foratParticipi": "Nobody has ___ anything about the exam.",
+   "traduccioParticipi": "Ningú no ha dit res de l'examen.",
+   "distractorsPassat": [
+    "sayed",
+    "told",
+    "say"
+   ],
+   "distractorsParticipi": [
+    "sayed",
+    "told",
+    "say"
+   ],
+   "confusions": [
+    "tell"
+   ],
+   "nota": "*say something*, però *tell somebody something*."
+  },
+  {
+   "id": "tell",
+   "infinitiu": "tell",
+   "passat": [
+    "told"
+   ],
+   "participi": [
+    "told"
+   ],
+   "significat": "dir, explicar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "He told me a funny story.",
+   "exempleMarcatPassat": "He **told** me a funny story.",
+   "foratPassat": "He ___ me a funny story.",
+   "traduccioPassat": "Em va explicar una història divertida.",
+   "exempleParticipi": "I have told you a hundred times!",
+   "exempleMarcatParticipi": "I have **told** you a hundred times!",
+   "foratParticipi": "I have ___ you a hundred times!",
+   "traduccioParticipi": "T'ho he dit cent vegades!",
+   "distractorsPassat": [
+    "telled",
+    "said",
+    "tell"
+   ],
+   "distractorsParticipi": [
+    "telled",
+    "said",
+    "tell"
+   ],
+   "confusions": [
+    "say"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "see",
+   "infinitiu": "see",
+   "passat": [
+    "saw"
+   ],
+   "participi": [
+    "seen"
+   ],
+   "significat": "veure",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "We saw a great film last night.",
+   "exempleMarcatPassat": "We **saw** a great film last night.",
+   "foratPassat": "We ___ a great film last night.",
+   "traduccioPassat": "Ahir a la nit vam veure una pel·lícula molt bona.",
+   "exempleParticipi": "I have never seen snow.",
+   "exempleMarcatParticipi": "I have never **seen** snow.",
+   "foratParticipi": "I have never ___ snow.",
+   "traduccioParticipi": "No he vist mai la neu.",
+   "distractorsPassat": [
+    "seed",
+    "seen",
+    "see"
+   ],
+   "distractorsParticipi": [
+    "seed",
+    "saw",
+    "see"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "come",
+   "infinitiu": "come",
+   "passat": [
+    "came"
+   ],
+   "participi": [
+    "come"
+   ],
+   "significat": "venir",
+   "patro": "ABA",
+   "nivell": 1,
+   "exemplePassat": "My cousins came to visit us in August.",
+   "exempleMarcatPassat": "My cousins **came** to visit us in August.",
+   "foratPassat": "My cousins ___ to visit us in August.",
+   "traduccioPassat": "Els meus cosins van venir a veure'ns a l'agost.",
+   "exempleParticipi": "Winter has come early this year.",
+   "exempleMarcatParticipi": "Winter has **come** early this year.",
+   "foratParticipi": "Winter has ___ early this year.",
+   "traduccioParticipi": "Aquest any l'hivern ha arribat aviat.",
+   "distractorsPassat": [
+    "comed",
+    "come",
+    "camed"
+   ],
+   "distractorsParticipi": [
+    "comed",
+    "came",
+    "coming"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "take",
+   "infinitiu": "take",
+   "passat": [
+    "took"
+   ],
+   "participi": [
+    "taken"
+   ],
+   "significat": "agafar, portar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I took a lot of photos on holiday.",
+   "exempleMarcatPassat": "I **took** a lot of photos on holiday.",
+   "foratPassat": "I ___ a lot of photos on holiday.",
+   "traduccioPassat": "Vaig fer moltes fotos de vacances.",
+   "exempleParticipi": "Someone has taken my pen!",
+   "exempleMarcatParticipi": "Someone has **taken** my pen!",
+   "foratParticipi": "Someone has ___ my pen!",
+   "traduccioParticipi": "Algú m'ha agafat el boli!",
+   "distractorsPassat": [
+    "taked",
+    "taken",
+    "take"
+   ],
+   "distractorsParticipi": [
+    "taked",
+    "took",
+    "take"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "know",
+   "infinitiu": "know",
+   "passat": [
+    "knew"
+   ],
+   "participi": [
+    "known"
+   ],
+   "significat": "saber, conèixer",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I knew the answer, but I forgot it.",
+   "exempleMarcatPassat": "I **knew** the answer, but I forgot it.",
+   "foratPassat": "I ___ the answer, but I forgot it.",
+   "traduccioPassat": "Sabia la resposta, però me la vaig descuidar.",
+   "exempleParticipi": "We have known each other since primary school.",
+   "exempleMarcatParticipi": "We have **known** each other since primary school.",
+   "foratParticipi": "We have ___ each other since primary school.",
+   "traduccioParticipi": "Ens coneixem des de primària.",
+   "distractorsPassat": [
+    "knowed",
+    "known",
+    "know"
+   ],
+   "distractorsParticipi": [
+    "knowed",
+    "knew",
+    "know"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "think",
+   "infinitiu": "think",
+   "passat": [
+    "thought"
+   ],
+   "participi": [
+    "thought"
+   ],
+   "significat": "pensar, creure",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I thought the test was easy.",
+   "exempleMarcatPassat": "I **thought** the test was easy.",
+   "foratPassat": "I ___ the test was easy.",
+   "traduccioPassat": "Vaig pensar que l'examen era fàcil.",
+   "exempleParticipi": "Have you thought about your future?",
+   "exempleMarcatParticipi": "Have you **thought** about your future?",
+   "foratParticipi": "Have you ___ about your future?",
+   "traduccioParticipi": "Has pensat en el teu futur?",
+   "distractorsPassat": [
+    "thinked",
+    "taught",
+    "think"
+   ],
+   "distractorsParticipi": [
+    "thinked",
+    "taught",
+    "think"
+   ],
+   "confusions": [
+    "teach"
+   ],
+   "nota": "No el confonguis amb *taught* (de *teach*)."
+  },
+  {
+   "id": "give",
+   "infinitiu": "give",
+   "passat": [
+    "gave"
+   ],
+   "participi": [
+    "given"
+   ],
+   "significat": "donar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "My uncle gave me fifty euros.",
+   "exempleMarcatPassat": "My uncle **gave** me fifty euros.",
+   "foratPassat": "My uncle ___ me fifty euros.",
+   "traduccioPassat": "El meu oncle em va donar cinquanta euros.",
+   "exempleParticipi": "They have given us a lot of homework.",
+   "exempleMarcatParticipi": "They have **given** us a lot of homework.",
+   "foratParticipi": "They have ___ us a lot of homework.",
+   "traduccioParticipi": "Ens han posat molts deures.",
+   "distractorsPassat": [
+    "gived",
+    "given",
+    "give"
+   ],
+   "distractorsParticipi": [
+    "gived",
+    "gave",
+    "give"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "find",
+   "infinitiu": "find",
+   "passat": [
+    "found"
+   ],
+   "participi": [
+    "found"
+   ],
+   "significat": "trobar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I found my keys under the sofa.",
+   "exempleMarcatPassat": "I **found** my keys under the sofa.",
+   "foratPassat": "I ___ my keys under the sofa.",
+   "traduccioPassat": "Vaig trobar les claus sota el sofà.",
+   "exempleParticipi": "Scientists have found water on Mars.",
+   "exempleMarcatParticipi": "Scientists have **found** water on Mars.",
+   "foratParticipi": "Scientists have ___ water on Mars.",
+   "traduccioParticipi": "Els científics han trobat aigua a Mart.",
+   "distractorsPassat": [
+    "finded",
+    "find",
+    "founded"
+   ],
+   "distractorsParticipi": [
+    "finded",
+    "find",
+    "founded"
+   ],
+   "confusions": [],
+   "nota": "Compte: *to found* (regular: founded) vol dir fundar."
+  },
+  {
+   "id": "become",
+   "infinitiu": "become",
+   "passat": [
+    "became"
+   ],
+   "participi": [
+    "become"
+   ],
+   "significat": "esdevenir, tornar-se",
+   "patro": "ABA",
+   "nivell": 1,
+   "exemplePassat": "She became a doctor in 2020.",
+   "exempleMarcatPassat": "She **became** a doctor in 2020.",
+   "foratPassat": "She ___ a doctor in 2020.",
+   "traduccioPassat": "Es va fer metgessa el 2020.",
+   "exempleParticipi": "Mobile phones have become essential.",
+   "exempleMarcatParticipi": "Mobile phones have **become** essential.",
+   "foratParticipi": "Mobile phones have ___ essential.",
+   "traduccioParticipi": "Els mòbils s'han tornat imprescindibles.",
+   "distractorsPassat": [
+    "becomed",
+    "become",
+    "becamed"
+   ],
+   "distractorsParticipi": [
+    "becomed",
+    "became",
+    "becoming"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "leave",
+   "infinitiu": "leave",
+   "passat": [
+    "left"
+   ],
+   "participi": [
+    "left"
+   ],
+   "significat": "marxar, deixar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "The train left at six o'clock.",
+   "exempleMarcatPassat": "The train **left** at six o'clock.",
+   "foratPassat": "The train ___ at six o'clock.",
+   "traduccioPassat": "El tren va sortir a les sis.",
+   "exempleParticipi": "I have left my book at home.",
+   "exempleMarcatParticipi": "I have **left** my book at home.",
+   "foratParticipi": "I have ___ my book at home.",
+   "traduccioParticipi": "M'he deixat el llibre a casa.",
+   "distractorsPassat": [
+    "leaved",
+    "leave",
+    "lefted"
+   ],
+   "distractorsParticipi": [
+    "leaved",
+    "leave",
+    "lefted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "feel",
+   "infinitiu": "feel",
+   "passat": [
+    "felt"
+   ],
+   "participi": [
+    "felt"
+   ],
+   "significat": "sentir-se, sentir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I felt nervous before the exam.",
+   "exempleMarcatPassat": "I **felt** nervous before the exam.",
+   "foratPassat": "I ___ nervous before the exam.",
+   "traduccioPassat": "Em vaig sentir nerviós abans de l'examen.",
+   "exempleParticipi": "I have never felt so happy.",
+   "exempleMarcatParticipi": "I have never **felt** so happy.",
+   "foratParticipi": "I have never ___ so happy.",
+   "traduccioParticipi": "No m'he sentit mai tan feliç.",
+   "distractorsPassat": [
+    "feeled",
+    "fell",
+    "feel"
+   ],
+   "distractorsParticipi": [
+    "feeled",
+    "fallen",
+    "feel"
+   ],
+   "confusions": [
+    "fall"
+   ],
+   "nota": "No el confonguis amb *fell* (de *fall*)."
+  },
+  {
+   "id": "put",
+   "infinitiu": "put",
+   "passat": [
+    "put"
+   ],
+   "participi": [
+    "put"
+   ],
+   "significat": "posar",
+   "patro": "AAA",
+   "nivell": 1,
+   "exemplePassat": "She put the milk in the fridge.",
+   "exempleMarcatPassat": "She **put** the milk in the fridge.",
+   "foratPassat": "She ___ the milk in the fridge.",
+   "traduccioPassat": "Va posar la llet a la nevera.",
+   "exempleParticipi": "Who has put my shoes here?",
+   "exempleMarcatParticipi": "Who has **put** my shoes here?",
+   "foratParticipi": "Who has ___ my shoes here?",
+   "traduccioParticipi": "Qui m'ha posat les sabates aquí?",
+   "distractorsPassat": [
+    "putted",
+    "pat",
+    "putten"
+   ],
+   "distractorsParticipi": [
+    "putted",
+    "pat",
+    "putten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "bring",
+   "infinitiu": "bring",
+   "passat": [
+    "brought"
+   ],
+   "participi": [
+    "brought"
+   ],
+   "significat": "portar (cap aquí)",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "Our teacher brought cakes to class.",
+   "exempleMarcatPassat": "Our teacher **brought** cakes to class.",
+   "foratPassat": "Our teacher ___ cakes to class.",
+   "traduccioPassat": "La professora va portar pastissos a classe.",
+   "exempleParticipi": "Have you brought your passport?",
+   "exempleMarcatParticipi": "Have you **brought** your passport?",
+   "foratParticipi": "Have you ___ your passport?",
+   "traduccioParticipi": "Has portat el passaport?",
+   "distractorsPassat": [
+    "bringed",
+    "bought",
+    "bring"
+   ],
+   "distractorsParticipi": [
+    "bringed",
+    "bought",
+    "bring"
+   ],
+   "confusions": [
+    "buy"
+   ],
+   "nota": "*brought* (bring) i *bought* (buy) s'assemblen molt: compte amb la r!"
+  },
+  {
+   "id": "buy",
+   "infinitiu": "buy",
+   "passat": [
+    "bought"
+   ],
+   "participi": [
+    "bought"
+   ],
+   "significat": "comprar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I bought these trainers online.",
+   "exempleMarcatPassat": "I **bought** these trainers online.",
+   "foratPassat": "I ___ these trainers online.",
+   "traduccioPassat": "Vaig comprar aquestes bambes per internet.",
+   "exempleParticipi": "We have just bought a new car.",
+   "exempleMarcatParticipi": "We have just **bought** a new car.",
+   "foratParticipi": "We have just ___ a new car.",
+   "traduccioParticipi": "Acabem de comprar un cotxe nou.",
+   "distractorsPassat": [
+    "buyed",
+    "brought",
+    "buy"
+   ],
+   "distractorsParticipi": [
+    "buyed",
+    "brought",
+    "buy"
+   ],
+   "confusions": [
+    "bring"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "begin",
+   "infinitiu": "begin",
+   "passat": [
+    "began"
+   ],
+   "participi": [
+    "begun"
+   ],
+   "significat": "començar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "The concert began at nine.",
+   "exempleMarcatPassat": "The concert **began** at nine.",
+   "foratPassat": "The concert ___ at nine.",
+   "traduccioPassat": "El concert va començar a les nou.",
+   "exempleParticipi": "Has the film begun yet?",
+   "exempleMarcatParticipi": "Has the film **begun** yet?",
+   "foratParticipi": "Has the film ___ yet?",
+   "traduccioParticipi": "Ja ha començat la pel·lícula?",
+   "distractorsPassat": [
+    "begined",
+    "begun",
+    "begin"
+   ],
+   "distractorsParticipi": [
+    "begined",
+    "began",
+    "begin"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "keep",
+   "infinitiu": "keep",
+   "passat": [
+    "kept"
+   ],
+   "participi": [
+    "kept"
+   ],
+   "significat": "guardar, mantenir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "He kept all his old letters.",
+   "exempleMarcatPassat": "He **kept** all his old letters.",
+   "foratPassat": "He ___ all his old letters.",
+   "traduccioPassat": "Va guardar totes les seves cartes antigues.",
+   "exempleParticipi": "She has kept her promise.",
+   "exempleMarcatParticipi": "She has **kept** her promise.",
+   "foratParticipi": "She has ___ her promise.",
+   "traduccioParticipi": "Ha complert la seva promesa.",
+   "distractorsPassat": [
+    "keeped",
+    "keep",
+    "kepted"
+   ],
+   "distractorsParticipi": [
+    "keeped",
+    "keep",
+    "kepted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "write",
+   "infinitiu": "write",
+   "passat": [
+    "wrote"
+   ],
+   "participi": [
+    "written"
+   ],
+   "significat": "escriure",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "Shakespeare wrote Romeo and Juliet.",
+   "exempleMarcatPassat": "Shakespeare **wrote** Romeo and Juliet.",
+   "foratPassat": "Shakespeare ___ Romeo and Juliet.",
+   "traduccioPassat": "Shakespeare va escriure Romeu i Julieta.",
+   "exempleParticipi": "I have written three essays this week.",
+   "exempleMarcatParticipi": "I have **written** three essays this week.",
+   "foratParticipi": "I have ___ three essays this week.",
+   "traduccioParticipi": "Aquesta setmana he escrit tres redaccions.",
+   "distractorsPassat": [
+    "writed",
+    "written",
+    "write"
+   ],
+   "distractorsParticipi": [
+    "writed",
+    "wrote",
+    "write"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "hear",
+   "infinitiu": "hear",
+   "passat": [
+    "heard"
+   ],
+   "participi": [
+    "heard"
+   ],
+   "significat": "sentir, escoltar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I heard a strange noise last night.",
+   "exempleMarcatPassat": "I **heard** a strange noise last night.",
+   "foratPassat": "I ___ a strange noise last night.",
+   "traduccioPassat": "Ahir a la nit vaig sentir un soroll estrany.",
+   "exempleParticipi": "Have you heard the news?",
+   "exempleMarcatParticipi": "Have you **heard** the news?",
+   "foratParticipi": "Have you ___ the news?",
+   "traduccioParticipi": "Has sentit la notícia?",
+   "distractorsPassat": [
+    "heared",
+    "hear",
+    "hearded"
+   ],
+   "distractorsParticipi": [
+    "heared",
+    "hear",
+    "hearded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "let",
+   "infinitiu": "let",
+   "passat": [
+    "let"
+   ],
+   "participi": [
+    "let"
+   ],
+   "significat": "deixar, permetre",
+   "patro": "AAA",
+   "nivell": 1,
+   "exemplePassat": "My parents let me go to the party.",
+   "exempleMarcatPassat": "My parents **let** me go to the party.",
+   "foratPassat": "My parents ___ me go to the party.",
+   "traduccioPassat": "Els meus pares em van deixar anar a la festa.",
+   "exempleParticipi": "They have never let us use our phones in class.",
+   "exempleMarcatParticipi": "They have never **let** us use our phones in class.",
+   "foratParticipi": "They have never ___ us use our phones in class.",
+   "traduccioParticipi": "No ens han deixat mai fer servir el mòbil a classe.",
+   "distractorsPassat": [
+    "letted",
+    "lat",
+    "letten"
+   ],
+   "distractorsParticipi": [
+    "letted",
+    "lat",
+    "letten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "meet",
+   "infinitiu": "meet",
+   "passat": [
+    "met"
+   ],
+   "participi": [
+    "met"
+   ],
+   "significat": "trobar-se, conèixer (algú)",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I met my best friend at summer camp.",
+   "exempleMarcatPassat": "I **met** my best friend at summer camp.",
+   "foratPassat": "I ___ my best friend at summer camp.",
+   "traduccioPassat": "Vaig conèixer la meva millor amiga al casal d'estiu.",
+   "exempleParticipi": "Have you met our new neighbour?",
+   "exempleMarcatParticipi": "Have you **met** our new neighbour?",
+   "foratParticipi": "Have you ___ our new neighbour?",
+   "traduccioParticipi": "Ja coneixes el nostre veí nou?",
+   "distractorsPassat": [
+    "meeted",
+    "meet",
+    "meted"
+   ],
+   "distractorsParticipi": [
+    "meeted",
+    "meet",
+    "meted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "run",
+   "infinitiu": "run",
+   "passat": [
+    "ran"
+   ],
+   "participi": [
+    "run"
+   ],
+   "significat": "córrer",
+   "patro": "ABA",
+   "nivell": 1,
+   "exemplePassat": "He ran ten kilometres on Sunday.",
+   "exempleMarcatPassat": "He **ran** ten kilometres on Sunday.",
+   "foratPassat": "He ___ ten kilometres on Sunday.",
+   "traduccioPassat": "Diumenge va córrer deu quilòmetres.",
+   "exempleParticipi": "I have never run a marathon.",
+   "exempleMarcatParticipi": "I have never **run** a marathon.",
+   "foratParticipi": "I have never ___ a marathon.",
+   "traduccioParticipi": "No he corregut mai una marató.",
+   "distractorsPassat": [
+    "runned",
+    "run",
+    "raned"
+   ],
+   "distractorsParticipi": [
+    "runned",
+    "ran",
+    "runed"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "pay",
+   "infinitiu": "pay",
+   "passat": [
+    "paid"
+   ],
+   "participi": [
+    "paid"
+   ],
+   "significat": "pagar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "Dad paid for the tickets.",
+   "exempleMarcatPassat": "Dad **paid** for the tickets.",
+   "foratPassat": "Dad ___ for the tickets.",
+   "traduccioPassat": "El pare va pagar les entrades.",
+   "exempleParticipi": "Have you paid the bill?",
+   "exempleMarcatParticipi": "Have you **paid** the bill?",
+   "foratParticipi": "Have you ___ the bill?",
+   "traduccioParticipi": "Has pagat la factura?",
+   "distractorsPassat": [
+    "payed",
+    "pay",
+    "paided"
+   ],
+   "distractorsParticipi": [
+    "payed",
+    "pay",
+    "paided"
+   ],
+   "confusions": [],
+   "nota": "Compte: s'escriu *paid*, no ~~payed~~."
+  },
+  {
+   "id": "sit",
+   "infinitiu": "sit",
+   "passat": [
+    "sat"
+   ],
+   "participi": [
+    "sat"
+   ],
+   "significat": "seure",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "We sat in the front row.",
+   "exempleMarcatPassat": "We **sat** in the front row.",
+   "foratPassat": "We ___ in the front row.",
+   "traduccioPassat": "Vam seure a la primera fila.",
+   "exempleParticipi": "Have you ever sat in the front row?",
+   "exempleMarcatParticipi": "Have you ever **sat** in the front row?",
+   "foratParticipi": "Have you ever ___ in the front row?",
+   "traduccioParticipi": "T'has assegut mai a la primera fila?",
+   "distractorsPassat": [
+    "sitted",
+    "set",
+    "sit"
+   ],
+   "distractorsParticipi": [
+    "sitted",
+    "set",
+    "sit"
+   ],
+   "confusions": [
+    "set"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "speak",
+   "infinitiu": "speak",
+   "passat": [
+    "spoke"
+   ],
+   "participi": [
+    "spoken"
+   ],
+   "significat": "parlar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "She spoke to the headteacher.",
+   "exempleMarcatPassat": "She **spoke** to the headteacher.",
+   "foratPassat": "She ___ to the headteacher.",
+   "traduccioPassat": "Va parlar amb la directora.",
+   "exempleParticipi": "English is spoken all over the world.",
+   "exempleMarcatParticipi": "English is **spoken** all over the world.",
+   "foratParticipi": "English is ___ all over the world.",
+   "traduccioParticipi": "L'anglès es parla arreu del món.",
+   "distractorsPassat": [
+    "speaked",
+    "spoken",
+    "speak"
+   ],
+   "distractorsParticipi": [
+    "speaked",
+    "spoke",
+    "speak"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "read",
+   "infinitiu": "read",
+   "passat": [
+    "read"
+   ],
+   "participi": [
+    "read"
+   ],
+   "significat": "llegir",
+   "patro": "AAA",
+   "nivell": 1,
+   "exemplePassat": "I read that book last summer.",
+   "exempleMarcatPassat": "I **read** that book last summer.",
+   "foratPassat": "I ___ that book last summer.",
+   "traduccioPassat": "Vaig llegir aquest llibre l'estiu passat.",
+   "exempleParticipi": "Have you read the instructions?",
+   "exempleMarcatParticipi": "Have you **read** the instructions?",
+   "foratParticipi": "Have you ___ the instructions?",
+   "traduccioParticipi": "Has llegit les instruccions?",
+   "distractorsPassat": [
+    "readed",
+    "rode",
+    "readen"
+   ],
+   "distractorsParticipi": [
+    "readed",
+    "rode",
+    "readen"
+   ],
+   "confusions": [],
+   "nota": "S'escriu igual, però el passat i el participi es pronuncien /red/."
+  },
+  {
+   "id": "grow",
+   "infinitiu": "grow",
+   "passat": [
+    "grew"
+   ],
+   "participi": [
+    "grown"
+   ],
+   "significat": "créixer, cultivar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "My little brother grew a lot last year.",
+   "exempleMarcatPassat": "My little brother **grew** a lot last year.",
+   "foratPassat": "My little brother ___ a lot last year.",
+   "traduccioPassat": "El meu germà petit va créixer molt l'any passat.",
+   "exempleParticipi": "The town has grown very fast.",
+   "exempleMarcatParticipi": "The town has **grown** very fast.",
+   "foratParticipi": "The town has ___ very fast.",
+   "traduccioParticipi": "El poble ha crescut molt de pressa.",
+   "distractorsPassat": [
+    "growed",
+    "grown",
+    "grow"
+   ],
+   "distractorsParticipi": [
+    "growed",
+    "grew",
+    "grow"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "lose",
+   "infinitiu": "lose",
+   "passat": [
+    "lost"
+   ],
+   "participi": [
+    "lost"
+   ],
+   "significat": "perdre",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "Our team lost the final.",
+   "exempleMarcatPassat": "Our team **lost** the final.",
+   "foratPassat": "Our team ___ the final.",
+   "traduccioPassat": "El nostre equip va perdre la final.",
+   "exempleParticipi": "I have lost my wallet.",
+   "exempleMarcatParticipi": "I have **lost** my wallet.",
+   "foratParticipi": "I have ___ my wallet.",
+   "traduccioParticipi": "He perdut la cartera.",
+   "distractorsPassat": [
+    "losed",
+    "lose",
+    "losted"
+   ],
+   "distractorsParticipi": [
+    "losed",
+    "lose",
+    "losted"
+   ],
+   "confusions": [],
+   "nota": "No el confonguis amb l'adjectiu *loose* (fluix)."
+  },
+  {
+   "id": "fall",
+   "infinitiu": "fall",
+   "passat": [
+    "fell"
+   ],
+   "participi": [
+    "fallen"
+   ],
+   "significat": "caure",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "She fell off her bike.",
+   "exempleMarcatPassat": "She **fell** off her bike.",
+   "foratPassat": "She ___ off her bike.",
+   "traduccioPassat": "Va caure de la bici.",
+   "exempleParticipi": "Prices have fallen this month.",
+   "exempleMarcatParticipi": "Prices have **fallen** this month.",
+   "foratParticipi": "Prices have ___ this month.",
+   "traduccioParticipi": "Els preus han baixat aquest mes.",
+   "distractorsPassat": [
+    "falled",
+    "fallen",
+    "felt"
+   ],
+   "distractorsParticipi": [
+    "falled",
+    "fell",
+    "felt"
+   ],
+   "confusions": [
+    "feel"
+   ],
+   "nota": "*fell* (fall) i *felt* (feel) es confonen molt."
+  },
+  {
+   "id": "send",
+   "infinitiu": "send",
+   "passat": [
+    "sent"
+   ],
+   "participi": [
+    "sent"
+   ],
+   "significat": "enviar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I sent you a message yesterday.",
+   "exempleMarcatPassat": "I **sent** you a message yesterday.",
+   "foratPassat": "I ___ you a message yesterday.",
+   "traduccioPassat": "Ahir et vaig enviar un missatge.",
+   "exempleParticipi": "Have you sent the email?",
+   "exempleMarcatParticipi": "Have you **sent** the email?",
+   "foratParticipi": "Have you ___ the email?",
+   "traduccioParticipi": "Has enviat el correu?",
+   "distractorsPassat": [
+    "sended",
+    "spent",
+    "send"
+   ],
+   "distractorsParticipi": [
+    "sended",
+    "spent",
+    "send"
+   ],
+   "confusions": [
+    "spend"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "build",
+   "infinitiu": "build",
+   "passat": [
+    "built"
+   ],
+   "participi": [
+    "built"
+   ],
+   "significat": "construir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "They built a new hospital in 2019.",
+   "exempleMarcatPassat": "They **built** a new hospital in 2019.",
+   "foratPassat": "They ___ a new hospital in 2019.",
+   "traduccioPassat": "El 2019 van construir un hospital nou.",
+   "exempleParticipi": "This bridge was built by the Romans.",
+   "exempleMarcatParticipi": "This bridge was **built** by the Romans.",
+   "foratParticipi": "This bridge was ___ by the Romans.",
+   "traduccioParticipi": "Aquest pont el van construir els romans.",
+   "distractorsPassat": [
+    "builded",
+    "build",
+    "builted"
+   ],
+   "distractorsParticipi": [
+    "builded",
+    "build",
+    "builted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "understand",
+   "infinitiu": "understand",
+   "passat": [
+    "understood"
+   ],
+   "participi": [
+    "understood"
+   ],
+   "significat": "entendre",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I understood everything the teacher said.",
+   "exempleMarcatPassat": "I **understood** everything the teacher said.",
+   "foratPassat": "I ___ everything the teacher said.",
+   "traduccioPassat": "Vaig entendre tot el que va dir la professora.",
+   "exempleParticipi": "Have you understood the question?",
+   "exempleMarcatParticipi": "Have you **understood** the question?",
+   "foratParticipi": "Have you ___ the question?",
+   "traduccioParticipi": "Has entès la pregunta?",
+   "distractorsPassat": [
+    "understanded",
+    "understand",
+    "understooded"
+   ],
+   "distractorsParticipi": [
+    "understanded",
+    "understand",
+    "understooded"
+   ],
+   "confusions": [
+    "stand"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "eat",
+   "infinitiu": "eat",
+   "passat": [
+    "ate"
+   ],
+   "participi": [
+    "eaten"
+   ],
+   "significat": "menjar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "We ate pizza on Friday.",
+   "exempleMarcatPassat": "We **ate** pizza on Friday.",
+   "foratPassat": "We ___ pizza on Friday.",
+   "traduccioPassat": "Divendres vam menjar pizza.",
+   "exempleParticipi": "Have you ever eaten sushi?",
+   "exempleMarcatParticipi": "Have you ever **eaten** sushi?",
+   "foratParticipi": "Have you ever ___ sushi?",
+   "traduccioParticipi": "Has menjat mai sushi?",
+   "distractorsPassat": [
+    "eated",
+    "eaten",
+    "eat"
+   ],
+   "distractorsParticipi": [
+    "eated",
+    "ate",
+    "eat"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "drink",
+   "infinitiu": "drink",
+   "passat": [
+    "drank"
+   ],
+   "participi": [
+    "drunk"
+   ],
+   "significat": "beure",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "He drank a glass of orange juice.",
+   "exempleMarcatPassat": "He **drank** a glass of orange juice.",
+   "foratPassat": "He ___ a glass of orange juice.",
+   "traduccioPassat": "Es va beure un got de suc de taronja.",
+   "exempleParticipi": "I have drunk too much coffee today.",
+   "exempleMarcatParticipi": "I have **drunk** too much coffee today.",
+   "foratParticipi": "I have ___ too much coffee today.",
+   "traduccioParticipi": "Avui he begut massa cafè.",
+   "distractorsPassat": [
+    "drinked",
+    "drunk",
+    "drink"
+   ],
+   "distractorsParticipi": [
+    "drinked",
+    "drank",
+    "drink"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "sleep",
+   "infinitiu": "sleep",
+   "passat": [
+    "slept"
+   ],
+   "participi": [
+    "slept"
+   ],
+   "significat": "dormir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I slept nine hours last night.",
+   "exempleMarcatPassat": "I **slept** nine hours last night.",
+   "foratPassat": "I ___ nine hours last night.",
+   "traduccioPassat": "Ahir a la nit vaig dormir nou hores.",
+   "exempleParticipi": "The baby hasn't slept well.",
+   "exempleMarcatParticipi": "The baby hasn't **slept** well.",
+   "foratParticipi": "The baby hasn't ___ well.",
+   "traduccioParticipi": "El nadó no ha dormit bé.",
+   "distractorsPassat": [
+    "sleeped",
+    "sleep",
+    "slepted"
+   ],
+   "distractorsParticipi": [
+    "sleeped",
+    "sleep",
+    "slepted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "sing",
+   "infinitiu": "sing",
+   "passat": [
+    "sang"
+   ],
+   "participi": [
+    "sung"
+   ],
+   "significat": "cantar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "She sang a beautiful song.",
+   "exempleMarcatPassat": "She **sang** a beautiful song.",
+   "foratPassat": "She ___ a beautiful song.",
+   "traduccioPassat": "Va cantar una cançó preciosa.",
+   "exempleParticipi": "This song has been sung by many artists.",
+   "exempleMarcatParticipi": "This song has been **sung** by many artists.",
+   "foratParticipi": "This song has been ___ by many artists.",
+   "traduccioParticipi": "Aquesta cançó l'han cantat molts artistes.",
+   "distractorsPassat": [
+    "singed",
+    "sung",
+    "sing"
+   ],
+   "distractorsParticipi": [
+    "singed",
+    "sang",
+    "sing"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "swim",
+   "infinitiu": "swim",
+   "passat": [
+    "swam"
+   ],
+   "participi": [
+    "swum"
+   ],
+   "significat": "nedar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "We swam in the sea every day.",
+   "exempleMarcatPassat": "We **swam** in the sea every day.",
+   "foratPassat": "We ___ in the sea every day.",
+   "traduccioPassat": "Cada dia nedàvem al mar.",
+   "exempleParticipi": "I have never swum in a lake.",
+   "exempleMarcatParticipi": "I have never **swum** in a lake.",
+   "foratParticipi": "I have never ___ in a lake.",
+   "traduccioParticipi": "No he nedat mai en un llac.",
+   "distractorsPassat": [
+    "swimmed",
+    "swum",
+    "swim"
+   ],
+   "distractorsParticipi": [
+    "swimmed",
+    "swam",
+    "swim"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "win",
+   "infinitiu": "win",
+   "passat": [
+    "won"
+   ],
+   "participi": [
+    "won"
+   ],
+   "significat": "guanyar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "Barça won the match 3-0.",
+   "exempleMarcatPassat": "Barça **won** the match 3-0.",
+   "foratPassat": "Barça ___ the match 3-0.",
+   "traduccioPassat": "El Barça va guanyar el partit 3 a 0.",
+   "exempleParticipi": "She has won three gold medals.",
+   "exempleMarcatParticipi": "She has **won** three gold medals.",
+   "foratParticipi": "She has ___ three gold medals.",
+   "traduccioParticipi": "Ha guanyat tres medalles d'or.",
+   "distractorsPassat": [
+    "winned",
+    "win",
+    "woned"
+   ],
+   "distractorsParticipi": [
+    "winned",
+    "win",
+    "woned"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "teach",
+   "infinitiu": "teach",
+   "passat": [
+    "taught"
+   ],
+   "participi": [
+    "taught"
+   ],
+   "significat": "ensenyar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "My father taught me to ride a bike.",
+   "exempleMarcatPassat": "My father **taught** me to ride a bike.",
+   "foratPassat": "My father ___ me to ride a bike.",
+   "traduccioPassat": "El meu pare em va ensenyar a anar en bici.",
+   "exempleParticipi": "She has taught English for twenty years.",
+   "exempleMarcatParticipi": "She has **taught** English for twenty years.",
+   "foratParticipi": "She has ___ English for twenty years.",
+   "traduccioParticipi": "Fa vint anys que ensenya anglès.",
+   "distractorsPassat": [
+    "teached",
+    "thought",
+    "teach"
+   ],
+   "distractorsParticipi": [
+    "teached",
+    "thought",
+    "teach"
+   ],
+   "confusions": [
+    "think"
+   ],
+   "nota": "*taught* (teach) i *thought* (think) sonen semblant."
+  },
+  {
+   "id": "sell",
+   "infinitiu": "sell",
+   "passat": [
+    "sold"
+   ],
+   "participi": [
+    "sold"
+   ],
+   "significat": "vendre",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "They sold their old house.",
+   "exempleMarcatPassat": "They **sold** their old house.",
+   "foratPassat": "They ___ their old house.",
+   "traduccioPassat": "Van vendre la casa vella.",
+   "exempleParticipi": "All the tickets have been sold.",
+   "exempleMarcatParticipi": "All the tickets have been **sold**.",
+   "foratParticipi": "All the tickets have been ___.",
+   "traduccioParticipi": "S'han venut totes les entrades.",
+   "distractorsPassat": [
+    "selled",
+    "sell",
+    "solded"
+   ],
+   "distractorsParticipi": [
+    "selled",
+    "sell",
+    "solded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "drive",
+   "infinitiu": "drive",
+   "passat": [
+    "drove"
+   ],
+   "participi": [
+    "driven"
+   ],
+   "significat": "conduir",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "My mum drove us to school.",
+   "exempleMarcatPassat": "My mum **drove** us to school.",
+   "foratPassat": "My mum ___ us to school.",
+   "traduccioPassat": "La mare ens va portar a l'escola amb cotxe.",
+   "exempleParticipi": "Have you ever driven a car?",
+   "exempleMarcatParticipi": "Have you ever **driven** a car?",
+   "foratParticipi": "Have you ever ___ a car?",
+   "traduccioParticipi": "Has conduït mai un cotxe?",
+   "distractorsPassat": [
+    "drived",
+    "driven",
+    "drive"
+   ],
+   "distractorsParticipi": [
+    "drived",
+    "drove",
+    "drive"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "wear",
+   "infinitiu": "wear",
+   "passat": [
+    "wore"
+   ],
+   "participi": [
+    "worn"
+   ],
+   "significat": "portar posat",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "She wore a red dress to the wedding.",
+   "exempleMarcatPassat": "She **wore** a red dress to the wedding.",
+   "foratPassat": "She ___ a red dress to the wedding.",
+   "traduccioPassat": "Va portar un vestit vermell al casament.",
+   "exempleParticipi": "I have never worn a suit.",
+   "exempleMarcatParticipi": "I have never **worn** a suit.",
+   "foratParticipi": "I have never ___ a suit.",
+   "traduccioParticipi": "No he portat mai vestit i corbata.",
+   "distractorsPassat": [
+    "weared",
+    "worn",
+    "wear"
+   ],
+   "distractorsParticipi": [
+    "weared",
+    "wore",
+    "wear"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "choose",
+   "infinitiu": "choose",
+   "passat": [
+    "chose"
+   ],
+   "participi": [
+    "chosen"
+   ],
+   "significat": "triar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I chose the blue one.",
+   "exempleMarcatPassat": "I **chose** the blue one.",
+   "foratPassat": "I ___ the blue one.",
+   "traduccioPassat": "Vaig triar el blau.",
+   "exempleParticipi": "Have you chosen your university yet?",
+   "exempleMarcatParticipi": "Have you **chosen** your university yet?",
+   "foratParticipi": "Have you ___ your university yet?",
+   "traduccioParticipi": "Ja has triat la universitat?",
+   "distractorsPassat": [
+    "choosed",
+    "chosen",
+    "choose"
+   ],
+   "distractorsParticipi": [
+    "choosed",
+    "chose",
+    "choose"
+   ],
+   "confusions": [],
+   "nota": "*chose* es pronuncia /tʃəʊz/ i *choose* /tʃuːz/."
+  },
+  {
+   "id": "forget",
+   "infinitiu": "forget",
+   "passat": [
+    "forgot"
+   ],
+   "participi": [
+    "forgotten"
+   ],
+   "significat": "oblidar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I forgot my umbrella.",
+   "exempleMarcatPassat": "I **forgot** my umbrella.",
+   "foratPassat": "I ___ my umbrella.",
+   "traduccioPassat": "Em vaig descuidar el paraigua.",
+   "exempleParticipi": "Have you forgotten my birthday?",
+   "exempleMarcatParticipi": "Have you **forgotten** my birthday?",
+   "foratParticipi": "Have you ___ my birthday?",
+   "traduccioParticipi": "T'has oblidat del meu aniversari?",
+   "distractorsPassat": [
+    "forgeted",
+    "forgotten",
+    "forget"
+   ],
+   "distractorsParticipi": [
+    "forgeted",
+    "forgot",
+    "forget"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "cut",
+   "infinitiu": "cut",
+   "passat": [
+    "cut"
+   ],
+   "participi": [
+    "cut"
+   ],
+   "significat": "tallar",
+   "patro": "AAA",
+   "nivell": 1,
+   "exemplePassat": "I cut my finger while I was cooking.",
+   "exempleMarcatPassat": "I **cut** my finger while I was cooking.",
+   "foratPassat": "I ___ my finger while I was cooking.",
+   "traduccioPassat": "Em vaig tallar el dit mentre cuinava.",
+   "exempleParticipi": "Have you cut your hair?",
+   "exempleMarcatParticipi": "Have you **cut** your hair?",
+   "foratParticipi": "Have you ___ your hair?",
+   "traduccioParticipi": "T'has tallat el cabell?",
+   "distractorsPassat": [
+    "cutted",
+    "cat",
+    "cutten"
+   ],
+   "distractorsParticipi": [
+    "cutted",
+    "cat",
+    "cutten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "catch",
+   "infinitiu": "catch",
+   "passat": [
+    "caught"
+   ],
+   "participi": [
+    "caught"
+   ],
+   "significat": "agafar, atrapar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "The police caught the thief.",
+   "exempleMarcatPassat": "The police **caught** the thief.",
+   "foratPassat": "The police ___ the thief.",
+   "traduccioPassat": "La policia va atrapar el lladre.",
+   "exempleParticipi": "I have caught a cold.",
+   "exempleMarcatParticipi": "I have **caught** a cold.",
+   "foratParticipi": "I have ___ a cold.",
+   "traduccioParticipi": "M'he refredat.",
+   "distractorsPassat": [
+    "catched",
+    "catch",
+    "cought"
+   ],
+   "distractorsParticipi": [
+    "catched",
+    "catch",
+    "cought"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "fly",
+   "infinitiu": "fly",
+   "passat": [
+    "flew"
+   ],
+   "participi": [
+    "flown"
+   ],
+   "significat": "volar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "We flew to Paris last spring.",
+   "exempleMarcatPassat": "We **flew** to Paris last spring.",
+   "foratPassat": "We ___ to Paris last spring.",
+   "traduccioPassat": "La primavera passada vam volar a París.",
+   "exempleParticipi": "Have you ever flown in a helicopter?",
+   "exempleMarcatParticipi": "Have you ever **flown** in a helicopter?",
+   "foratParticipi": "Have you ever ___ in a helicopter?",
+   "traduccioParticipi": "Has volat mai en helicòpter?",
+   "distractorsPassat": [
+    "flied",
+    "flown",
+    "fly"
+   ],
+   "distractorsParticipi": [
+    "flied",
+    "flew",
+    "fly"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "break",
+   "infinitiu": "break",
+   "passat": [
+    "broke"
+   ],
+   "participi": [
+    "broken"
+   ],
+   "significat": "trencar",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "He broke his arm playing football.",
+   "exempleMarcatPassat": "He **broke** his arm playing football.",
+   "foratPassat": "He ___ his arm playing football.",
+   "traduccioPassat": "Es va trencar el braç jugant a futbol.",
+   "exempleParticipi": "Someone has broken the window.",
+   "exempleMarcatParticipi": "Someone has **broken** the window.",
+   "foratParticipi": "Someone has ___ the window.",
+   "traduccioParticipi": "Algú ha trencat la finestra.",
+   "distractorsPassat": [
+    "breaked",
+    "broken",
+    "break"
+   ],
+   "distractorsParticipi": [
+    "breaked",
+    "broke",
+    "break"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "wake",
+   "infinitiu": "wake",
+   "passat": [
+    "woke"
+   ],
+   "participi": [
+    "woken"
+   ],
+   "significat": "despertar(-se)",
+   "patro": "ABC",
+   "nivell": 1,
+   "exemplePassat": "I woke up at seven.",
+   "exempleMarcatPassat": "I **woke** up at seven.",
+   "foratPassat": "I ___ up at seven.",
+   "traduccioPassat": "Em vaig despertar a les set.",
+   "exempleParticipi": "The noise has woken the baby.",
+   "exempleMarcatParticipi": "The noise has **woken** the baby.",
+   "foratParticipi": "The noise has ___ the baby.",
+   "traduccioParticipi": "El soroll ha despertat el nadó.",
+   "distractorsPassat": [
+    "waked",
+    "woken",
+    "wake"
+   ],
+   "distractorsParticipi": [
+    "waked",
+    "woke",
+    "wake"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "stand",
+   "infinitiu": "stand",
+   "passat": [
+    "stood"
+   ],
+   "participi": [
+    "stood"
+   ],
+   "significat": "estar dret, suportar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "We stood in the queue for an hour.",
+   "exempleMarcatPassat": "We **stood** in the queue for an hour.",
+   "foratPassat": "We ___ in the queue for an hour.",
+   "traduccioPassat": "Vam estar fent cua una hora.",
+   "exempleParticipi": "The castle has stood here for 800 years.",
+   "exempleMarcatParticipi": "The castle has **stood** here for 800 years.",
+   "foratParticipi": "The castle has ___ here for 800 years.",
+   "traduccioParticipi": "El castell fa 800 anys que és aquí.",
+   "distractorsPassat": [
+    "standed",
+    "understood",
+    "stand"
+   ],
+   "distractorsParticipi": [
+    "standed",
+    "understood",
+    "stand"
+   ],
+   "confusions": [
+    "understand"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "hold",
+   "infinitiu": "hold",
+   "passat": [
+    "held"
+   ],
+   "participi": [
+    "held"
+   ],
+   "significat": "aguantar, celebrar",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "She held the baby in her arms.",
+   "exempleMarcatPassat": "She **held** the baby in her arms.",
+   "foratPassat": "She ___ the baby in her arms.",
+   "traduccioPassat": "Va agafar el nadó en braços.",
+   "exempleParticipi": "The Olympic Games were held in Barcelona in 1992.",
+   "exempleMarcatParticipi": "The Olympic Games were **held** in Barcelona in 1992.",
+   "foratParticipi": "The Olympic Games were ___ in Barcelona in 1992.",
+   "traduccioParticipi": "Els Jocs Olímpics es van celebrar a Barcelona el 1992.",
+   "distractorsPassat": [
+    "holded",
+    "hold",
+    "helded"
+   ],
+   "distractorsParticipi": [
+    "holded",
+    "hold",
+    "helded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "mean",
+   "infinitiu": "mean",
+   "passat": [
+    "meant"
+   ],
+   "participi": [
+    "meant"
+   ],
+   "significat": "voler dir",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "I didn't understand what he meant.",
+   "exempleMarcatPassat": "I didn't understand what he **meant**.",
+   "foratPassat": "I didn't understand what he ___.",
+   "traduccioPassat": "No vaig entendre què volia dir.",
+   "exempleParticipi": "Her words were meant as a joke.",
+   "exempleMarcatParticipi": "Her words were **meant** as a joke.",
+   "foratParticipi": "Her words were ___ as a joke.",
+   "traduccioParticipi": "Les seves paraules eren una broma.",
+   "distractorsPassat": [
+    "meaned",
+    "mean",
+    "meanted"
+   ],
+   "distractorsParticipi": [
+    "meaned",
+    "mean",
+    "meanted"
+   ],
+   "confusions": [],
+   "nota": "Es pronuncia /ment/."
+  },
+  {
+   "id": "spend",
+   "infinitiu": "spend",
+   "passat": [
+    "spent"
+   ],
+   "participi": [
+    "spent"
+   ],
+   "significat": "gastar, passar (temps)",
+   "patro": "ABB",
+   "nivell": 1,
+   "exemplePassat": "We spent the summer in Menorca.",
+   "exempleMarcatPassat": "We **spent** the summer in Menorca.",
+   "foratPassat": "We ___ the summer in Menorca.",
+   "traduccioPassat": "Vam passar l'estiu a Menorca.",
+   "exempleParticipi": "I have spent all my money.",
+   "exempleMarcatParticipi": "I have **spent** all my money.",
+   "foratParticipi": "I have ___ all my money.",
+   "traduccioParticipi": "M'he gastat tots els diners.",
+   "distractorsPassat": [
+    "spended",
+    "sent",
+    "spend"
+   ],
+   "distractorsParticipi": [
+    "spended",
+    "sent",
+    "spend"
+   ],
+   "confusions": [
+    "send"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "lead",
+   "infinitiu": "lead",
+   "passat": [
+    "led"
+   ],
+   "participi": [
+    "led"
+   ],
+   "significat": "dirigir, portar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "She led the team to victory.",
+   "exempleMarcatPassat": "She **led** the team to victory.",
+   "foratPassat": "She ___ the team to victory.",
+   "traduccioPassat": "Va portar l'equip a la victòria.",
+   "exempleParticipi": "Bad habits have led to health problems.",
+   "exempleMarcatParticipi": "Bad habits have **led** to health problems.",
+   "foratParticipi": "Bad habits have ___ to health problems.",
+   "traduccioParticipi": "Els mals hàbits han portat problemes de salut.",
+   "distractorsPassat": [
+    "leaded",
+    "lead",
+    "leded"
+   ],
+   "distractorsParticipi": [
+    "leaded",
+    "lead",
+    "leded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "set",
+   "infinitiu": "set",
+   "passat": [
+    "set"
+   ],
+   "participi": [
+    "set"
+   ],
+   "significat": "posar, establir",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "The athlete set a new world record.",
+   "exempleMarcatPassat": "The athlete **set** a new world record.",
+   "foratPassat": "The athlete ___ a new world record.",
+   "traduccioPassat": "L'atleta va establir un nou rècord mundial.",
+   "exempleParticipi": "Have you set the alarm?",
+   "exempleMarcatParticipi": "Have you **set** the alarm?",
+   "foratParticipi": "Have you ___ the alarm?",
+   "traduccioParticipi": "Has posat l'alarma?",
+   "distractorsPassat": [
+    "setted",
+    "sat",
+    "setten"
+   ],
+   "distractorsParticipi": [
+    "setted",
+    "sat",
+    "setten"
+   ],
+   "confusions": [
+    "sit"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "draw",
+   "infinitiu": "draw",
+   "passat": [
+    "drew"
+   ],
+   "participi": [
+    "drawn"
+   ],
+   "significat": "dibuixar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The child drew a picture of his family.",
+   "exempleMarcatPassat": "The child **drew** a picture of his family.",
+   "foratPassat": "The child ___ a picture of his family.",
+   "traduccioPassat": "El nen va dibuixar la seva família.",
+   "exempleParticipi": "This map was drawn by hand.",
+   "exempleMarcatParticipi": "This map was **drawn** by hand.",
+   "foratParticipi": "This map was ___ by hand.",
+   "traduccioParticipi": "Aquest mapa es va dibuixar a mà.",
+   "distractorsPassat": [
+    "drawed",
+    "drawn",
+    "draw"
+   ],
+   "distractorsParticipi": [
+    "drawed",
+    "drew",
+    "draw"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "rise",
+   "infinitiu": "rise",
+   "passat": [
+    "rose"
+   ],
+   "participi": [
+    "risen"
+   ],
+   "significat": "pujar, alçar-se",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The sun rose at seven.",
+   "exempleMarcatPassat": "The sun **rose** at seven.",
+   "foratPassat": "The sun ___ at seven.",
+   "traduccioPassat": "El sol va sortir a les set.",
+   "exempleParticipi": "Prices have risen a lot.",
+   "exempleMarcatParticipi": "Prices have **risen** a lot.",
+   "foratParticipi": "Prices have ___ a lot.",
+   "traduccioParticipi": "Els preus han pujat molt.",
+   "distractorsPassat": [
+    "rised",
+    "risen",
+    "arose"
+   ],
+   "distractorsParticipi": [
+    "rised",
+    "rose",
+    "arisen"
+   ],
+   "confusions": [
+    "arise"
+   ],
+   "nota": "*rise* no porta complement (*prices rise*). *Raise* és regular i sí que en porta (*raise your hand*)."
+  },
+  {
+   "id": "hit",
+   "infinitiu": "hit",
+   "passat": [
+    "hit"
+   ],
+   "participi": [
+    "hit"
+   ],
+   "significat": "colpejar, xocar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "The ball hit the window.",
+   "exempleMarcatPassat": "The ball **hit** the window.",
+   "foratPassat": "The ball ___ the window.",
+   "traduccioPassat": "La pilota va picar contra la finestra.",
+   "exempleParticipi": "The storm has hit the coast.",
+   "exempleMarcatParticipi": "The storm has **hit** the coast.",
+   "foratParticipi": "The storm has ___ the coast.",
+   "traduccioParticipi": "La tempesta ha arribat a la costa.",
+   "distractorsPassat": [
+    "hitted",
+    "hat",
+    "hitten"
+   ],
+   "distractorsParticipi": [
+    "hitted",
+    "hat",
+    "hitten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "lie",
+   "infinitiu": "lie",
+   "passat": [
+    "lay"
+   ],
+   "participi": [
+    "lain"
+   ],
+   "significat": "estirar-se, jeure",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "He lay on the sofa all afternoon.",
+   "exempleMarcatPassat": "He **lay** on the sofa all afternoon.",
+   "foratPassat": "He ___ on the sofa all afternoon.",
+   "traduccioPassat": "Es va estar estirat al sofà tota la tarda.",
+   "exempleParticipi": "The letter has lain on the table for days.",
+   "exempleMarcatParticipi": "The letter has **lain** on the table for days.",
+   "foratParticipi": "The letter has ___ on the table for days.",
+   "traduccioParticipi": "Fa dies que la carta és sobre la taula.",
+   "distractorsPassat": [
+    "lied",
+    "lain",
+    "laid"
+   ],
+   "distractorsParticipi": [
+    "lied",
+    "lay",
+    "laid"
+   ],
+   "confusions": [
+    "lay"
+   ],
+   "nota": "*lie* (mentir) és regular: lied, lied. I *lay* (posar) fa laid, laid."
+  },
+  {
+   "id": "lay",
+   "infinitiu": "lay",
+   "passat": [
+    "laid"
+   ],
+   "participi": [
+    "laid"
+   ],
+   "significat": "posar, estendre; pondre",
+   "patro": "ABB",
+   "nivell": 3,
+   "exemplePassat": "She laid the baby on the bed.",
+   "exempleMarcatPassat": "She **laid** the baby on the bed.",
+   "foratPassat": "She ___ the baby on the bed.",
+   "traduccioPassat": "Va posar el nadó al llit.",
+   "exempleParticipi": "The hens have laid ten eggs.",
+   "exempleMarcatParticipi": "The hens have **laid** ten eggs.",
+   "foratParticipi": "The hens have ___ ten eggs.",
+   "traduccioParticipi": "Les gallines han post deu ous.",
+   "distractorsPassat": [
+    "layed",
+    "lay",
+    "laided"
+   ],
+   "distractorsParticipi": [
+    "layed",
+    "lain",
+    "lay"
+   ],
+   "confusions": [
+    "lie"
+   ],
+   "nota": "Compte: el passat de *lie* (estirar-se) és *lay*!"
+  },
+  {
+   "id": "show",
+   "infinitiu": "show",
+   "passat": [
+    "showed"
+   ],
+   "participi": [
+    "shown",
+    "showed"
+   ],
+   "significat": "mostrar, ensenyar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "He showed me his new phone.",
+   "exempleMarcatPassat": "He **showed** me his new phone.",
+   "foratPassat": "He ___ me his new phone.",
+   "traduccioPassat": "Em va ensenyar el seu mòbil nou.",
+   "exempleParticipi": "The study has shown that sleep is important.",
+   "exempleMarcatParticipi": "The study has **shown** that sleep is important.",
+   "foratParticipi": "The study has ___ that sleep is important.",
+   "traduccioParticipi": "L'estudi ha demostrat que dormir és important.",
+   "distractorsPassat": [
+    "shown",
+    "show",
+    "showing"
+   ],
+   "distractorsParticipi": [
+    "show",
+    "showing",
+    "shows"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "hide",
+   "infinitiu": "hide",
+   "passat": [
+    "hid"
+   ],
+   "participi": [
+    "hidden"
+   ],
+   "significat": "amagar(-se)",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The children hid behind the door.",
+   "exempleMarcatPassat": "The children **hid** behind the door.",
+   "foratPassat": "The children ___ behind the door.",
+   "traduccioPassat": "Els nens es van amagar darrere la porta.",
+   "exempleParticipi": "Where have you hidden the presents?",
+   "exempleMarcatParticipi": "Where have you **hidden** the presents?",
+   "foratParticipi": "Where have you ___ the presents?",
+   "traduccioParticipi": "On has amagat els regals?",
+   "distractorsPassat": [
+    "hided",
+    "hidden",
+    "hide"
+   ],
+   "distractorsParticipi": [
+    "hided",
+    "hid",
+    "hide"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "shoot",
+   "infinitiu": "shoot",
+   "passat": [
+    "shot"
+   ],
+   "participi": [
+    "shot"
+   ],
+   "significat": "disparar, rodar (una pel·lícula)",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "He shot the ball into the net.",
+   "exempleMarcatPassat": "He **shot** the ball into the net.",
+   "foratPassat": "He ___ the ball into the net.",
+   "traduccioPassat": "Va xutar la pilota a la xarxa.",
+   "exempleParticipi": "The film was shot in Iceland.",
+   "exempleMarcatParticipi": "The film was **shot** in Iceland.",
+   "foratParticipi": "The film was ___ in Iceland.",
+   "traduccioParticipi": "La pel·lícula es va rodar a Islàndia.",
+   "distractorsPassat": [
+    "shooted",
+    "shoot",
+    "shoted"
+   ],
+   "distractorsParticipi": [
+    "shooted",
+    "shoot",
+    "shoted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "steal",
+   "infinitiu": "steal",
+   "passat": [
+    "stole"
+   ],
+   "participi": [
+    "stolen"
+   ],
+   "significat": "robar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "Someone stole my bike.",
+   "exempleMarcatPassat": "Someone **stole** my bike.",
+   "foratPassat": "Someone ___ my bike.",
+   "traduccioPassat": "Algú em va robar la bici.",
+   "exempleParticipi": "My wallet has been stolen.",
+   "exempleMarcatParticipi": "My wallet has been **stolen**.",
+   "foratParticipi": "My wallet has been ___.",
+   "traduccioParticipi": "M'han robat la cartera.",
+   "distractorsPassat": [
+    "stealed",
+    "stolen",
+    "steal"
+   ],
+   "distractorsParticipi": [
+    "stealed",
+    "stole",
+    "steal"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "throw",
+   "infinitiu": "throw",
+   "passat": [
+    "threw"
+   ],
+   "participi": [
+    "thrown"
+   ],
+   "significat": "llençar, tirar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "He threw the ball to his dog.",
+   "exempleMarcatPassat": "He **threw** the ball to his dog.",
+   "foratPassat": "He ___ the ball to his dog.",
+   "traduccioPassat": "Va tirar la pilota al seu gos.",
+   "exempleParticipi": "Don't eat that, I have thrown it away.",
+   "exempleMarcatParticipi": "Don't eat that, I have **thrown** it away.",
+   "foratParticipi": "Don't eat that, I have ___ it away.",
+   "traduccioParticipi": "No et mengis això, ho he llençat.",
+   "distractorsPassat": [
+    "throwed",
+    "thrown",
+    "throw"
+   ],
+   "distractorsParticipi": [
+    "throwed",
+    "threw",
+    "throw"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "ride",
+   "infinitiu": "ride",
+   "passat": [
+    "rode"
+   ],
+   "participi": [
+    "ridden"
+   ],
+   "significat": "muntar, anar (en bici, a cavall)",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "I rode my bike to school.",
+   "exempleMarcatPassat": "I **rode** my bike to school.",
+   "foratPassat": "I ___ my bike to school.",
+   "traduccioPassat": "Vaig anar a l'escola amb bici.",
+   "exempleParticipi": "Have you ever ridden a horse?",
+   "exempleMarcatParticipi": "Have you ever **ridden** a horse?",
+   "foratParticipi": "Have you ever ___ a horse?",
+   "traduccioParticipi": "Has muntat mai a cavall?",
+   "distractorsPassat": [
+    "rided",
+    "ridden",
+    "ride"
+   ],
+   "distractorsParticipi": [
+    "rided",
+    "rode",
+    "ride"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "ring",
+   "infinitiu": "ring",
+   "passat": [
+    "rang"
+   ],
+   "participi": [
+    "rung"
+   ],
+   "significat": "sonar, trucar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The phone rang in the middle of the night.",
+   "exempleMarcatPassat": "The phone **rang** in the middle of the night.",
+   "foratPassat": "The phone ___ in the middle of the night.",
+   "traduccioPassat": "El telèfon va sonar a mitjanit.",
+   "exempleParticipi": "Has the bell rung yet?",
+   "exempleMarcatParticipi": "Has the bell **rung** yet?",
+   "foratParticipi": "Has the bell ___ yet?",
+   "traduccioParticipi": "Ja ha sonat el timbre?",
+   "distractorsPassat": [
+    "ringed",
+    "rung",
+    "ring"
+   ],
+   "distractorsParticipi": [
+    "ringed",
+    "rang",
+    "ring"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "shake",
+   "infinitiu": "shake",
+   "passat": [
+    "shook"
+   ],
+   "participi": [
+    "shaken"
+   ],
+   "significat": "sacsejar, tremolar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "They shook hands after the game.",
+   "exempleMarcatPassat": "They **shook** hands after the game.",
+   "foratPassat": "They ___ hands after the game.",
+   "traduccioPassat": "Es van donar la mà després del partit.",
+   "exempleParticipi": "The earthquake has shaken the whole city.",
+   "exempleMarcatParticipi": "The earthquake has **shaken** the whole city.",
+   "foratParticipi": "The earthquake has ___ the whole city.",
+   "traduccioParticipi": "El terratrèmol ha sacsejat tota la ciutat.",
+   "distractorsPassat": [
+    "shaked",
+    "shaken",
+    "shake"
+   ],
+   "distractorsParticipi": [
+    "shaked",
+    "shook",
+    "shake"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "bite",
+   "infinitiu": "bite",
+   "passat": [
+    "bit"
+   ],
+   "participi": [
+    "bitten"
+   ],
+   "significat": "mossegar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The dog bit the postman.",
+   "exempleMarcatPassat": "The dog **bit** the postman.",
+   "foratPassat": "The dog ___ the postman.",
+   "traduccioPassat": "El gos va mossegar el carter.",
+   "exempleParticipi": "I have been bitten by mosquitoes.",
+   "exempleMarcatParticipi": "I have been **bitten** by mosquitoes.",
+   "foratParticipi": "I have been ___ by mosquitoes.",
+   "traduccioParticipi": "M'han picat els mosquits.",
+   "distractorsPassat": [
+    "bited",
+    "bitten",
+    "bite"
+   ],
+   "distractorsParticipi": [
+    "bited",
+    "bit",
+    "bite"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "blow",
+   "infinitiu": "blow",
+   "passat": [
+    "blew"
+   ],
+   "participi": [
+    "blown"
+   ],
+   "significat": "bufar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The wind blew all night.",
+   "exempleMarcatPassat": "The wind **blew** all night.",
+   "foratPassat": "The wind ___ all night.",
+   "traduccioPassat": "El vent va bufar tota la nit.",
+   "exempleParticipi": "The storm has blown the roof off.",
+   "exempleMarcatParticipi": "The storm has **blown** the roof off.",
+   "foratParticipi": "The storm has ___ the roof off.",
+   "traduccioParticipi": "La tempesta s'ha endut la teulada.",
+   "distractorsPassat": [
+    "blowed",
+    "blown",
+    "blow"
+   ],
+   "distractorsParticipi": [
+    "blowed",
+    "blew",
+    "blow"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "burn",
+   "infinitiu": "burn",
+   "passat": [
+    "burnt",
+    "burned"
+   ],
+   "participi": [
+    "burnt",
+    "burned"
+   ],
+   "significat": "cremar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I burnt the toast.",
+   "exempleMarcatPassat": "I **burnt** the toast.",
+   "foratPassat": "I ___ the toast.",
+   "traduccioPassat": "Vaig cremar les torrades.",
+   "exempleParticipi": "The fire has burnt the whole forest.",
+   "exempleMarcatParticipi": "The fire has **burnt** the whole forest.",
+   "foratParticipi": "The fire has ___ the whole forest.",
+   "traduccioParticipi": "El foc ha cremat tot el bosc.",
+   "distractorsPassat": [
+    "burn",
+    "burning",
+    "burns"
+   ],
+   "distractorsParticipi": [
+    "burn",
+    "burning",
+    "burns"
+   ],
+   "confusions": [],
+   "nota": "*burnt* (britànic) i *burned* (americà): totes dues són correctes."
+  },
+  {
+   "id": "dream",
+   "infinitiu": "dream",
+   "passat": [
+    "dreamt",
+    "dreamed"
+   ],
+   "participi": [
+    "dreamt",
+    "dreamed"
+   ],
+   "significat": "somiar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I dreamt about you last night.",
+   "exempleMarcatPassat": "I **dreamt** about you last night.",
+   "foratPassat": "I ___ about you last night.",
+   "traduccioPassat": "Ahir a la nit vaig somiar amb tu.",
+   "exempleParticipi": "I have always dreamt of visiting Japan.",
+   "exempleMarcatParticipi": "I have always **dreamt** of visiting Japan.",
+   "foratParticipi": "I have always ___ of visiting Japan.",
+   "traduccioParticipi": "Sempre he somiat visitar el Japó.",
+   "distractorsPassat": [
+    "dream",
+    "dreaming",
+    "dreams"
+   ],
+   "distractorsParticipi": [
+    "dream",
+    "dreaming",
+    "dreams"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "learn",
+   "infinitiu": "learn",
+   "passat": [
+    "learnt",
+    "learned"
+   ],
+   "participi": [
+    "learnt",
+    "learned"
+   ],
+   "significat": "aprendre",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I learnt to swim when I was five.",
+   "exempleMarcatPassat": "I **learnt** to swim when I was five.",
+   "foratPassat": "I ___ to swim when I was five.",
+   "traduccioPassat": "Vaig aprendre a nedar als cinc anys.",
+   "exempleParticipi": "What have you learnt today?",
+   "exempleMarcatParticipi": "What have you **learnt** today?",
+   "foratParticipi": "What have you ___ today?",
+   "traduccioParticipi": "Què has après avui?",
+   "distractorsPassat": [
+    "learn",
+    "learning",
+    "learns"
+   ],
+   "distractorsParticipi": [
+    "learn",
+    "learning",
+    "learns"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "smell",
+   "infinitiu": "smell",
+   "passat": [
+    "smelt",
+    "smelled"
+   ],
+   "participi": [
+    "smelt",
+    "smelled"
+   ],
+   "significat": "fer olor, olorar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "The kitchen smelt of fresh bread.",
+   "exempleMarcatPassat": "The kitchen **smelt** of fresh bread.",
+   "foratPassat": "The kitchen ___ of fresh bread.",
+   "traduccioPassat": "La cuina feia olor de pa acabat de fer.",
+   "exempleParticipi": "Have you ever smelt anything so bad?",
+   "exempleMarcatParticipi": "Have you ever **smelt** anything so bad?",
+   "foratParticipi": "Have you ever ___ anything so bad?",
+   "traduccioParticipi": "Has olorat mai res tan dolent?",
+   "distractorsPassat": [
+    "smell",
+    "smelling",
+    "smells"
+   ],
+   "distractorsParticipi": [
+    "smell",
+    "smelling",
+    "smells"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "spell",
+   "infinitiu": "spell",
+   "passat": [
+    "spelt",
+    "spelled"
+   ],
+   "participi": [
+    "spelt",
+    "spelled"
+   ],
+   "significat": "lletrejar, escriure",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "He spelt my name wrong.",
+   "exempleMarcatPassat": "He **spelt** my name wrong.",
+   "foratPassat": "He ___ my name wrong.",
+   "traduccioPassat": "Va escriure malament el meu nom.",
+   "exempleParticipi": "You have spelt this word wrong.",
+   "exempleMarcatParticipi": "You have **spelt** this word wrong.",
+   "foratParticipi": "You have ___ this word wrong.",
+   "traduccioParticipi": "Has escrit malament aquesta paraula.",
+   "distractorsPassat": [
+    "spell",
+    "spelling",
+    "spells"
+   ],
+   "distractorsParticipi": [
+    "spell",
+    "spelling",
+    "spells"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "light",
+   "infinitiu": "light",
+   "passat": [
+    "lit",
+    "lighted"
+   ],
+   "participi": [
+    "lit",
+    "lighted"
+   ],
+   "significat": "encendre",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "She lit the candles on the cake.",
+   "exempleMarcatPassat": "She **lit** the candles on the cake.",
+   "foratPassat": "She ___ the candles on the cake.",
+   "traduccioPassat": "Va encendre les espelmes del pastís.",
+   "exempleParticipi": "Have you lit the fire?",
+   "exempleMarcatParticipi": "Have you **lit** the fire?",
+   "foratParticipi": "Have you ___ the fire?",
+   "traduccioParticipi": "Has encès el foc?",
+   "distractorsPassat": [
+    "light",
+    "lighting",
+    "lights"
+   ],
+   "distractorsParticipi": [
+    "light",
+    "lighting",
+    "lights"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "lend",
+   "infinitiu": "lend",
+   "passat": [
+    "lent"
+   ],
+   "participi": [
+    "lent"
+   ],
+   "significat": "deixar (prestar)",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "My friend lent me her notes.",
+   "exempleMarcatPassat": "My friend **lent** me her notes.",
+   "foratPassat": "My friend ___ me her notes.",
+   "traduccioPassat": "La meva amiga em va deixar els apunts.",
+   "exempleParticipi": "I have lent my charger to Marc.",
+   "exempleMarcatParticipi": "I have **lent** my charger to Marc.",
+   "foratParticipi": "I have ___ my charger to Marc.",
+   "traduccioParticipi": "He deixat el carregador a en Marc.",
+   "distractorsPassat": [
+    "lended",
+    "lend",
+    "lented"
+   ],
+   "distractorsParticipi": [
+    "lended",
+    "lend",
+    "lented"
+   ],
+   "confusions": [],
+   "nota": "*lend* = deixar a algú; *borrow* (regular) = demanar prestat."
+  },
+  {
+   "id": "feed",
+   "infinitiu": "feed",
+   "passat": [
+    "fed"
+   ],
+   "participi": [
+    "fed"
+   ],
+   "significat": "donar de menjar, alimentar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I fed the cat before leaving.",
+   "exempleMarcatPassat": "I **fed** the cat before leaving.",
+   "foratPassat": "I ___ the cat before leaving.",
+   "traduccioPassat": "Vaig donar de menjar al gat abans de marxar.",
+   "exempleParticipi": "Have you fed the dog?",
+   "exempleMarcatParticipi": "Have you **fed** the dog?",
+   "foratParticipi": "Have you ___ the dog?",
+   "traduccioParticipi": "Has donat menjar al gos?",
+   "distractorsPassat": [
+    "feeded",
+    "feed",
+    "feded"
+   ],
+   "distractorsParticipi": [
+    "feeded",
+    "feed",
+    "feded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "fight",
+   "infinitiu": "fight",
+   "passat": [
+    "fought"
+   ],
+   "participi": [
+    "fought"
+   ],
+   "significat": "lluitar, barallar-se",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "The two brothers fought over the remote.",
+   "exempleMarcatPassat": "The two brothers **fought** over the remote.",
+   "foratPassat": "The two brothers ___ over the remote.",
+   "traduccioPassat": "Els dos germans es van barallar pel comandament.",
+   "exempleParticipi": "Many people have fought for women's rights.",
+   "exempleMarcatParticipi": "Many people have **fought** for women's rights.",
+   "foratParticipi": "Many people have ___ for women's rights.",
+   "traduccioParticipi": "Molta gent ha lluitat pels drets de les dones.",
+   "distractorsPassat": [
+    "fighted",
+    "fight",
+    "faught"
+   ],
+   "distractorsParticipi": [
+    "fighted",
+    "fight",
+    "faught"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "forgive",
+   "infinitiu": "forgive",
+   "passat": [
+    "forgave"
+   ],
+   "participi": [
+    "forgiven"
+   ],
+   "significat": "perdonar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "She forgave him for lying.",
+   "exempleMarcatPassat": "She **forgave** him for lying.",
+   "foratPassat": "She ___ him for lying.",
+   "traduccioPassat": "Li va perdonar que hagués mentit.",
+   "exempleParticipi": "Have you forgiven me?",
+   "exempleMarcatParticipi": "Have you **forgiven** me?",
+   "foratParticipi": "Have you ___ me?",
+   "traduccioParticipi": "M'has perdonat?",
+   "distractorsPassat": [
+    "forgived",
+    "forgiven",
+    "forgive"
+   ],
+   "distractorsParticipi": [
+    "forgived",
+    "forgave",
+    "forgive"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "freeze",
+   "infinitiu": "freeze",
+   "passat": [
+    "froze"
+   ],
+   "participi": [
+    "frozen"
+   ],
+   "significat": "glaçar(-se), congelar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The lake froze last winter.",
+   "exempleMarcatPassat": "The lake **froze** last winter.",
+   "foratPassat": "The lake ___ last winter.",
+   "traduccioPassat": "El llac es va glaçar l'hivern passat.",
+   "exempleParticipi": "The meat has been frozen.",
+   "exempleMarcatParticipi": "The meat has been **frozen**.",
+   "foratParticipi": "The meat has been ___.",
+   "traduccioParticipi": "La carn s'ha congelat.",
+   "distractorsPassat": [
+    "freezed",
+    "frozen",
+    "freeze"
+   ],
+   "distractorsParticipi": [
+    "freezed",
+    "froze",
+    "freeze"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "hang",
+   "infinitiu": "hang",
+   "passat": [
+    "hung"
+   ],
+   "participi": [
+    "hung"
+   ],
+   "significat": "penjar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "We hung the pictures on the wall.",
+   "exempleMarcatPassat": "We **hung** the pictures on the wall.",
+   "foratPassat": "We ___ the pictures on the wall.",
+   "traduccioPassat": "Vam penjar els quadres a la paret.",
+   "exempleParticipi": "Who has hung this poster here?",
+   "exempleMarcatParticipi": "Who has **hung** this poster here?",
+   "foratParticipi": "Who has ___ this poster here?",
+   "traduccioParticipi": "Qui ha penjat aquest pòster aquí?",
+   "distractorsPassat": [
+    "hang",
+    "hunged",
+    "hanging"
+   ],
+   "distractorsParticipi": [
+    "hang",
+    "hunged",
+    "hanging"
+   ],
+   "confusions": [],
+   "nota": "Quan vol dir executar algú, és regular: *hanged*."
+  },
+  {
+   "id": "hurt",
+   "infinitiu": "hurt",
+   "passat": [
+    "hurt"
+   ],
+   "participi": [
+    "hurt"
+   ],
+   "significat": "fer mal, ferir",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "I hurt my knee playing basketball.",
+   "exempleMarcatPassat": "I **hurt** my knee playing basketball.",
+   "foratPassat": "I ___ my knee playing basketball.",
+   "traduccioPassat": "Em vaig fer mal al genoll jugant a bàsquet.",
+   "exempleParticipi": "Nobody has been hurt in the accident.",
+   "exempleMarcatParticipi": "Nobody has been **hurt** in the accident.",
+   "foratParticipi": "Nobody has been ___ in the accident.",
+   "traduccioParticipi": "Ningú no ha resultat ferit en l'accident.",
+   "distractorsPassat": [
+    "hurted",
+    "hort",
+    "hurten"
+   ],
+   "distractorsParticipi": [
+    "hurted",
+    "hort",
+    "hurten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "cost",
+   "infinitiu": "cost",
+   "passat": [
+    "cost"
+   ],
+   "participi": [
+    "cost"
+   ],
+   "significat": "costar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "The tickets cost thirty euros.",
+   "exempleMarcatPassat": "The tickets **cost** thirty euros.",
+   "foratPassat": "The tickets ___ thirty euros.",
+   "traduccioPassat": "Les entrades van costar trenta euros.",
+   "exempleParticipi": "The new stadium has cost millions.",
+   "exempleMarcatParticipi": "The new stadium has **cost** millions.",
+   "foratParticipi": "The new stadium has ___ millions.",
+   "traduccioParticipi": "El nou estadi ha costat milions.",
+   "distractorsPassat": [
+    "costed",
+    "cast",
+    "costen"
+   ],
+   "distractorsParticipi": [
+    "costed",
+    "cast",
+    "costen"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "shut",
+   "infinitiu": "shut",
+   "passat": [
+    "shut"
+   ],
+   "participi": [
+    "shut"
+   ],
+   "significat": "tancar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "She shut the door behind her.",
+   "exempleMarcatPassat": "She **shut** the door behind her.",
+   "foratPassat": "She ___ the door behind her.",
+   "traduccioPassat": "Va tancar la porta darrere seu.",
+   "exempleParticipi": "The shop has shut for the holidays.",
+   "exempleMarcatParticipi": "The shop has **shut** for the holidays.",
+   "foratParticipi": "The shop has ___ for the holidays.",
+   "traduccioParticipi": "La botiga ha tancat per vacances.",
+   "distractorsPassat": [
+    "shutted",
+    "shot",
+    "shutten"
+   ],
+   "distractorsParticipi": [
+    "shutted",
+    "shot",
+    "shutten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "quit",
+   "infinitiu": "quit",
+   "passat": [
+    "quit"
+   ],
+   "participi": [
+    "quit"
+   ],
+   "significat": "deixar (de fer), plegar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "He quit his job in May.",
+   "exempleMarcatPassat": "He **quit** his job in May.",
+   "foratPassat": "He ___ his job in May.",
+   "traduccioPassat": "Va deixar la feina al maig.",
+   "exempleParticipi": "My dad has quit smoking.",
+   "exempleMarcatParticipi": "My dad has **quit** smoking.",
+   "foratParticipi": "My dad has ___ smoking.",
+   "traduccioParticipi": "El meu pare ha deixat de fumar.",
+   "distractorsPassat": [
+    "quat",
+    "quitten",
+    "quited"
+   ],
+   "distractorsParticipi": [
+    "quat",
+    "quitten",
+    "quited"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "shine",
+   "infinitiu": "shine",
+   "passat": [
+    "shone"
+   ],
+   "participi": [
+    "shone"
+   ],
+   "significat": "brillar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "The sun shone all day.",
+   "exempleMarcatPassat": "The sun **shone** all day.",
+   "foratPassat": "The sun ___ all day.",
+   "traduccioPassat": "El sol va brillar tot el dia.",
+   "exempleParticipi": "The stars have shone brightly tonight.",
+   "exempleMarcatParticipi": "The stars have **shone** brightly tonight.",
+   "foratParticipi": "The stars have ___ brightly tonight.",
+   "traduccioParticipi": "Aquesta nit les estrelles han brillat molt.",
+   "distractorsPassat": [
+    "shined",
+    "shine",
+    "shoned"
+   ],
+   "distractorsParticipi": [
+    "shined",
+    "shine",
+    "shoned"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "spread",
+   "infinitiu": "spread",
+   "passat": [
+    "spread"
+   ],
+   "participi": [
+    "spread"
+   ],
+   "significat": "escampar(-se), estendre(-se)",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "The news spread quickly.",
+   "exempleMarcatPassat": "The news **spread** quickly.",
+   "foratPassat": "The news ___ quickly.",
+   "traduccioPassat": "La notícia es va escampar ràpidament.",
+   "exempleParticipi": "The virus has spread all over the world.",
+   "exempleMarcatParticipi": "The virus has **spread** all over the world.",
+   "foratParticipi": "The virus has ___ all over the world.",
+   "traduccioParticipi": "El virus s'ha escampat per tot el món.",
+   "distractorsPassat": [
+    "spreaded",
+    "sprod",
+    "spreaden"
+   ],
+   "distractorsParticipi": [
+    "spreaded",
+    "sprod",
+    "spreaden"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "stick",
+   "infinitiu": "stick",
+   "passat": [
+    "stuck"
+   ],
+   "participi": [
+    "stuck"
+   ],
+   "significat": "enganxar, quedar encallat",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "We got stuck in a traffic jam.",
+   "exempleMarcatPassat": "We got **stuck** in a traffic jam.",
+   "foratPassat": "We got ___ in a traffic jam.",
+   "traduccioPassat": "Ens vam quedar encallats en un embús.",
+   "exempleParticipi": "Someone has stuck chewing gum under the desk.",
+   "exempleMarcatParticipi": "Someone has **stuck** chewing gum under the desk.",
+   "foratParticipi": "Someone has ___ chewing gum under the desk.",
+   "traduccioParticipi": "Algú ha enganxat un xiclet sota la taula.",
+   "distractorsPassat": [
+    "sticked",
+    "stick",
+    "stucked"
+   ],
+   "distractorsParticipi": [
+    "sticked",
+    "stick",
+    "stucked"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "swear",
+   "infinitiu": "swear",
+   "passat": [
+    "swore"
+   ],
+   "participi": [
+    "sworn"
+   ],
+   "significat": "jurar, dir paraulotes",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "He swore to tell the truth.",
+   "exempleMarcatPassat": "He **swore** to tell the truth.",
+   "foratPassat": "He ___ to tell the truth.",
+   "traduccioPassat": "Va jurar dir la veritat.",
+   "exempleParticipi": "I have never sworn at a teacher.",
+   "exempleMarcatParticipi": "I have never **sworn** at a teacher.",
+   "foratParticipi": "I have never ___ at a teacher.",
+   "traduccioParticipi": "No he dit mai una paraulota a un professor.",
+   "distractorsPassat": [
+    "sweared",
+    "sworn",
+    "swear"
+   ],
+   "distractorsParticipi": [
+    "sweared",
+    "swore",
+    "swear"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "tear",
+   "infinitiu": "tear",
+   "passat": [
+    "tore"
+   ],
+   "participi": [
+    "torn"
+   ],
+   "significat": "estripar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "She tore the letter into pieces.",
+   "exempleMarcatPassat": "She **tore** the letter into pieces.",
+   "foratPassat": "She ___ the letter into pieces.",
+   "traduccioPassat": "Va estripar la carta a trossos.",
+   "exempleParticipi": "My jeans are torn.",
+   "exempleMarcatParticipi": "My jeans are **torn**.",
+   "foratParticipi": "My jeans are ___.",
+   "traduccioParticipi": "Els meus texans estan estripats.",
+   "distractorsPassat": [
+    "teared",
+    "torn",
+    "tear"
+   ],
+   "distractorsParticipi": [
+    "teared",
+    "tore",
+    "tear"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "bet",
+   "infinitiu": "bet",
+   "passat": [
+    "bet"
+   ],
+   "participi": [
+    "bet"
+   ],
+   "significat": "apostar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "I bet you ten euros that they will win.",
+   "exempleMarcatPassat": "I **bet** you ten euros that they will win.",
+   "foratPassat": "I ___ you ten euros that they will win.",
+   "traduccioPassat": "T'aposto deu euros que guanyaran.",
+   "exempleParticipi": "He has bet all his money on that horse.",
+   "exempleMarcatParticipi": "He has **bet** all his money on that horse.",
+   "foratParticipi": "He has ___ all his money on that horse.",
+   "traduccioParticipi": "Ha apostat tots els diners per aquell cavall.",
+   "distractorsPassat": [
+    "bat",
+    "betten",
+    "beted"
+   ],
+   "distractorsParticipi": [
+    "bat",
+    "betten",
+    "beted"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "beat",
+   "infinitiu": "beat",
+   "passat": [
+    "beat"
+   ],
+   "participi": [
+    "beaten"
+   ],
+   "significat": "vèncer, colpejar",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "We beat them 4-1.",
+   "exempleMarcatPassat": "We **beat** them 4-1.",
+   "foratPassat": "We ___ them 4-1.",
+   "traduccioPassat": "Els vam guanyar 4 a 1.",
+   "exempleParticipi": "Our team has never been beaten at home.",
+   "exempleMarcatParticipi": "Our team has never been **beaten** at home.",
+   "foratParticipi": "Our team has never been ___ at home.",
+   "traduccioParticipi": "El nostre equip no ha perdut mai a casa.",
+   "distractorsPassat": [
+    "beated",
+    "beaten",
+    "beating"
+   ],
+   "distractorsParticipi": [
+    "beated",
+    "beat",
+    "beatened"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "deal",
+   "infinitiu": "deal",
+   "passat": [
+    "dealt"
+   ],
+   "participi": [
+    "dealt"
+   ],
+   "significat": "tractar, ocupar-se",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "She dealt with the problem very well.",
+   "exempleMarcatPassat": "She **dealt** with the problem very well.",
+   "foratPassat": "She ___ with the problem very well.",
+   "traduccioPassat": "Va gestionar el problema molt bé.",
+   "exempleParticipi": "Have you dealt with the complaint?",
+   "exempleMarcatParticipi": "Have you **dealt** with the complaint?",
+   "foratParticipi": "Have you ___ with the complaint?",
+   "traduccioParticipi": "T'has ocupat de la queixa?",
+   "distractorsPassat": [
+    "dealed",
+    "deal",
+    "dealted"
+   ],
+   "distractorsParticipi": [
+    "dealed",
+    "deal",
+    "dealted"
+   ],
+   "confusions": [],
+   "nota": "Es pronuncia /delt/."
+  },
+  {
+   "id": "dig",
+   "infinitiu": "dig",
+   "passat": [
+    "dug"
+   ],
+   "participi": [
+    "dug"
+   ],
+   "significat": "cavar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "The dog dug a hole in the garden.",
+   "exempleMarcatPassat": "The dog **dug** a hole in the garden.",
+   "foratPassat": "The dog ___ a hole in the garden.",
+   "traduccioPassat": "El gos va fer un forat al jardí.",
+   "exempleParticipi": "They have dug a tunnel under the river.",
+   "exempleMarcatParticipi": "They have **dug** a tunnel under the river.",
+   "foratParticipi": "They have ___ a tunnel under the river.",
+   "traduccioParticipi": "Han excavat un túnel sota el riu.",
+   "distractorsPassat": [
+    "digged",
+    "dig",
+    "duged"
+   ],
+   "distractorsParticipi": [
+    "digged",
+    "dig",
+    "duged"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "flee",
+   "infinitiu": "flee",
+   "passat": [
+    "fled"
+   ],
+   "participi": [
+    "fled"
+   ],
+   "significat": "fugir",
+   "patro": "ABB",
+   "nivell": 3,
+   "exemplePassat": "Thousands of people fled the war.",
+   "exempleMarcatPassat": "Thousands of people **fled** the war.",
+   "foratPassat": "Thousands of people ___ the war.",
+   "traduccioPassat": "Milers de persones van fugir de la guerra.",
+   "exempleParticipi": "Many families have fled their homes.",
+   "exempleMarcatParticipi": "Many families have **fled** their homes.",
+   "foratParticipi": "Many families have ___ their homes.",
+   "traduccioParticipi": "Moltes famílies han fugit de casa seva.",
+   "distractorsPassat": [
+    "fleed",
+    "flee",
+    "fleded"
+   ],
+   "distractorsParticipi": [
+    "fleed",
+    "flee",
+    "fleded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "forbid",
+   "infinitiu": "forbid",
+   "passat": [
+    "forbade"
+   ],
+   "participi": [
+    "forbidden"
+   ],
+   "significat": "prohibir",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "My parents forbade me to go out.",
+   "exempleMarcatPassat": "My parents **forbade** me to go out.",
+   "foratPassat": "My parents ___ me to go out.",
+   "traduccioPassat": "Els meus pares em van prohibir sortir.",
+   "exempleParticipi": "Smoking is forbidden here.",
+   "exempleMarcatParticipi": "Smoking is **forbidden** here.",
+   "foratParticipi": "Smoking is ___ here.",
+   "traduccioParticipi": "Aquí està prohibit fumar.",
+   "distractorsPassat": [
+    "forbided",
+    "forbidden",
+    "forbid"
+   ],
+   "distractorsParticipi": [
+    "forbided",
+    "forbade",
+    "forbid"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "mistake",
+   "infinitiu": "mistake",
+   "passat": [
+    "mistook"
+   ],
+   "participi": [
+    "mistaken"
+   ],
+   "significat": "confondre",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "I mistook him for his brother.",
+   "exempleMarcatPassat": "I **mistook** him for his brother.",
+   "foratPassat": "I ___ him for his brother.",
+   "traduccioPassat": "El vaig confondre amb el seu germà.",
+   "exempleParticipi": "If I'm not mistaken, the exam is on Monday.",
+   "exempleMarcatParticipi": "If I'm not **mistaken**, the exam is on Monday.",
+   "foratParticipi": "If I'm not ___, the exam is on Monday.",
+   "traduccioParticipi": "Si no m'equivoco, l'examen és dilluns.",
+   "distractorsPassat": [
+    "mistaked",
+    "mistaken",
+    "mistake"
+   ],
+   "distractorsParticipi": [
+    "mistaked",
+    "mistook",
+    "mistake"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "overcome",
+   "infinitiu": "overcome",
+   "passat": [
+    "overcame"
+   ],
+   "participi": [
+    "overcome"
+   ],
+   "significat": "superar",
+   "patro": "ABA",
+   "nivell": 3,
+   "exemplePassat": "She overcame her fear of flying.",
+   "exempleMarcatPassat": "She **overcame** her fear of flying.",
+   "foratPassat": "She ___ her fear of flying.",
+   "traduccioPassat": "Va superar la por de volar.",
+   "exempleParticipi": "He has overcome many difficulties.",
+   "exempleMarcatParticipi": "He has **overcome** many difficulties.",
+   "foratParticipi": "He has ___ many difficulties.",
+   "traduccioParticipi": "Ha superat moltes dificultats.",
+   "distractorsPassat": [
+    "overcomed",
+    "overcome",
+    "overcamed"
+   ],
+   "distractorsParticipi": [
+    "overcomed",
+    "overcame",
+    "overcoming"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "seek",
+   "infinitiu": "seek",
+   "passat": [
+    "sought"
+   ],
+   "participi": [
+    "sought"
+   ],
+   "significat": "buscar",
+   "patro": "ABB",
+   "nivell": 3,
+   "exemplePassat": "They sought help from the police.",
+   "exempleMarcatPassat": "They **sought** help from the police.",
+   "foratPassat": "They ___ help from the police.",
+   "traduccioPassat": "Van demanar ajuda a la policia.",
+   "exempleParticipi": "The company has sought new investors.",
+   "exempleMarcatParticipi": "The company has **sought** new investors.",
+   "foratParticipi": "The company has ___ new investors.",
+   "traduccioParticipi": "L'empresa ha buscat nous inversors.",
+   "distractorsPassat": [
+    "seeked",
+    "seek",
+    "saught"
+   ],
+   "distractorsParticipi": [
+    "seeked",
+    "seek",
+    "saught"
+   ],
+   "confusions": [],
+   "nota": "És més formal que *look for*."
+  },
+  {
+   "id": "arise",
+   "infinitiu": "arise",
+   "passat": [
+    "arose"
+   ],
+   "participi": [
+    "arisen"
+   ],
+   "significat": "sorgir",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "A problem arose during the trip.",
+   "exempleMarcatPassat": "A problem **arose** during the trip.",
+   "foratPassat": "A problem ___ during the trip.",
+   "traduccioPassat": "Va sorgir un problema durant el viatge.",
+   "exempleParticipi": "Several questions have arisen.",
+   "exempleMarcatParticipi": "Several questions have **arisen**.",
+   "foratParticipi": "Several questions have ___.",
+   "traduccioParticipi": "Han sorgit diverses preguntes.",
+   "distractorsPassat": [
+    "arised",
+    "arisen",
+    "rose"
+   ],
+   "distractorsParticipi": [
+    "arised",
+    "arose",
+    "risen"
+   ],
+   "confusions": [
+    "rise"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "bear",
+   "infinitiu": "bear",
+   "passat": [
+    "bore"
+   ],
+   "participi": [
+    "born",
+    "borne"
+   ],
+   "significat": "suportar; néixer (to be born)",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "She bore the pain without complaining.",
+   "exempleMarcatPassat": "She **bore** the pain without complaining.",
+   "foratPassat": "She ___ the pain without complaining.",
+   "traduccioPassat": "Va suportar el dolor sense queixar-se.",
+   "exempleParticipi": "I was born in Girona.",
+   "exempleMarcatParticipi": "I was **born** in Girona.",
+   "foratParticipi": "I was ___ in Girona.",
+   "traduccioParticipi": "Vaig néixer a Girona.",
+   "distractorsPassat": [
+    "beared",
+    "born",
+    "borne"
+   ],
+   "distractorsParticipi": [
+    "beared",
+    "bore",
+    "bear"
+   ],
+   "confusions": [],
+   "nota": "*to be born* = néixer; *borne* = suportat."
+  },
+  {
+   "id": "bleed",
+   "infinitiu": "bleed",
+   "passat": [
+    "bled"
+   ],
+   "participi": [
+    "bled"
+   ],
+   "significat": "sagnar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "His nose bled after the hit.",
+   "exempleMarcatPassat": "His nose **bled** after the hit.",
+   "foratPassat": "His nose ___ after the hit.",
+   "traduccioPassat": "Li va sagnar el nas després del cop.",
+   "exempleParticipi": "The cut has bled a lot.",
+   "exempleMarcatParticipi": "The cut has **bled** a lot.",
+   "foratParticipi": "The cut has ___ a lot.",
+   "traduccioParticipi": "El tall ha sagnat molt.",
+   "distractorsPassat": [
+    "bleeded",
+    "bleed",
+    "bleded"
+   ],
+   "distractorsParticipi": [
+    "bleeded",
+    "bleed",
+    "bleded"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "bend",
+   "infinitiu": "bend",
+   "passat": [
+    "bent"
+   ],
+   "participi": [
+    "bent"
+   ],
+   "significat": "doblegar, inclinar-se",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "He bent down to tie his shoes.",
+   "exempleMarcatPassat": "He **bent** down to tie his shoes.",
+   "foratPassat": "He ___ down to tie his shoes.",
+   "traduccioPassat": "Es va ajupir per lligar-se les sabates.",
+   "exempleParticipi": "Someone has bent my ruler.",
+   "exempleMarcatParticipi": "Someone has **bent** my ruler.",
+   "foratParticipi": "Someone has ___ my ruler.",
+   "traduccioParticipi": "Algú m'ha doblegat el regle.",
+   "distractorsPassat": [
+    "bended",
+    "bend",
+    "bented"
+   ],
+   "distractorsParticipi": [
+    "bended",
+    "bend",
+    "bented"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "strike",
+   "infinitiu": "strike",
+   "passat": [
+    "struck"
+   ],
+   "participi": [
+    "struck"
+   ],
+   "significat": "colpejar, vaga",
+   "patro": "ABB",
+   "nivell": 3,
+   "exemplePassat": "Lightning struck the tree.",
+   "exempleMarcatPassat": "Lightning **struck** the tree.",
+   "foratPassat": "Lightning ___ the tree.",
+   "traduccioPassat": "Un llamp va tocar l'arbre.",
+   "exempleParticipi": "The town has been struck by a storm.",
+   "exempleMarcatParticipi": "The town has been **struck** by a storm.",
+   "foratParticipi": "The town has been ___ by a storm.",
+   "traduccioParticipi": "Una tempesta ha colpejat el poble.",
+   "distractorsPassat": [
+    "striked",
+    "strike",
+    "strucked"
+   ],
+   "distractorsParticipi": [
+    "striked",
+    "strike",
+    "strucked"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "sink",
+   "infinitiu": "sink",
+   "passat": [
+    "sank"
+   ],
+   "participi": [
+    "sunk"
+   ],
+   "significat": "enfonsar(-se)",
+   "patro": "ABC",
+   "nivell": 2,
+   "exemplePassat": "The Titanic sank in 1912.",
+   "exempleMarcatPassat": "The Titanic **sank** in 1912.",
+   "foratPassat": "The Titanic ___ in 1912.",
+   "traduccioPassat": "El Titanic es va enfonsar el 1912.",
+   "exempleParticipi": "Many ships have sunk in this sea.",
+   "exempleMarcatParticipi": "Many ships have **sunk** in this sea.",
+   "foratParticipi": "Many ships have ___ in this sea.",
+   "traduccioParticipi": "En aquest mar s'han enfonsat molts vaixells.",
+   "distractorsPassat": [
+    "sinked",
+    "sunk",
+    "sink"
+   ],
+   "distractorsParticipi": [
+    "sinked",
+    "sank",
+    "sink"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "split",
+   "infinitiu": "split",
+   "passat": [
+    "split"
+   ],
+   "participi": [
+    "split"
+   ],
+   "significat": "dividir, separar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "We split the bill between four.",
+   "exempleMarcatPassat": "We **split** the bill between four.",
+   "foratPassat": "We ___ the bill between four.",
+   "traduccioPassat": "Vam dividir el compte entre quatre.",
+   "exempleParticipi": "The band has split up.",
+   "exempleMarcatParticipi": "The band has **split** up.",
+   "foratParticipi": "The band has ___ up.",
+   "traduccioParticipi": "El grup s'ha separat.",
+   "distractorsPassat": [
+    "splitted",
+    "splat",
+    "splitten"
+   ],
+   "distractorsParticipi": [
+    "splitted",
+    "splat",
+    "splitten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "sting",
+   "infinitiu": "sting",
+   "passat": [
+    "stung"
+   ],
+   "participi": [
+    "stung"
+   ],
+   "significat": "picar (un insecte)",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "A bee stung me on the arm.",
+   "exempleMarcatPassat": "A bee **stung** me on the arm.",
+   "foratPassat": "A bee ___ me on the arm.",
+   "traduccioPassat": "Una abella em va picar al braç.",
+   "exempleParticipi": "I have been stung by a wasp.",
+   "exempleMarcatParticipi": "I have been **stung** by a wasp.",
+   "foratParticipi": "I have been ___ by a wasp.",
+   "traduccioParticipi": "M'ha picat una vespa.",
+   "distractorsPassat": [
+    "stinged",
+    "sting",
+    "stunged"
+   ],
+   "distractorsParticipi": [
+    "stinged",
+    "sting",
+    "stunged"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "upset",
+   "infinitiu": "upset",
+   "passat": [
+    "upset"
+   ],
+   "participi": [
+    "upset"
+   ],
+   "significat": "molestar, disgustar",
+   "patro": "AAA",
+   "nivell": 2,
+   "exemplePassat": "His comments upset her.",
+   "exempleMarcatPassat": "His comments **upset** her.",
+   "foratPassat": "His comments ___ her.",
+   "traduccioPassat": "Els seus comentaris la van disgustar.",
+   "exempleParticipi": "I hope I haven't upset you.",
+   "exempleMarcatParticipi": "I hope I haven't **upset** you.",
+   "foratParticipi": "I hope I haven't ___ you.",
+   "traduccioParticipi": "Espero no haver-te molestat.",
+   "distractorsPassat": [
+    "upsetted",
+    "upsat",
+    "upsetten"
+   ],
+   "distractorsParticipi": [
+    "upsetted",
+    "upsat",
+    "upsetten"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "withdraw",
+   "infinitiu": "withdraw",
+   "passat": [
+    "withdrew"
+   ],
+   "participi": [
+    "withdrawn"
+   ],
+   "significat": "retirar",
+   "patro": "ABC",
+   "nivell": 3,
+   "exemplePassat": "She withdrew 100 euros from the cash machine.",
+   "exempleMarcatPassat": "She **withdrew** 100 euros from the cash machine.",
+   "foratPassat": "She ___ 100 euros from the cash machine.",
+   "traduccioPassat": "Va treure 100 euros del caixer.",
+   "exempleParticipi": "The product has been withdrawn from the market.",
+   "exempleMarcatParticipi": "The product has been **withdrawn** from the market.",
+   "foratParticipi": "The product has been ___ from the market.",
+   "traduccioParticipi": "El producte s'ha retirat del mercat.",
+   "distractorsPassat": [
+    "withdrawed",
+    "withdrawn",
+    "withdraw"
+   ],
+   "distractorsParticipi": [
+    "withdrawed",
+    "withdrew",
+    "withdraw"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "spill",
+   "infinitiu": "spill",
+   "passat": [
+    "spilt",
+    "spilled"
+   ],
+   "participi": [
+    "spilt",
+    "spilled"
+   ],
+   "significat": "vessar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I spilt coffee on my laptop.",
+   "exempleMarcatPassat": "I **spilt** coffee on my laptop.",
+   "foratPassat": "I ___ coffee on my laptop.",
+   "traduccioPassat": "Vaig vessar cafè a l'ordinador.",
+   "exempleParticipi": "Who has spilt the milk?",
+   "exempleMarcatParticipi": "Who has **spilt** the milk?",
+   "foratParticipi": "Who has ___ the milk?",
+   "traduccioParticipi": "Qui ha vessat la llet?",
+   "distractorsPassat": [
+    "spill",
+    "spilling",
+    "spills"
+   ],
+   "distractorsParticipi": [
+    "spill",
+    "spilling",
+    "spills"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "spoil",
+   "infinitiu": "spoil",
+   "passat": [
+    "spoilt",
+    "spoiled"
+   ],
+   "participi": [
+    "spoilt",
+    "spoiled"
+   ],
+   "significat": "espatllar, consentir",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "The rain spoilt our picnic.",
+   "exempleMarcatPassat": "The rain **spoilt** our picnic.",
+   "foratPassat": "The rain ___ our picnic.",
+   "traduccioPassat": "La pluja ens va espatllar el pícnic.",
+   "exempleParticipi": "That child has been spoilt by his grandparents.",
+   "exempleMarcatParticipi": "That child has been **spoilt** by his grandparents.",
+   "foratParticipi": "That child has been ___ by his grandparents.",
+   "traduccioParticipi": "Els avis han consentit massa aquell nen.",
+   "distractorsPassat": [
+    "spoil",
+    "spoiling",
+    "spoils"
+   ],
+   "distractorsParticipi": [
+    "spoil",
+    "spoiling",
+    "spoils"
+   ],
+   "confusions": [],
+   "nota": ""
+  },
+  {
+   "id": "dive",
+   "infinitiu": "dive",
+   "passat": [
+    "dived",
+    "dove"
+   ],
+   "participi": [
+    "dived"
+   ],
+   "significat": "capbussar-se",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "She dived into the pool.",
+   "exempleMarcatPassat": "She **dived** into the pool.",
+   "foratPassat": "She ___ into the pool.",
+   "traduccioPassat": "Es va tirar de cap a la piscina.",
+   "exempleParticipi": "I have never dived from so high.",
+   "exempleMarcatParticipi": "I have never **dived** from so high.",
+   "foratParticipi": "I have never ___ from so high.",
+   "traduccioParticipi": "No m'he tirat mai de tan amunt.",
+   "distractorsPassat": [
+    "dive",
+    "diving",
+    "dives"
+   ],
+   "distractorsParticipi": [
+    "dove",
+    "dive",
+    "diving"
+   ],
+   "confusions": [],
+   "nota": "*dove* és la forma americana del passat."
+  },
+  {
+   "id": "sweep",
+   "infinitiu": "sweep",
+   "passat": [
+    "swept"
+   ],
+   "participi": [
+    "swept"
+   ],
+   "significat": "escombrar",
+   "patro": "ABB",
+   "nivell": 2,
+   "exemplePassat": "I swept the floor after dinner.",
+   "exempleMarcatPassat": "I **swept** the floor after dinner.",
+   "foratPassat": "I ___ the floor after dinner.",
+   "traduccioPassat": "Vaig escombrar el terra després de sopar.",
+   "exempleParticipi": "The storm has swept across the country.",
+   "exempleMarcatParticipi": "The storm has **swept** across the country.",
+   "foratParticipi": "The storm has ___ across the country.",
+   "traduccioParticipi": "La tempesta ha escombrat tot el país.",
+   "distractorsPassat": [
+    "sweeped",
+    "sweep",
+    "swepted"
+   ],
+   "distractorsParticipi": [
+    "sweeped",
+    "sweep",
+    "swepted"
+   ],
+   "confusions": [],
+   "nota": ""
+  }
+ ]
+}

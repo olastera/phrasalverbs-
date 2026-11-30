@@ -76,7 +76,8 @@
 | 8.8 | `ranking.js` (inici/top amb `mon`) i analítica (`fixaMon`, paràmetre `mon`) | ✅ opencode, revisada (224 tests) |
 | 8.9 | Selector de mons a l'Inici; l'app arrenca amb el món desat (canviar = desar + `location.reload()`) | ✅ opencode, revisada (229 tests) |
 | 8.10 | `?v=19`, memòria cau `phrasalhero-v19`, `js/mons.js` al SW, `paraulotes.js?v=12` corregit | ✅ opencode, revisada; Claude arregla un test intermitent de 3A (229 tests) |
-| 9.x | 🔁 Verbs irregulars (9.1 dades: Claude) | ⬜ |
+| 9.1 🔒 | Dades: `tools/gen_irregulars.py` → `contingut/irregulars.json` (147 verbs: 59/50/38 per nivell) | ⏳ Claude, pendent de revisió de l'Oscar |
+| 9.2–9.9 | 🔁 Món irregulars | ⬜ opencode |
 | 10.x | 🔗 Connectors | ⬜ |
 | Futur | Codi de classe al rànquing, mode examen | ⬜ |
 
@@ -138,9 +139,8 @@
 
 **Bloc 8 acabat** (2026-11-30). Fases 8.3–8.10 fetes per opencode (`opencode run --pure -m
 opencode/deepseek-v4.1-flash-free`, llançat per Claude) i revisades; encàrrecs a `docs/encarrecs/`.
-1. L'Oscar prova al mòbil a https://pi.iespai.com/phrasalverbs/ (selector de mons, repàs, joc,
-   diccionari, rànquing) → commit → `./deploy-phrasalverbs.sh` → `git push`.
-2. Bloc 9: **9.1 (Claude)** dades `contingut/irregulars.json` amb `tools/gen_irregulars.py`.
+1. Bloc 8 amb commit `b939f40` (sense desplegar: es desplegarà amb els irregulars).
+2. Bloc 9: **9.1 (Claude)** dades fetes (147 verbs), pendents de la revisió de l'Oscar.
 
 ## 📌 Pendents fora del codi
 
