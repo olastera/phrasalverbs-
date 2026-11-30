@@ -1,0 +1,83 @@
+Projecte: el directori actual (és www/phrasalverbs/). Llegeix AGENTS.md i, de docs/PLA.md, només
+§10 "Blocs 8–10: mons". El descriptor de món és a js/mons.js (MON_PHRASALS); llegeix-lo sencer.
+Regles d'aquesta fase:
+- Fes NOMÉS el que diu aquest encàrrec i atura't. No facis commits ni desplegaments.
+- NO canviïs cap ?v= (es pugen tots junts a la darrera fase del bloc): els imports nous, amb ?v=19.
+- NO modifiquis cap test existent. L'app s'ha de veure i comportar EXACTAMENT igual que ara
+  amb el món phrasals: tots els tests d'abans han de continuar passant sense tocar-los.
+- No toquis contingut/*.json ni tools/ (les dades les fa Claude).
+- Res d'innerHTML. Comentaris breus en català.
+Per als tests nous, copia els ajudants elementFake/domFake de tests/fase1.test.mjs (o de
+tests/fase7.test.mjs) dins el teu fitxer de test; no els importis d'altres tests.
+Executa: node --experimental-default-type=module --test tests/*.test.mjs
+Han de passar TOTS. Afegeix a docs/ESTAT.md una secció curta amb el nom de la fase (què has fet,
+tests) i atura't.
+
+FASE 9.2: descriptor del món 🔁 irregulars (targeta, filtres i cerca).
+
+Fitxers que pots MODIFICAR: js/mons.js. Fitxer que pots CREAR: tests/fase9-2.test.mjs. Cap altre.
+Pots LLEGIR: contingut/irregulars.json (dades: 120 verbs), js/dades.js, js/repas.js,
+tests/fase8-3.test.mjs, tests/fase8-4.test.mjs.
+
+Cada entrada de contingut/irregulars.json té: id, infinitiu, passat (llista), participi (llista),
+significat, patro ('AAA'|'ABB'|'ABA'|'ABC'), nivell (1-3), exemplePassat, exempleMarcatPassat,
+foratPassat, traduccioPassat, exempleParticipi, exempleMarcatParticipi, foratParticipi,
+traduccioParticipi, distractorsPassat, distractorsParticipi, confusions (ids), nota.
+
+A js/mons.js:
+1) Afegeix a MON_PHRASALS el camp nomPlural: 'phrasals'.
+2) Constant exportada PATRONS = {
+     AAA: '🟰 AAA · cut, cut, cut', ABB: '✌️ ABB · buy, bought, bought',
+     ABA: '🔄 ABA · come, came, come', ABC: '🔀 ABC · go, went, gone' };
+3) Funció exportada formesText(entry) → `${entry.infinitiu} · ${entry.passat.join('/')} · ${entry.participi.join('/')}`
+   (ex.: 'go · went · gone/been').
+4) Nou export const MON_IRREGULARS = {
+     id: 'irregulars', nom: 'Irregulars', nomPlural: 'verbs', emoji: '🔁',
+     disponible: false,            // s'activa a la fase 9.9
+     subtitol: 'Els verbs irregulars: go, went, gone 💥',
+     fitxer: 'irregulars',
+     entrades: (conjunt) => conjunt?.irregulars ?? [],
+     titol: (e) => e.infinitiu,
+     pronuncia: (e) => `${e.infinitiu}, ${e.passat[0]}, ${e.participi[0]}`,
+     targeta: (e) => ({
+       davant: { pregunta: '🔁 Quines són les formes?', titol: e.infinitiu, text: e.significat },
+       darrere: {
+         etiqueta: PATRONS[e.patro] ?? e.patro,
+         significat: formesText(e),
+         sinonim: '',
+         exempleMarcat: e.exempleMarcatPassat,
+         traduccio: e.traduccioPassat
+       }
+     }),
+     filtra: (entrades, filtre, estat) => filtre?.startsWith('patro:')
+       ? entrades.filter((e) => e.patro === filtre.slice(6))
+       : filtraConjunt(entrades, filtre, estat),
+     grupsFiltres: (entrades, estat = {}) => [
+       { titol: '🎯 Resultats', opcions: [tots, favorits, fallats com a MON_PHRASALS] },
+       { titol: '🔤 Per patró', opcions: per a AAA, ABB, ABA, ABC (en aquest ordre, i només
+           els que tinguin algun verb): [`patro:${p}`, PATRONS[p], quantitat] },
+       { titol: '📈 Per nivell', opcions: com a MON_PHRASALS }
+     ],
+     campsCerca: (e) => [e.infinitiu, e.passat.join(' '), e.participi.join(' '), e.significat,
+                         e.exemplePassat, e.exempleParticipi, e.traduccioPassat, e.traduccioParticipi],
+     semblants: (e) => e.confusions ?? []
+   };
+   (Encara SENSE camp joc: els minijocs arriben a les fases 9.4–9.8.)
+5) A MONS_APP, irregulars passa a ser MON_IRREGULARS (en lloc de l'objecte provisional).
+   monPerId('irregulars') ha de continuar retornant MON_PHRASALS mentre disponible sigui false.
+   Si cal, extreu els grups "Resultats" i "Per nivell" a funcions internes per no repetir codi.
+
+Tests obligatoris a tests/fase9-2.test.mjs (amb contingut/irregulars.json real):
+- entrades: 120 verbs; titol('go') = 'go'; pronuncia('go') = 'go, went, gone'.
+- formesText de go = 'go · went · gone/been'.
+- targeta('go'): davant.titol 'go', davant.text 'anar', darrere.significat 'go · went · gone/been',
+  darrere.etiqueta = PATRONS.ABC, darrere.exempleMarcat conté '**went**'.
+- filtra(dades, 'patro:AAA', {}) té 14 verbs; 'nivell:3' en té 11; 'tots' 120.
+- grupsFiltres: 3 grups amb els títols de dalt; la suma del grup de patró és 120.
+- cercaEntrades (de js/diccionari.js) amb MON_IRREGULARS: 'went' troba 'go' com a primer
+  resultat; 'comprar' troba 'buy'.
+- semblants de 'bring' inclou 'buy'.
+- MONS_APP.irregulars === MON_IRREGULARS, disponible false, i monPerId('irregulars') === MON_PHRASALS.
+- iniciaRepas (js/repas.js) amb mon: MON_IRREGULARS i les dades reals (copia domFake de
+  tests/fase8-4.test.mjs): després de clicar 'repas-comenca', 'targeta-phrasal' mostra un
+  infinitiu de la llista i 'targeta-pregunta' és '🔁 Quines són les formes?'.

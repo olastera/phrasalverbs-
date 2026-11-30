@@ -651,6 +651,20 @@ Per al desplegament (Fase 6): a Aruba, `api/dades/` ha de tenir permís d'escrip
 - `node --experimental-default-type=module --test tests/*.test.mjs`: **229 tests, 229 passats,
   0 fallats**.
 
+## Fase 9.2: descriptor del món irregulars (2026-11-30)
+
+- `js/mons.js`: `MON_PHRASALS` té `nomPlural: 'phrasals'`; nous exports `PATRONS`,
+  `formesText(entry)` i `MON_IRREGULARS` (targeta, filtres per patró/nivell, cerca i semblants,
+  sense camp `joc`). `MONS_APP.irregulars` apunta a `MON_IRREGULARS` i `disponible` continua
+  `false`, així que `monPerId('irregulars')` segueix caient a `MON_PHRASALS`.
+- S'han extret `grupResultats` i `grupNivells` per compartir els grups de filtres entre els dos mons.
+- `tests/fase9-2.test.mjs` (nou, 9 tests): entrades/títol/pronúncia, `formesText`, targeta de
+  `go`, filtres (AAA 14, nivell 3: 11, tots 120), grups i suma de patrons, cerca (`went`→go,
+  `comprar`→buy), semblants de `bring`, `MONS_APP`/`monPerId` i `iniciaRepas` amb el món real.
+- Sense canvis de `?v=` (imports nous amb `?v=19`) ni de dades.
+- `node --experimental-default-type=module --test tests/*.test.mjs`: **238 tests, 238 passats,
+  0 fallats** (229 anteriors + 9 nous).
+
 ## Pendent
 
 - Desplegament real per part d'en Oscar (`./deploy-phrasalverbs.sh`, sense `--prova`).

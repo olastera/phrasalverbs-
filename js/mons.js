@@ -1,9 +1,31 @@
 import { NIVELLS, TEMES, comptaPerTema, comptaPerVerb, filtraConjunt } from './dades.js?v=19';
 import { generaPreguntaA, generaPreguntaB, generaPreguntaC, generaParelles } from './preguntes.js?v=19';
 
+// Grups de filtres compartits entre mons.
+function grupResultats(entrades, estat) {
+  return {
+    titol: '🎯 Resultats',
+    opcions: [
+      ['tots', '🌐 Tots', entrades.length],
+      ['favorits', '⭐ Els meus', filtraConjunt(entrades, 'favorits', estat).length],
+      ['fallats', '😵 Els que fallo', filtraConjunt(entrades, 'fallats', estat).length]
+    ]
+  };
+}
+
+function grupNivells(entrades, estat) {
+  return {
+    titol: '📈 Per nivell',
+    opcions: [1, 2, 3].map((n) => [
+      `nivell:${n}`, NIVELLS[n], filtraConjunt(entrades, `nivell:${n}`, estat).length
+    ])
+  };
+}
+
 export const MON_PHRASALS = {
   id: 'phrasals',
   nom: 'Phrasals',
+  nomPlural: 'phrasals',
   emoji: '🦸',
   disponible: true,
   subtitol: 'Domina els phrasal verbs per a la PAU 💪',
@@ -23,14 +45,7 @@ export const MON_PHRASALS = {
   }),
   filtra: (entrades, filtre, estat) => filtraConjunt(entrades, filtre, estat),
   grupsFiltres: (entrades, estat = {}) => [
-    {
-      titol: '🎯 Resultats',
-      opcions: [
-        ['tots', '🌐 Tots', entrades.length],
-        ['favorits', '⭐ Els meus', filtraConjunt(entrades, 'favorits', estat).length],
-        ['fallats', '😵 Els que fallo', filtraConjunt(entrades, 'fallats', estat).length]
-      ]
-    },
+    grupResultats(entrades, estat),
     {
       titol: '🔤 Per verb base',
       opcions: comptaPerVerb(entrades).map((v) => [`verb:${v.valor}`, v.valor, v.quantitat])
@@ -39,12 +54,7 @@ export const MON_PHRASALS = {
       titol: '🏷️ Per tema',
       opcions: comptaPerTema(entrades).map((t) => [`tema:${t.valor}`, t.etiqueta, t.quantitat])
     },
-    {
-      titol: '📈 Per nivell',
-      opcions: [1, 2, 3].map((n) => [
-        `nivell:${n}`, NIVELLS[n], filtraConjunt(entrades, `nivell:${n}`, estat).length
-      ])
-    }
+    grupNivells(entrades, estat)
   ],
   campsCerca: (entry) => [entry.phrasal, entry.sinonim, entry.significat, entry.exemple, entry.traduccio],
   semblants: (entry) => entry.similars ?? [],
@@ -56,16 +66,61 @@ export const MON_PHRASALS = {
   }
 };
 
+// Etiquetes dels patrons de formació del passat i el participi.
+export const PATRONS = {
+  AAA: '🟰 AAA · cut, cut, cut',
+  ABB: '✌️ ABB · buy, bought, bought',
+  ABA: '🔄 ABA · come, came, come',
+  ABC: '🔀 ABC · go, went, gone'
+};
+
+export function formesText(entry) {
+  return `${entry.infinitiu} · ${entry.passat.join('/')} · ${entry.participi.join('/')}`;
+}
+
+export const MON_IRREGULARS = {
+  id: 'irregulars',
+  nom: 'Irregulars',
+  nomPlural: 'verbs',
+  emoji: '🔁',
+  disponible: false, // s'activa a la fase 9.9
+  subtitol: 'Els verbs irregulars: go, went, gone 💥',
+  fitxer: 'irregulars',
+  entrades: (conjunt) => conjunt?.irregulars ?? [],
+  titol: (e) => e.infinitiu,
+  pronuncia: (e) => `${e.infinitiu}, ${e.passat[0]}, ${e.participi[0]}`,
+  targeta: (e) => ({
+    davant: { pregunta: '🔁 Quines són les formes?', titol: e.infinitiu, text: e.significat },
+    darrere: {
+      etiqueta: PATRONS[e.patro] ?? e.patro,
+      significat: formesText(e),
+      sinonim: '',
+      exempleMarcat: e.exempleMarcatPassat,
+      traduccio: e.traduccioPassat
+    }
+  }),
+  filtra: (entrades, filtre, estat) => filtre?.startsWith('patro:')
+    ? entrades.filter((e) => e.patro === filtre.slice(6))
+    : filtraConjunt(entrades, filtre, estat),
+  grupsFiltres: (entrades, estat = {}) => [
+    grupResultats(entrades, estat),
+    {
+      titol: '🔤 Per patró',
+      opcions: ['AAA', 'ABB', 'ABA', 'ABC']
+        .map((p) => [p, entrades.filter((e) => e.patro === p).length])
+        .filter(([, quantitat]) => quantitat > 0)
+        .map(([p, quantitat]) => [`patro:${p}`, PATRONS[p], quantitat])
+    },
+    grupNivells(entrades, estat)
+  ],
+  campsCerca: (e) => [e.infinitiu, e.passat.join(' '), e.participi.join(' '), e.significat,
+    e.exemplePassat, e.exempleParticipi, e.traduccioPassat, e.traduccioParticipi],
+  semblants: (e) => e.confusions ?? []
+};
+
 export const MONS_APP = {
   phrasals: MON_PHRASALS,
-  irregulars: {
-    id: 'irregulars',
-    nom: 'Irregulars',
-    emoji: '🔁',
-    disponible: false,
-    subtitol: 'Els verbs irregulars: go, went, gone 💥',
-    fitxer: 'irregulars'
-  },
+  irregulars: MON_IRREGULARS,
   connectors: {
     id: 'connectors',
     nom: 'Connectors',
